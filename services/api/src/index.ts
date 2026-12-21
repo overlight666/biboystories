@@ -1,7 +1,9 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
 import {
+  closeStore,
   getWaitlistByDevice,
+  migrate,
   persistenceMode,
   unsubscribeWaitlist,
   upsertWaitlist,
@@ -21,27 +23,57 @@ function currentStatus(): VideoStoriesStatus {
   return isVideoStoriesStatus(raw) ? raw : 'coming_soon';
 }
 
+const MAX_BODY_BYTES = 16 * 1024;
+
+class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+function corsHeaders(): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': CORS_ORIGIN,
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-device-id',
+    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  };
+}
+
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   const payload = JSON.stringify(body);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': CORS_ORIGIN,
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-device-id',
-    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    ...corsHeaders(),
   });
   res.end(payload);
 }
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
+  let size = 0;
   for await (const chunk of req) {
-    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+    const buffer = typeof chunk === 'string' ? Buffer.from(chunk) : (chunk as Buffer);
+    size += buffer.length;
+    if (size > MAX_BODY_BYTES) {
+      throw new HttpError(413, 'payload_too_large');
+    }
+    chunks.push(buffer);
   }
   if (chunks.length === 0) {
     return {};
   }
   const raw = Buffer.concat(chunks).toString('utf8');
-  return raw.length === 0 ? {} : (JSON.parse(raw) as unknown);
+  if (raw.length === 0) {
+    return {};
+  }
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    throw new HttpError(400, 'invalid_json');
+  }
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -109,7 +141,8 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
 
     if (method === 'OPTIONS') {
-      sendJson(res, 204, {});
+      res.writeHead(204, corsHeaders());
+      res.end();
       return;
     }
 
@@ -168,11 +201,30 @@ const server = createServer(async (req, res) => {
 
     sendJson(res, 404, { error: 'not_found' });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'internal_error';
-    sendJson(res, 500, { error: message });
+    if (error instanceof HttpError) {
+      sendJson(res, error.status, { error: error.message });
+      return;
+    }
+    console.error('biboystories-api request failed', error);
+    sendJson(res, 500, { error: 'internal_error' });
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
+async function start(): Promise<void> {
+  await migrate();
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
+  });
+}
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    server.close();
+    void closeStore().finally(() => process.exit(0));
+  });
+}
+
+start().catch((error: unknown) => {
+  console.error('biboystories-api failed to start', error);
+  process.exit(1);
 });

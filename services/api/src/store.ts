@@ -1,25 +1,36 @@
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+
+import pg from 'pg';
 
 import type { WaitlistRecord, WaitlistUpsertInput } from './types.js';
 
 const memory = new Map<string, WaitlistRecord>();
 
-function supabaseConfig(): { url: string; serviceRoleKey: string } | null {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceRoleKey) {
-    return null;
-  }
-  return { url, serviceRoleKey };
+const MIGRATION_FILE = new URL('../migrations/001_video_waitlist.sql', import.meta.url);
+
+let pool: pg.Pool | null = null;
+
+function databaseUrl(): string | null {
+  const url = process.env.DATABASE_URL?.trim();
+  return url ? url : null;
 }
 
-function restHeaders(serviceRoleKey: string, extra?: Record<string, string>): Record<string, string> {
-  return {
-    apikey: serviceRoleKey,
-    Authorization: `Bearer ${serviceRoleKey}`,
-    'Content-Type': 'application/json',
-    ...extra,
-  };
+function getPool(): pg.Pool | null {
+  const url = databaseUrl();
+  if (!url) {
+    return null;
+  }
+  if (!pool) {
+    // Railway's private network (*.railway.internal) is plain TCP; the public proxy needs TLS.
+    const useSsl = process.env.DATABASE_SSL === 'true';
+    pool = new pg.Pool({
+      connectionString: url,
+      max: 5,
+      ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+    });
+  }
+  return pool;
 }
 
 function asStringArray(value: unknown): string[] {
@@ -30,6 +41,7 @@ function asStringArray(value: unknown): string[] {
 }
 
 function normalizeRecord(row: Record<string, unknown>): WaitlistRecord {
+  const createdAt = row.created_at;
   return {
     id: typeof row.id === 'string' ? row.id : randomUUID(),
     device_id: String(row.device_id ?? ''),
@@ -39,7 +51,12 @@ function normalizeRecord(row: Record<string, unknown>): WaitlistRecord {
     upvoted_story_ids: asStringArray(row.upvoted_story_ids),
     platform: typeof row.platform === 'string' ? row.platform : null,
     app_version: typeof row.app_version === 'string' ? row.app_version : null,
-    created_at: typeof row.created_at === 'string' ? row.created_at : new Date().toISOString(),
+    created_at:
+      createdAt instanceof Date
+        ? createdAt.toISOString()
+        : typeof createdAt === 'string'
+          ? createdAt
+          : new Date().toISOString(),
   };
 }
 
@@ -57,75 +74,71 @@ function mergeRecord(existing: WaitlistRecord | undefined, input: WaitlistUpsert
   };
 }
 
-async function supabaseFetch(path: string, init: RequestInit): Promise<Response> {
-  const config = supabaseConfig();
-  if (!config) {
-    throw new Error('Supabase is not configured');
-  }
-  return fetch(`${config.url}${path}`, {
-    ...init,
-    headers: {
-      ...restHeaders(config.serviceRoleKey),
-      ...(init.headers ?? {}),
-    },
-  });
+export function persistenceMode(): 'postgres' | 'memory' {
+  return databaseUrl() ? 'postgres' : 'memory';
 }
 
-export function persistenceMode(): 'supabase' | 'memory' {
-  return supabaseConfig() ? 'supabase' : 'memory';
+export async function migrate(): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  const sql = await readFile(MIGRATION_FILE, 'utf8');
+  await db.query(sql);
+}
+
+export async function closeStore(): Promise<void> {
+  if (pool) {
+    await pool.end();
+    pool = null;
+  }
 }
 
 export async function getWaitlistByDevice(deviceId: string): Promise<WaitlistRecord | null> {
-  const config = supabaseConfig();
-  if (!config) {
+  const db = getPool();
+  if (!db) {
     return memory.get(deviceId) ?? null;
   }
 
-  const response = await supabaseFetch(
-    `/rest/v1/video_waitlist?device_id=eq.${encodeURIComponent(deviceId)}&select=*`,
-    { method: 'GET' },
-  );
-  if (!response.ok) {
-    throw new Error(`Supabase read failed (${response.status})`);
-  }
-  const rows = (await response.json()) as Record<string, unknown>[];
-  const first = rows[0];
+  const result = await db.query('SELECT * FROM video_waitlist WHERE device_id = $1 LIMIT 1', [deviceId]);
+  const first = result.rows[0] as Record<string, unknown> | undefined;
   return first ? normalizeRecord(first) : null;
 }
 
 export async function upsertWaitlist(input: WaitlistUpsertInput): Promise<WaitlistRecord> {
   const existing = await getWaitlistByDevice(input.device_id);
   const merged = mergeRecord(existing ?? undefined, input);
-  const config = supabaseConfig();
+  const db = getPool();
 
-  if (!config) {
+  if (!db) {
     memory.set(input.device_id, merged);
     return merged;
   }
 
-  const response = await supabaseFetch('/rest/v1/video_waitlist?on_conflict=device_id', {
-    method: 'POST',
-    headers: {
-      Prefer: 'resolution=merge-duplicates,return=representation',
-    },
-    body: JSON.stringify({
-      device_id: merged.device_id,
-      push_token: merged.push_token,
-      email: merged.email,
-      preferred_genres: merged.preferred_genres,
-      upvoted_story_ids: merged.upvoted_story_ids,
-      platform: merged.platform,
-      app_version: merged.app_version,
-    }),
-  });
+  const result = await db.query(
+    `INSERT INTO video_waitlist
+       (device_id, push_token, email, preferred_genres, upvoted_story_ids, platform, app_version)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     ON CONFLICT (device_id) DO UPDATE SET
+       push_token = EXCLUDED.push_token,
+       email = EXCLUDED.email,
+       preferred_genres = EXCLUDED.preferred_genres,
+       upvoted_story_ids = EXCLUDED.upvoted_story_ids,
+       platform = EXCLUDED.platform,
+       app_version = EXCLUDED.app_version
+     RETURNING *`,
+    [
+      merged.device_id,
+      merged.push_token,
+      merged.email,
+      merged.preferred_genres,
+      merged.upvoted_story_ids,
+      merged.platform,
+      merged.app_version,
+    ],
+  );
 
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Supabase upsert failed (${response.status}): ${detail}`);
-  }
-
-  const rows = (await response.json()) as Record<string, unknown>[];
-  const first = rows[0];
+  const first = result.rows[0] as Record<string, unknown> | undefined;
   return first ? normalizeRecord(first) : merged;
 }
 
