@@ -2,7 +2,7 @@
 
 Monorepo for the biboystories mobile app and Railway API.
 
-v1.0 ships **audio and text stories**. Video Stories are teased with a coming-soon waitlist. There is no live video player in this release.
+v1.0 ships **audio and text stories**. Each season has a language, and listening starts with a labeled voice advertisement, then inserts another voice ad mid-episode. A minimized player stays available while browsing. Video Stories are teased with a coming-soon waitlist. There is no live video player in this release.
 
 ## Packages
 

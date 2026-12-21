@@ -7,6 +7,7 @@ import { EmailWaitlistForm } from '@/components/EmailWaitlistForm';
 import { GenrePoll } from '@/components/GenrePoll';
 import { StoryPreviewCard } from '@/components/StoryPreviewCard';
 import { useWaitlist } from '@/context/WaitlistContext';
+import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
 import { trackEvent } from '@/services/videoWaitlistService';
 import { colors, radii, spacing } from '@/theme';
 
@@ -28,6 +29,7 @@ export function VideoTeaserScreen() {
   const [draftGenres, setDraftGenres] = useState<string[] | null>(null);
   const [notifying, setNotifying] = useState(false);
   const selectedGenres = draftGenres ?? snapshot?.preferredGenres ?? [];
+  const miniInset = useMiniPlayerInset();
 
   useEffect(() => {
     trackEvent('video_teaser_viewed', { source: 'video_tab' });
@@ -43,7 +45,7 @@ export function VideoTeaserScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: spacing.xxl + miniInset }]}>
         <Text style={styles.kicker}>Watch</Text>
         <Text style={styles.headline}>{headline}</Text>
         <Text style={styles.lede}>

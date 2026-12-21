@@ -1,9 +1,21 @@
+import { EXTRA_STORIES } from './extraStories';
+
 export type StoryFormat = 'audio_text';
+
+export type StoryLanguage =
+  | 'English'
+  | 'Tagalog'
+  | 'Spanish'
+  | 'Korean'
+  | 'Japanese'
+  | 'Indonesian'
+  | 'Chinese';
 
 export type Story = {
   id: string;
   title: string;
   genre: string;
+  language: StoryLanguage;
   episodeCount: number;
   synopsis: string;
   format: StoryFormat;
@@ -11,15 +23,16 @@ export type Story = {
 };
 
 /**
- * Local placeholder catalog for the audio/text launch.
+ * Local catalog for the audio/text launch.
  * These are not video assets and must never be presented as playable video.
  */
-export const STORIES: Story[] = [
+const ORIGINAL_STORIES: Story[] = [
   {
     id: 'season-heir-contract',
     title: "The Heir's Contract",
     genre: 'Billionaire Romance',
-    episodeCount: 75,
+    language: 'English',
+    episodeCount: 112,
     synopsis:
       'A contract marriage turns into a slow-burn fight for the family company. Listen to the voiced season now.',
     format: 'audio_text',
@@ -29,7 +42,8 @@ export const STORIES: Story[] = [
     id: 'season-glass-crown',
     title: 'Glass Crown',
     genre: 'Revenge',
-    episodeCount: 75,
+    language: 'English',
+    episodeCount: 128,
     synopsis:
       'She returns to the city that ruined her, one episode at a time. Audio and text are available today.',
     format: 'audio_text',
@@ -39,7 +53,8 @@ export const STORIES: Story[] = [
     id: 'season-night-ledger',
     title: 'The Night Ledger',
     genre: 'Horror/Thriller',
-    episodeCount: 75,
+    language: 'English',
+    episodeCount: 141,
     synopsis:
       'Every unpaid debt has a witness. Follow the voiced thriller while video versions are in production.',
     format: 'audio_text',
@@ -49,13 +64,18 @@ export const STORIES: Story[] = [
     id: 'season-ember-court',
     title: 'Ember Court',
     genre: 'Fantasy',
-    episodeCount: 60,
+    language: 'English',
+    episodeCount: 119,
     synopsis:
-      'A court mage bargains with a dying star. Enjoy the current audio/text season.',
+      'A court mage bargains with a dying star. Enjoy the current audio season while video stays in production.',
     format: 'audio_text',
     featuredForVideo: false,
   },
 ];
+
+export const STORIES: Story[] = [...ORIGINAL_STORIES, ...EXTRA_STORIES];
+
+export const STORY_GENRES: string[] = [...new Set(STORIES.map((story) => story.genre))];
 
 export function getStoryById(storyId: string): Story | undefined {
   return STORIES.find((story) => story.id === storyId);

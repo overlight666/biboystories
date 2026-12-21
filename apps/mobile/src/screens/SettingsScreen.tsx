@@ -3,14 +3,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ButtonLabel } from '@/components/ButtonLabel';
 import { useWaitlist } from '@/context/WaitlistContext';
+import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
 import { colors, radii, spacing } from '@/theme';
 
 export function SettingsScreen() {
   const { snapshot, unsubscribe } = useWaitlist();
   const subscribed = snapshot?.subscribed === true;
+  const miniInset = useMiniPlayerInset();
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={[styles.safe, { paddingBottom: spacing.lg + miniInset }]} edges={['top']}>
       <View style={styles.card}>
         <Text style={styles.headline}>Settings</Text>
         <Text style={styles.copy}>
