@@ -30,7 +30,7 @@ Mobile app ──HTTPS──▶ Railway: biboystories-api ──private network�
 
 The config file path must be the full path from the repo root. Railway does not look inside the Root Directory for it.
 
-`services/api/railway.json` then supplies the rest: build `npm ci && npm run build`, pre-deploy `npm run migrate` (database migrations), start `npm run start`, health check `/health`, restart on failure, and redeploy only when `services/api/**` changes.
+`services/api/railway.json` then supplies the rest: build `npm ci && npm run build`, start `npm run start` (applies pending database migrations, then starts the server), health check `/health`, restart on failure, and redeploy only when `services/api/**` changes.
 
 3. Optionally rename the service to `biboystories-api`.
 
@@ -83,7 +83,7 @@ curl "$API/waitlist/me?device_id=deploy-test-0001"
 
 - `"persistence":"memory"` means `DATABASE_URL` is missing on the API service. Data would be lost on every restart.
 - The deploy log should end with `biboystories-api listening on <port> (postgres persistence)`.
-- The deployment's **Pre-deploy** log should show `biboystories-api migrate: applied 001_video_waitlist.sql` on the first deploy and `database is up to date` after that.
+- The deployment's **Deploy Logs** should show `biboystories-api migrate: applied 001_video_waitlist.sql` on the first deploy and `database is up to date` after that.
 - Check the `video_waitlist` table under Postgres service → **Database → Data**, and delete the test row there.
 
 ## 7. Mobile app configuration
@@ -143,7 +143,7 @@ Using the production database from your laptop is risky. Prefer a separate Railw
 - **Deploys:** pushing to the connected branch redeploys when `services/api/**` changes. Changes to the mobile app don't redeploy the API.
 - **Logs:** service → **Deployments → View logs**, or `railway logs` with the [Railway CLI](https://docs.railway.com/guides/cli).
 - **Backups:** Postgres service → **Backups** (available on paid plans).
-- **Schema changes:** add a new numbered file such as `services/api/migrations/002_add_column.sql` and push. Railway's pre-deploy command (`npm run migrate`) applies it once in a transaction and records it in `schema_migrations`. Never edit a migration that has already been applied; add a new one. If it fails, the deploy stops and the old version keeps running.
+- **Schema changes:** add a new numbered file such as `services/api/migrations/002_add_column.sql` and push. `npm run start` applies it once in a transaction before the server starts, and records it in `schema_migrations`. Never edit a migration that has already been applied; add a new one. If it fails, the server never starts, the health check fails, and Railway keeps the previous deployment running.
 
 ## Alternative: deploy from the repo root
 

@@ -6,7 +6,6 @@
     "watchPatterns": ["/services/api/**", "/package.json", "/package-lock.json", "/railway.json"]
   },
   "deploy": {
-    "preDeployCommand": ["npm run migrate --workspace=@biboystories/api"],
     "startCommand": "npm run start --workspace=@biboystories/api",
     "healthcheckPath": "/health",
     "healthcheckTimeout": 60,

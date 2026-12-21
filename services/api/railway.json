@@ -6,7 +6,6 @@
     "watchPatterns": ["/services/api/**"]
   },
   "deploy": {
-    "preDeployCommand": ["npm run migrate"],
     "startCommand": "npm run start",
     "healthcheckPath": "/health",
     "healthcheckTimeout": 60,

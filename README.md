@@ -10,7 +10,7 @@ v1.0 ships **audio and text stories**. Each season has a language, and listening
 | :--- | :--- |
 | `apps/mobile` | Expo React Native app (iOS and Android) |
 | `services/api` | Node API for remote config and the waitlist, backed by Railway Postgres |
-| `services/api/migrations` | Postgres migrations, applied by Railway's pre-deploy command |
+| `services/api/migrations` | Postgres migrations, applied by `npm run start` on every deploy |
 
 ## Prerequisites
 
@@ -89,7 +89,7 @@ If the API URL is unset, the waitlist still works on-device with AsyncStorage so
 
 1. In the Railway project, click **New → Database → PostgreSQL**.
 2. On the API service, add the variable `DATABASE_URL=${{Postgres.DATABASE_URL}}` (uses Railway's private network, no TLS needed).
-3. Deploy. Railway runs `npm run migrate` as a pre-deploy command, which applies any new file in `services/api/migrations/` once and records it in `schema_migrations`. If a migration fails, the deploy stops and the previous version keeps serving traffic.
+3. Deploy. `npm run start` first applies any new file in `services/api/migrations/` once, records it in `schema_migrations`, then starts the server. If a migration fails, the server doesn't start, the health check fails, and the previous deployment keeps serving traffic.
 
 For local development against the Railway database, use the Postgres service's `DATABASE_PUBLIC_URL` as `DATABASE_URL` and set `DATABASE_SSL=true`.
 

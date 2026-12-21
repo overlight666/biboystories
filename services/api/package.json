@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/index.js",
+    "start": "node dist/migrate.js && exec node dist/index.js",
     "migrate": "node dist/migrate.js",
     "migrate:dev": "tsx --env-file-if-exists=.env src/migrate.ts",
     "dev": "tsx --env-file-if-exists=.env src/migrate.ts && tsx watch --env-file-if-exists=.env src/index.ts",
