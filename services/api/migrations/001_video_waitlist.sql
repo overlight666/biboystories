@@ -1,5 +1,5 @@
 -- biboystories Video Stories waitlist (Railway Postgres)
--- Applied automatically by the API on startup when DATABASE_URL is set.
+-- Applied once by `npm run migrate` (Railway pre-deploy command) and recorded in schema_migrations.
 -- No login is required: the mobile app sends a device_id generated on-device,
 -- and only the API connects to the database.
 

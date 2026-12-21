@@ -3,7 +3,6 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import {
   closeStore,
   getWaitlistByDevice,
-  migrate,
   persistenceMode,
   unsubscribeWaitlist,
   upsertWaitlist,
@@ -210,12 +209,9 @@ const server = createServer(async (req, res) => {
   }
 });
 
-async function start(): Promise<void> {
-  await migrate();
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
-  });
-}
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
+});
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => {
@@ -223,8 +219,3 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     void closeStore().finally(() => process.exit(0));
   });
 }
-
-start().catch((error: unknown) => {
-  console.error('biboystories-api failed to start', error);
-  process.exit(1);
-});

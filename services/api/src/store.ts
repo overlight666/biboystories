@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 
 import pg from 'pg';
 
@@ -7,7 +7,8 @@ import type { WaitlistRecord, WaitlistUpsertInput } from './types.js';
 
 const memory = new Map<string, WaitlistRecord>();
 
-const MIGRATION_FILE = new URL('../migrations/001_video_waitlist.sql', import.meta.url);
+const MIGRATIONS_DIR = new URL('../migrations/', import.meta.url);
+const MIGRATION_LOCK_ID = 7_301_995;
 
 let pool: pg.Pool | null = null;
 
@@ -78,13 +79,49 @@ export function persistenceMode(): 'postgres' | 'memory' {
   return databaseUrl() ? 'postgres' : 'memory';
 }
 
-export async function migrate(): Promise<void> {
+/** Applies each pending `migrations/*.sql` file once, in filename order, each in its own transaction. */
+export async function migrate(): Promise<string[]> {
   const db = getPool();
   if (!db) {
-    return;
+    return [];
   }
-  const sql = await readFile(MIGRATION_FILE, 'utf8');
-  await db.query(sql);
+
+  const files = (await readdir(MIGRATIONS_DIR)).filter((name) => name.endsWith('.sql')).sort();
+  const client = await db.connect();
+  const applied: string[] = [];
+  try {
+    // Serializes concurrent runners (e.g. overlapping deploys) on the same database.
+    await client.query('SELECT pg_advisory_lock($1)', [MIGRATION_LOCK_ID]);
+    await client.query(
+      `CREATE TABLE IF NOT EXISTS schema_migrations (
+         name TEXT PRIMARY KEY,
+         applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+       )`,
+    );
+    const done = await client.query<{ name: string }>('SELECT name FROM schema_migrations');
+    const doneNames = new Set(done.rows.map((row) => row.name));
+
+    for (const name of files) {
+      if (doneNames.has(name)) {
+        continue;
+      }
+      const sql = await readFile(new URL(name, MIGRATIONS_DIR), 'utf8');
+      await client.query('BEGIN');
+      try {
+        await client.query(sql);
+        await client.query('INSERT INTO schema_migrations (name) VALUES ($1)', [name]);
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw new Error(`Migration ${name} failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+      applied.push(name);
+    }
+  } finally {
+    await client.query('SELECT pg_advisory_unlock($1)', [MIGRATION_LOCK_ID]).catch(() => undefined);
+    client.release();
+  }
+  return applied;
 }
 
 export async function closeStore(): Promise<void> {
