@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,21 +9,25 @@ import {
   LANGUAGE_LABELS,
   useLanguagePreferences,
 } from '@/context/LanguagePreferencesContext';
+import { useStories } from '@/context/StoriesContext';
 import { useWaitlist } from '@/context/WaitlistContext';
-import { STORIES } from '@/data/stories';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
 import { colors, radii, spacing } from '@/theme';
-
-const STORY_COUNTS = STORIES.reduce<Record<string, number>>((counts, story) => {
-  counts[story.language] = (counts[story.language] ?? 0) + 1;
-  return counts;
-}, {});
 
 export function SettingsScreen() {
   const { snapshot, unsubscribe } = useWaitlist();
   const { enabledLanguages, toggleLanguage } = useLanguagePreferences();
   const subscribed = snapshot?.subscribed === true;
   const miniInset = useMiniPlayerInset();
+  const stories = useStories();
+  const storyCounts = useMemo(
+    () =>
+      stories.reduce<Record<string, number>>((counts, story) => {
+        counts[story.language] = (counts[story.language] ?? 0) + 1;
+        return counts;
+      }, {}),
+    [stories],
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -43,14 +48,14 @@ export function SettingsScreen() {
                   disabled={locked}
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked, disabled: locked }}
-                  accessibilityLabel={`${LANGUAGE_LABELS[language]}, ${STORY_COUNTS[language] ?? 0} stories`}
+                  accessibilityLabel={`${LANGUAGE_LABELS[language]}, ${storyCounts[language] ?? 0} stories`}
                   style={({ pressed }) => [styles.option, pressed && styles.pressed]}
                 >
                   <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
                     {checked ? <Ionicons name="checkmark" size={16} color={colors.background} /> : null}
                   </View>
                   <Text style={styles.optionLabel}>{LANGUAGE_LABELS[language]}</Text>
-                  <Text style={styles.optionCount}>{STORY_COUNTS[language] ?? 0}</Text>
+                  <Text style={styles.optionCount}>{storyCounts[language] ?? 0}</Text>
                 </Pressable>
               );
             })}

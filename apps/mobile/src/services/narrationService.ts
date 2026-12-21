@@ -11,12 +11,12 @@ export type RemoteNarration = {
 
 const CACHE_KEY = 'biboystories.remote_narrations';
 
-function apiBaseUrl(): string | undefined {
+export function apiBaseUrl(): string | undefined {
   const raw = process.env.EXPO_PUBLIC_API_URL?.trim();
   return raw ? raw.replace(/\/$/, '') : undefined;
 }
 
-function isCue(value: unknown): value is SubtitleCue {
+export function isCue(value: unknown): value is SubtitleCue {
   const cue = value as SubtitleCue;
   return typeof cue?.text === 'string' && typeof cue.start === 'number' && typeof cue.end === 'number';
 }

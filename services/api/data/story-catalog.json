@@ -1,0 +1,4809 @@
+{
+  "moods": {
+    "announce": {
+      "rate": -8,
+      "pitch": -2,
+      "volume": 0,
+      "style": "inviting storyteller opening an episode, clear and measured",
+      "pause_after_ms": 750
+    },
+    "mysterious": {
+      "rate": -12,
+      "pitch": -4,
+      "volume": -8,
+      "style": "low and mysterious, unhurried, drawing the listener in",
+      "pause_after_ms": 550
+    },
+    "ominous": {
+      "rate": -18,
+      "pitch": -8,
+      "volume": -4,
+      "style": "dark and ominous, slow, heavy with dread",
+      "pause_after_ms": 850
+    },
+    "tense": {
+      "rate": 4,
+      "pitch": 2,
+      "volume": 0,
+      "style": "tense and clipped, holding breath",
+      "pause_after_ms": 450
+    },
+    "urgent": {
+      "rate": 14,
+      "pitch": 4,
+      "volume": 6,
+      "style": "urgent and breathless, speaking rapidly",
+      "pause_after_ms": 400
+    },
+    "whisper": {
+      "rate": -14,
+      "pitch": -5,
+      "volume": -35,
+      "style": "hushed whisper, intimate and secretive",
+      "pause_after_ms": 700
+    },
+    "somber": {
+      "rate": -16,
+      "pitch": -6,
+      "volume": -10,
+      "style": "somber and grieving, heavy-hearted, slow",
+      "pause_after_ms": 800
+    },
+    "tender": {
+      "rate": -10,
+      "pitch": 2,
+      "volume": -12,
+      "style": "tender and soft, full of longing",
+      "pause_after_ms": 600
+    },
+    "warm": {
+      "rate": -4,
+      "pitch": 2,
+      "volume": 0,
+      "style": "warm and heartfelt",
+      "pause_after_ms": 450
+    },
+    "hopeful": {
+      "rate": -2,
+      "pitch": 5,
+      "volume": 0,
+      "style": "hopeful and uplifting, a smile in the voice",
+      "pause_after_ms": 550
+    },
+    "playful": {
+      "rate": 6,
+      "pitch": 8,
+      "volume": 0,
+      "style": "playful and teasing, light comic timing",
+      "pause_after_ms": 450
+    },
+    "excited": {
+      "rate": 12,
+      "pitch": 10,
+      "volume": 8,
+      "style": "excited and energetic, bright",
+      "pause_after_ms": 400
+    },
+    "dramatic": {
+      "rate": -10,
+      "pitch": -3,
+      "volume": 6,
+      "style": "dramatic and intense, building to a cliffhanger",
+      "pause_after_ms": 900
+    }
+  },
+  "stories": [
+    {
+      "id": "season-heir-contract",
+      "title": "The Heir's Contract",
+      "genre": "Billionaire Romance",
+      "language": "English",
+      "synopsis": "A contract marriage turns into a slow-burn fight for the family company. Listen to the voiced season now.",
+      "episode_count": 112,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+4%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "367419625b0fdf78",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Heir's Contract. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Elena signed the marriage contract with a steady hand. One year, one ring, no feelings."
+          },
+          {
+            "mood": "tender",
+            "text": "But when Adrian caught her trembling at the altar, he whispered, \"Breathe. I've got you.\""
+          },
+          {
+            "mood": "tense",
+            "text": "That same night, his family's board voted to strip him of the company. And they blamed her."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> She could walk away now. The contract even allowed it, in clause nine."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Instead, she tore up the exit clause... and declared war on his entire family."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-glass-crown",
+      "title": "Glass Crown",
+      "genre": "Revenge",
+      "language": "English",
+      "synopsis": "She returns to the city that ruined her, one episode at a time. Audio and text are available today.",
+      "episode_count": 128,
+      "voices": {
+        "edge": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-6%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "ca53a13183353636",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Glass Crown. <short pause> Episode 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Five years ago, this city took everything from Mara. Her name, her home, her sister."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Tonight, she steps off the midnight train in a borrowed coat and a stranger's face."
+          },
+          {
+            "mood": "tense",
+            "text": "At the gala, the man who ruined her raises a glass... and looks right through her."
+          },
+          {
+            "mood": "whisper",
+            "text": "He doesn't remember her. Good. That makes the next part so much easier."
+          },
+          {
+            "mood": "dramatic",
+            "text": "One episode at a time, she will take back EVERYTHING — starting with his crown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-night-ledger",
+      "title": "The Night Ledger",
+      "genre": "Horror/Thriller",
+      "language": "English",
+      "synopsis": "Every unpaid debt has a witness. Follow the voiced thriller while video versions are in production.",
+      "episode_count": 141,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-HollieNeural",
+          "rate": "+6%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "039733bc341cae71",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Night Ledger. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The old pawnshop on Vesper Street keeps a leather ledger no one is ever allowed to read."
+          },
+          {
+            "mood": "tense",
+            "text": "When Theo opens it after closing, he finds every debt in town, written in fresh ink."
+          },
+          {
+            "mood": "whisper",
+            "text": "And beside each name... a witness. Someone who saw. Someone who remembers everything."
+          },
+          {
+            "mood": "urgent",
+            "text": "<gasp> The newest entry is his own name — dated tonight, at midnight."
+          },
+          {
+            "mood": "ominous",
+            "text": "Behind him, the shop bell rings softly. But the front door is still locked."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-ember-court",
+      "title": "Ember Court",
+      "genre": "Fantasy",
+      "language": "English",
+      "synopsis": "A court mage bargains with a dying star. Enjoy the current audio season while video stays in production.",
+      "episode_count": 119,
+      "voices": {
+        "edge": {
+          "voice": "en-US-EricNeural",
+          "rate": "+0%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "9f357d46b213518d",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ember Court. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "High above the Ember Court, a star is dying. Only Court Mage Ilyra can hear it weep."
+          },
+          {
+            "mood": "tender",
+            "text": "\"Save me,\" it pleads, its light flickering like a candle in the wind."
+          },
+          {
+            "mood": "tense",
+            "text": "The price is steep: one memory for every night the star survives."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Ilyra agrees without hesitation. What is a memory, against a sky full of light?"
+          },
+          {
+            "mood": "ominous",
+            "text": "Then she wakes at dawn... and can't remember the name of the queen she swore to protect."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-001-iron-harbor",
+      "title": "Bakal na Daungan",
+      "genre": "Action",
+      "language": "Tagalog",
+      "synopsis": "Ang habulan sa daungan ay ginagawang laban ang isang simpleng trabaho, at naririnig ito ng buong lungsod.",
+      "episode_count": 118,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-5%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "2cc8cef807539e42",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Bakal na Daungan. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Isang kahon lang ang ihahatid ni Rico sa pier. Simpleng trabaho, sabi nila."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pero bago pa siya makarating sa bodega, tatlong motor na ang humahabol sa kanya!"
+          },
+          {
+            "mood": "excited",
+            "text": "Lumipad siya sa ibabaw ng mga container, umuugong ang bakal sa bawat yapak. <gasp> Muntik na!"
+          },
+          {
+            "mood": "tense",
+            "text": "Sa radyo ng mga pulis, sa mga bintana ng lungsod... lahat nakikinig na sa habulang ito."
+          },
+          {
+            "mood": "dramatic",
+            "text": "At nang buksan niya ang kahon, napagtanto niya — hindi pala siya ang mensahero. Siya ang target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-002-ashen-gate",
+      "title": "Pinto ng Abo",
+      "genre": "Fantasy",
+      "language": "Tagalog",
+      "synopsis": "May lumang sumpa na gumising sa ilalim ng lumang distrito, at ang natitirang mapa ay nakasulat sa abo.",
+      "episode_count": 147,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-9%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "88c9cb063439526b",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Pinto ng Abo. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa ilalim ng lumang distrito, may pintong hindi nabuksan sa loob ng isang daang taon."
+          },
+          {
+            "mood": "ominous",
+            "text": "Ngayong gabi, umihip ang mainit na hangin mula sa mga bitak nito. Gising na ang sumpa."
+          },
+          {
+            "mood": "tense",
+            "text": "Ang tanging mapa ay nakasulat sa abo. Bawat hakbang ni Lira, may isang linyang nabubura."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Kailangan niyang tandaan ang daan... bago ito tuluyang maglaho."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Sa dulo ng lagusan, may boses na tumawag sa pangalan niya. Boses ng kanyang ina."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-003-velvet-tide",
+      "title": "Alon na Pelus",
+      "genre": "Romance",
+      "language": "Tagalog",
+      "synopsis": "Dalawang magkaribal ang laging nagtatagpo sa hilagang linya hanggang mabasag ang kasinungalingan sa pagitan nila.",
+      "episode_count": 173,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-5%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "718786a7f818ea01",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Alon na Pelus. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Tuwing umaga, sa hilagang linya, iisang upuan ang pinag-aagawan nina Mara at Daniel."
+          },
+          {
+            "mood": "warm",
+            "text": "Magkaribal sila sa trabaho, sa tren, sa lahat. Pero bakit laging may dala siyang kape para sa kanya?"
+          },
+          {
+            "mood": "tender",
+            "text": "Isang gabi, umulan nang malakas. Pinayungan siya ni Daniel, at sandaling tumahimik ang mundo."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> Pero kinabukasan, may nakitang dokumento si Mara. Nandoon ang pangalan niya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Lahat pala ng ngiti, lahat ng kape, lahat ng payong... ay bahagi ng isang kasinungalingan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-004-crown-of-cinders",
+      "title": "Korona ng Uling",
+      "genre": "Billionaire Romance",
+      "language": "Tagalog",
+      "synopsis": "Isang tahimik na kasunduan sa distrito ng salamin ang naglagay sa dalawang magkaibang mundo sa iisang naka-lock na opisina.",
+      "episode_count": 235,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-6%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "8ed18532a85fc8a8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Korona ng Uling. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa tuktok ng distrito ng salamin, may kasunduang pinirmahan nang walang saksi."
+          },
+          {
+            "mood": "tense",
+            "text": "Si Celine, isang simpleng accountant na baon sa utang. Si Adrian, tagapagmana ng bilyong imperyo."
+          },
+          {
+            "mood": "playful",
+            "text": "At ngayon, pareho silang nakakulong sa iisang opisina — at ayaw bumukas ng pinto. <chuckle>"
+          },
+          {
+            "mood": "tender",
+            "text": "Sa gitna ng mga papeles at malamig na kape, unti-unting lumambot ang mga mata niya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Hanggang sa mabasa ni Celine ang huling pahina. Hindi negosyo ang kasunduan. Kasal ito."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-005-midnight-courier",
+      "title": "Mensahero ng Hatinggabi",
+      "genre": "Revenge",
+      "language": "Tagalog",
+      "synopsis": "May bumalik sa palengke ng gabi na may listahan ng mga pangalan at isang season para singilin ang mga ito.",
+      "episode_count": 225,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-4%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "381b191da41114a6",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mensahero ng Hatinggabi. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "ominous",
+            "text": "Limang taon siyang nawala. Ngayong gabi, bumalik siya sa palengke ng gabi, nakasuot ng itim."
+          },
+          {
+            "mood": "tense",
+            "text": "Sa bulsa niya, isang lumang listahan. Pitong pangalan, pitong taong nagtaksil sa kanya."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> Naaalala pa niya ang apoy, ang sigaw, ang pamilyang hindi na niya nakita muli."
+          },
+          {
+            "mood": "whisper",
+            "text": "Isa-isa niyang sisingilin ang bawat utang... bago matapos ang season. Walang makakatakas."
+          },
+          {
+            "mood": "dramatic",
+            "text": "At ang unang pangalan sa listahan? Ang lalaking nagpalaki sa kanya na parang tunay na anak."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-006-salt-and-cipher",
+      "title": "Asin at Liwanag",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Nananatiling bukas ang ilaw sa istasyon ng ilog pagkalipas ng hatinggabi, at may sumasagot kapag kumukurap ang mga ito.",
+      "episode_count": 101,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-12%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "8eae6a40c60218c8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Asin at Liwanag. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sarado na ang istasyon ng ilog pagsapit ng hatinggabi. Pero hindi namamatay ang mga ilaw."
+          },
+          {
+            "mood": "tense",
+            "text": "Isang gabi, kumurap ang ilaw nang tatlong beses. Kumurap pabalik si Nilo, pabiro lang."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Sumagot ito. Tatlong kurap... tapos isa... tapos ang pangalan niya, letra por letra."
+          },
+          {
+            "mood": "tense",
+            "text": "Nagsaboy siya ng asin sa pintuan, gaya ng turo ng lola niya. Pero patuloy pa rin ang mga kurap."
+          },
+          {
+            "mood": "ominous",
+            "text": "Ngayon, ang huling mensahe ay iisang salita lang. Nandito."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-007-the-last-broadcast",
+      "title": "Huling Ulat",
+      "genre": "Thriller",
+      "language": "Tagalog",
+      "synopsis": "Isang nawawalang file mula sa mataas na hukuman ang humila sa isang ordinaryong saksi papasok sa papaliit na lambat.",
+      "episode_count": 133,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "+4%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "f9e40e6396a801e4",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Huling Ulat. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Isang file ang nawala sa mataas na hukuman. Walang nakakaalam kung ano ang laman nito."
+          },
+          {
+            "mood": "tense",
+            "text": "Si Ana, isang tagalinis, ang huling nakakita sa opisinang iyon bago ito isinara."
+          },
+          {
+            "mood": "urgent",
+            "text": "Kinabukasan, may sumusunod na sa kanya. Sa telepono niya, may ibang boses na nakikinig."
+          },
+          {
+            "mood": "whisper",
+            "text": "Hindi niya alam kung sino ang kakampi... at kung sino ang unti-unting nagpapaliit sa lambat."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Pagkatapos, sa loob ng sarili niyang bag, nakita niya ito. Ang nawawalang file. <gasp>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-008-paper-moons",
+      "title": "Buwan na Papel",
+      "genre": "Comedy",
+      "language": "Tagalog",
+      "synopsis": "Isang maling desisyon sa bayan sa hangganan ang naging linggo na walang makapagpaliwanag nang hindi napapangiti.",
+      "episode_count": 153,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-7%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "10be3d68c6980c27",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Buwan na Papel. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Sa bayan sa hangganan, iisang desisyon lang ang ginawa ni Kapitan Bert. Isang maling desisyon."
+          },
+          {
+            "mood": "excited",
+            "text": "Inanunsyo niyang may pista ng buwan — kahit wala pang nakakaalam kung ano iyon!"
+          },
+          {
+            "mood": "playful",
+            "text": "Ngayon, gumagawa ang buong barangay ng mga buwang papel. May kambing pang nakakorona. <chuckle>"
+          },
+          {
+            "mood": "warm",
+            "text": "Isang buong linggo ng kaguluhan. Hanggang ngayon, walang makapagkuwento nito nang hindi napapangiti."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Pero bukas na ang pista... at kararating lang ng gobernador para manood, kasama ang mga reporter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-009-red-lantern-run",
+      "title": "Takbo ng Pulang Parol",
+      "genre": "Mystery",
+      "language": "Tagalog",
+      "synopsis": "Isang naka-lock na silid sa archive ang nag-iwan ng isang palatandaan at napakaraming taong may dahilan para itago ito.",
+      "episode_count": 182,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "+5%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "d71cb1b50fb4d650",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Takbo ng Pulang Parol. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Naka-lock mula sa loob ang silid sa archive. Walang bintana. Walang ibang daan palabas."
+          },
+          {
+            "mood": "tense",
+            "text": "Sa gitna ng sahig, isang pulang parol na nakasindi pa — at walang tao sa paligid."
+          },
+          {
+            "mood": "somber",
+            "text": "Isang palatandaan lang ang naiwan: isang punit na pahina. May petsa ito, dalawampung taon na ang nakalipas."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> At bawat taong tinanong ni Inspektor Ramos... may dahilan para itago ito."
+          },
+          {
+            "mood": "ominous",
+            "text": "Ngayong gabi, may isa pang pulang parol na sumindi. Sa ibang silid na naka-lock."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-010-quiet-knives",
+      "title": "Tahimik na Talim",
+      "genre": "Sci-Fi",
+      "language": "Tagalog",
+      "synopsis": "May senyas mula sa mababang distrito na dumating nang huli ng maraming taon at nagsimulang baguhin ang mga taong nakarinig nito.",
+      "episode_count": 205,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "+4%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "2272d378b6ecd911",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Tahimik na Talim. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Isang senyas ang dumating sa mababang distrito. Ipinadala ito labinlimang taon na ang nakararaan."
+          },
+          {
+            "mood": "tense",
+            "text": "Ang mga nakarinig nito, hindi na natutulog. Nagsasalita sila sa wikang hindi pa naririnig."
+          },
+          {
+            "mood": "urgent",
+            "text": "Si Jomar, isang technician, ang tanging nakakaintindi sa mga numerong nakatago sa ingay."
+          },
+          {
+            "mood": "somber",
+            "text": "Gabi-gabi niyang pinakikinggan ang recording. Unti-unti, nagbabago ang buong distrito."
+          },
+          {
+            "mood": "whisper",
+            "text": "Hindi pala ito mensahe... <short pause> Isa itong babala."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Ngayong gabi, narinig niya ito. Hindi sa radyo... kundi sa loob ng sarili niyang ulo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-011-glass-orchard",
+      "title": "Hardin ng Salamin",
+      "genre": "Historical",
+      "language": "Tagalog",
+      "synopsis": "Sa daungan, maaaring baguhin ng isang ipinagbabawal na alyansa ang isang dinastiya bago matapos ang season.",
+      "episode_count": 243,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "+4%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "335331e4e491c35f",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Hardin ng Salamin. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Taong 1890. Sa daungan, dumating ang barkong may dalang lihim ng dalawang angkan."
+          },
+          {
+            "mood": "tense",
+            "text": "Si Isabel, anak ng gobernador. Si Tomas, anak ng rebeldeng pinaghahanap ng buong hukbo."
+          },
+          {
+            "mood": "tender",
+            "text": "Sa hardin ng salamin, nagkita sila sa ilalim ng buwan. Doon nabuo ang ipinagbabawal na alyansa."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> Kung malaman ito ng kanilang mga pamilya, dugo ang magiging kapalit."
+          },
+          {
+            "mood": "ominous",
+            "text": "Pero may matang nakamasid na sa kanila mula sa dilim. At may sulat nang ipinadala sa palasyo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-012-northbound-vow",
+      "title": "Panata sa Hilaga",
+      "genre": "Drama",
+      "language": "Tagalog",
+      "synopsis": "Kailangang pumili ng isang pamilya sa lumang distrito sa pagitan ng katotohanan at ng buhay na itinayo nila sa katahimikan.",
+      "episode_count": 107,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "+4%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "22ee757157d533c8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Panata sa Hilaga. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Dalawampung taon nang tahimik ang pamilya Reyes sa lumang distrito. Masaya, buo, payapa."
+          },
+          {
+            "mood": "somber",
+            "text": "Pero isang araw, may sulat na dumating mula sa hilaga, mula sa taong matagal nang patay."
+          },
+          {
+            "mood": "tense",
+            "text": "Nanginginig ang kamay ni Nanay Lorna habang binabasa ito. Kilala niya ang sulat-kamay."
+          },
+          {
+            "mood": "tender",
+            "text": "<breath> Kung sasabihin niya ang totoo, guguho ang lahat ng itinayo nila sa katahimikan."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Pero kung mananahimik siya... may anak siyang hindi na kailanman makakaalam kung sino talaga siya."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-013-copper-saints",
+      "title": "Mga Santong Tanso",
+      "genre": "Adventure",
+      "language": "Tagalog",
+      "synopsis": "Isang hindi tapos na mapa ang nagdala sa isang grupo palabas ng hilagang linya papunta sa lupaing hindi dapat umiral.",
+      "episode_count": 145,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "+4%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "7672d9263f067582",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mga Santong Tanso. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "excited",
+            "text": "Isang mapang hindi tapos, natagpuan sa loob ng lumang santong tanso sa simbahan!"
+          },
+          {
+            "mood": "playful",
+            "text": "Lima silang magkakaibigan, isang lumang jeep, at baon na pandesal. Ano pa ba ang kailangan?"
+          },
+          {
+            "mood": "mysterious",
+            "text": "Lampas sa hilagang linya, naglaho ang kalsada. Sa harap nila, isang lambak na wala sa kahit anong mapa."
+          },
+          {
+            "mood": "tense",
+            "text": "Ang mga puno ay kumikinang na parang tanso, at may mga yapak na sumusunod sa kanila."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Doon nila napansin — sila mismo ang nakaguhit sa huling pahina ng mapa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-014-after-the-floodlights",
+      "title": "Pagkatapos ng Ilaw",
+      "genre": "Crime",
+      "language": "Tagalog",
+      "synopsis": "Isang malinis na trabaho sa distrito ng salamin ang nabigo, at sabay-sabay na naningil ang bawat utang na loob.",
+      "episode_count": 215,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-5%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "6df2bd933e050fdd",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Pagkatapos ng Ilaw. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Malinis dapat ang trabaho. Isang vault sa distrito ng salamin, sampung minuto, walang sugatan."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pero biglang sumindi ang mga floodlight. Bukas na ang vault — at wala na itong laman!"
+          },
+          {
+            "mood": "somber",
+            "text": "Nagkawatak-watak ang grupo sa dilim. Isa-isa, dumating ang mga taong pinagkakautangan nila."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Sabay-sabay na naningil ang bawat utang na loob... at walang ligtas."
+          },
+          {
+            "mood": "ominous",
+            "text": "May isa sa kanila na naunang pumasok sa vault. At kasama pa rin nila siya ngayong gabi, nakangiti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-015-hollow-season",
+      "title": "Hungkag na Panahon",
+      "genre": "Supernatural",
+      "language": "Tagalog",
+      "synopsis": "Nagsimulang mag-iwan ng sulat ang mga yumao sa palengke ng gabi, at kailangang magpasya ang mga buhay kung sino ang paniniwalaan.",
+      "episode_count": 115,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "+0%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "bfda746e75d10bed",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Hungkag na Panahon. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Tuwing madaling-araw sa palengke ng gabi, may mga sulat na lumilitaw sa bakanteng puwesto."
+          },
+          {
+            "mood": "tender",
+            "text": "Sulat-kamay ng mga yumao. Mga paalam na hindi nasabi, mga paumanhing naudlot, mga lihim na ibinaon."
+          },
+          {
+            "mood": "tense",
+            "text": "Pero may mga sulat ding nag-aakusa. Pinapangalanan nila ang mga buhay na may kasalanan."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Sino ang paniniwalaan? Ang mga patay... o ang mga kapitbahay mo?"
+          },
+          {
+            "mood": "ominous",
+            "text": "Kaninang umaga, may sulat para kay Carmen. Nakapirma ang pangalan ng ama niya — na buhay pa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-016-bright-ruin",
+      "title": "Maliwanag na Guho",
+      "genre": "Family",
+      "language": "Tagalog",
+      "synopsis": "Tatlong henerasyon sa istasyon ng ilog ang nagbabahagi ng iisang bahay at isang lihim na ayaw manatili sa itaas.",
+      "episode_count": 123,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-8%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "c331347c3bb5e0ef",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Maliwanag na Guho. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Sa istasyon ng ilog, may lumang bahay ng tatlong henerasyon. Si Lola, si Nanay, at si Bea."
+          },
+          {
+            "mood": "playful",
+            "text": "Maingay sa hapunan, laging may away sa remote, laging may sobrang kanin. <chuckle>"
+          },
+          {
+            "mood": "mysterious",
+            "text": "Pero may silid sa itaas na walang pumapasok. At tuwing gabi, may naririnig na yabag doon."
+          },
+          {
+            "mood": "somber",
+            "text": "Sabi ni Lola, huwag na raw galawin. Pero nakita ni Bea ang luha sa mga mata niya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Ngayong gabi, bukas ang pinto ng silid. At may ilaw sa loob."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-017-the-second-key",
+      "title": "Pangalawang Susi",
+      "genre": "Slice of Life",
+      "language": "Tagalog",
+      "synopsis": "Ang ordinaryong araw sa mataas na hukuman ay naging season ng maliliit na pangako, huling tren, at pangalawang pagkakataon.",
+      "episode_count": 170,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-10%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "a71d0b809958f668",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Pangalawang Susi. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Klerk si Joy sa mataas na hukuman. Kape, papeles, at huling tren pauwi. Paulit-ulit, araw-araw."
+          },
+          {
+            "mood": "playful",
+            "text": "Isang araw, may naiwang susi sa mesa niya. May tag pa: Para sa pangalawang pagkakataon."
+          },
+          {
+            "mood": "tender",
+            "text": "Sa huling tren, may lalaking may hawak ng kaparehong susi. Kilala niya ang ngiting iyon."
+          },
+          {
+            "mood": "hopeful",
+            "text": "<breath> Ang kababata niya. Ang taong pinangakuan niya noon na siguradong babalik siya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Bumukas ang pinto ng tren. Bababa ba siya... o hahayaan ulit niyang lumampas?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-018-marigold-protocol",
+      "title": "Protokol na Marigold",
+      "genre": "Action",
+      "language": "Tagalog",
+      "synopsis": "Sinundan ng isang tagapaghatid ang maling sobre hanggang sa bayan sa hangganan, at doon nagsimula ang habulan.",
+      "episode_count": 175,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-10%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "e142ad4ddeb676f0",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Protokol na Marigold. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Sanay si Leo sa mga sobre. Ihatid, papirmahan, umalis. Walang tanong, walang problema."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pero mali ang sobreng nadampot niya ngayon. May tatak itong dilaw na bulaklak — Marigold."
+          },
+          {
+            "mood": "excited",
+            "text": "Sinundan niya ang may-ari hanggang sa bayan sa hangganan. Tapos nagsimula ang putukan! <gasp>"
+          },
+          {
+            "mood": "urgent",
+            "text": "Tumakbo siya sa makikitid na eskinita, yakap ang sobre, habang humahabol ang itim na van."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Nang buksan niya ito, larawan niya ang nasa loob. At isang salita lang na nakasulat sa pula: Burahin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-019-dustyard-kings",
+      "title": "Mga Hari ng Alikabok",
+      "genre": "Fantasy",
+      "language": "Tagalog",
+      "synopsis": "Sa ilalim ng archive, may pintuang hindi dapat buksan, at ang tanging gabay ay abo sa sahig.",
+      "episode_count": 204,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-9%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "cee32472dd329e7c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mga Hari ng Alikabok. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa ilalim ng archive, sa pinakamalalim na palapag, may pintuang gawa sa itim na bato."
+          },
+          {
+            "mood": "ominous",
+            "text": "Ayon sa alamat, dito natutulog ang mga hari ng alikabok. At hindi ito dapat buksan."
+          },
+          {
+            "mood": "tense",
+            "text": "Ang tanging gabay ni Migo ay abo sa sahig. Mga bakas ng paa — palabas, hindi papasok."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> May lumabas na pala... bago pa siya dumating."
+          },
+          {
+            "mood": "dramatic",
+            "text": "At sa likod niya, dahan-dahang sumara ang mabigat na pintuan ng archive. Nakakulong na siya."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-020-silver-static",
+      "title": "Pilak na Ingay",
+      "genre": "Romance",
+      "language": "Tagalog",
+      "synopsis": "Paulit-ulit silang nagkakasalubong sa mababang distrito hanggang hindi na nila kayang itago ang tunay na dahilan.",
+      "episode_count": 230,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-12%",
+          "pitch": "+8Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "71399e9784b55003",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Pilak na Ingay. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Sa mababang distrito, may tindahan ng lumang radyo. Doon laging nagkakasalubong sina Paolo at Jen."
+          },
+          {
+            "mood": "playful",
+            "text": "Nagkataon lang daw, sabi nila. Pero pang-sampung beses na ngayong buwan. <chuckle>"
+          },
+          {
+            "mood": "tender",
+            "text": "Isang gabi, sabay nilang hinawakan ang iisang radyo. Mahinang ingay, parang tibok ng puso."
+          },
+          {
+            "mood": "somber",
+            "text": "Hindi na nila kayang itago ang totoo. Hindi aksidente ang bawat pagkikita — sinadya nila ito."
+          },
+          {
+            "mood": "hopeful",
+            "text": "At mula sa radyong iyon, may lumang boses na tumawag sa kanilang dalawa... sa kanilang mga pangalan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-021-house-of-low-tide",
+      "title": "Bahay ng Kati",
+      "genre": "Billionaire Romance",
+      "language": "Tagalog",
+      "synopsis": "Isang lihim na alok sa daungan ang nagkulong sa tagapagmana at sa babaeng ayaw niyang maging kasosyo.",
+      "episode_count": 145,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-3%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "f128f2cc8d6a6d92",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Bahay ng Kati. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa dulo ng daungan, may mansyong lumilitaw lang kapag kati ang dagat."
+          },
+          {
+            "mood": "tense",
+            "text": "Doon dinala si Alyssa para sa isang lihim na alok. Ang kapalit: ang negosyo ng kanyang ama."
+          },
+          {
+            "mood": "playful",
+            "text": "Ang kausap niya? Si Gabriel, ang mayabang na tagapagmanang kinaiinisan niya mula kolehiyo."
+          },
+          {
+            "mood": "tender",
+            "text": "Nang tumaas ang tubig at nakulong sila, may nakita siyang lungkot sa likod ng yabang niya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Hanggang sa sabihin niya: Hindi ka kasosyo dito, Alyssa. Ikaw ang kontrata. <gasp>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-022-neon-pilgrim",
+      "title": "Peregrinong Neon",
+      "genre": "Revenge",
+      "language": "Tagalog",
+      "synopsis": "Bumalik siya sa lumang distrito dala ang mga pangalang dapat managot, isa-isa, bago matapos ang gabi.",
+      "episode_count": 135,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-10%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "deba76549b0bff0c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Peregrinong Neon. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "ominous",
+            "text": "Kumikislap ang mga neon sa lumang distrito nang bumaba siya sa huling bus. May dala siyang lumang bag."
+          },
+          {
+            "mood": "somber",
+            "text": "Sampung taon na mula nang iwan siyang patay sa eskinitang ito. Pero hindi siya namatay."
+          },
+          {
+            "mood": "tense",
+            "text": "Sa kamay niya, apat na pangalan. Apat na taong dapat managot bago sumikat ang araw. Walang palugit."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Isa-isa. Walang mamadaliin. Walang patatawarin. Walang awa."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Pero nang kumatok siya sa unang pinto, ang bumungad ay ang babaeng minahal niya noon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-023-the-borrowed-name",
+      "title": "Hiniram na Pangalan",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "May tumatawag mula sa hilagang linya gamit ang pangalan ng taong matagal nang nawala.",
+      "episode_count": 158,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-10%",
+          "pitch": "+2Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "1f9aedf809000cc1",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Hiniram na Pangalan. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Alas-tres ng madaling-araw nang tumunog ang telepono ni Rina. Galing sa hilagang linya."
+          },
+          {
+            "mood": "tense",
+            "text": "Ate? Ako ito, si Miko. Pero pitong taon nang nawawala ang bunsong kapatid niya — walang bakas, walang paalam."
+          },
+          {
+            "mood": "whisper",
+            "text": "Ang boses... kapareho. Ang tawa, ang paghinga. Pero may mali sa pagbigkas niya ng pangalan."
+          },
+          {
+            "mood": "tense",
+            "text": "Gabi-gabi itong tumatawag. Papalapit nang papalapit ang mga istasyong binabanggit nito."
+          },
+          {
+            "mood": "ominous",
+            "text": "Ngayong gabi, hindi na ito tumawag. Kumatok na lang ito sa pinto ng kwarto niya. <gasp>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-024-winter-dividend",
+      "title": "Kita ng Taglamig",
+      "genre": "Thriller",
+      "language": "Tagalog",
+      "synopsis": "Isang nawawalang kontrata sa distrito ng salamin ang naglagay sa isang saksi sa gitna ng pagsasara ng lambat.",
+      "episode_count": 190,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-9%",
+          "pitch": "+0Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "22d7f2c695253eb9",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Kita ng Taglamig. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Isang kontratang bilyon-bilyon ang halaga ang biglang nawala sa distrito ng salamin."
+          },
+          {
+            "mood": "tense",
+            "text": "Si Marco, isang tahimik na junior analyst, ang huling pumirma sa log bago ito naglaho."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pinatay ang security camera. Binura ang mga email. At siya ngayon ang itinuturo ng lahat!"
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Unti-unting sumasara ang lambat... at may nagpadala sa kanya ng text: Tumakbo ka."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Galing ito sa numero ng boss niya. Ang boss niyang natagpuang patay sa opisina kaninang umaga."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-025-black-orchid-line",
+      "title": "Linya ng Itim na Orkid",
+      "genre": "Comedy",
+      "language": "Tagalog",
+      "synopsis": "Isang maling biyahe sa palengke ng gabi ang naging linggo ng palitan ng pagkakakilanlan at tawanan.",
+      "episode_count": 210,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-10%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "b03aaf36ca322ab2",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Linya ng Itim na Orkid. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Maling jeep ang nasakyan ni Dodong. Sa halip na trabaho, napunta siya sa palengke ng gabi."
+          },
+          {
+            "mood": "excited",
+            "text": "Doon, napagkamalan siyang sikat na chef ng Itim na Orkid — at may kompetisyon mamaya!"
+          },
+          {
+            "mood": "playful",
+            "text": "Hindi siya marunong magluto. Ang alam lang niya, magprito ng itlog, at minsan sunog pa. <chuckle>"
+          },
+          {
+            "mood": "excited",
+            "text": "Samantala, ang tunay na chef, napagkamalang si Dodong at ipinadala sa opisina niya!"
+          },
+          {
+            "mood": "dramatic",
+            "text": "At ngayon, nakatingin na sa kanya ang mga hurado... naghihintay ng obra maestra."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-026-fault-lines",
+      "title": "Mga Lamar",
+      "genre": "Mystery",
+      "language": "Tagalog",
+      "synopsis": "May naka-lock na silid sa istasyon ng ilog, at bawat kapitbahay ay may iba't ibang bersyon ng nangyari.",
+      "episode_count": 239,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "+6%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "fd64e2890e2593aa",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mga Lamar. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa istasyon ng ilog, may silid na naka-lock mula sa loob. Sa loob, isang upuang nakataob."
+          },
+          {
+            "mood": "tense",
+            "text": "Narinig daw ni Aling Puring ang sigaw nang alas-diyes. Sabi naman ni Mang Ben, alas-dose pa raw."
+          },
+          {
+            "mood": "somber",
+            "text": "Bawat kapitbahay, may sariling bersyon ng gabing iyon. Bawat kuwento, may butas na hindi tugma."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Si Detektib Cruz lang ang nakapansin ng kakaiba. Pare-pareho silang nagsisinungaling."
+          },
+          {
+            "mood": "ominous",
+            "text": "Dahil ang taong sinasabi nilang nawawala... ay nakita pang naglalakad sa pantalan kahapon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-027-skybridge-pact",
+      "title": "Kasunduan sa Tulay",
+      "genre": "Sci-Fi",
+      "language": "Tagalog",
+      "synopsis": "Dumating ang mensahe mula sa mataas na hukuman nang huli na, at binabago nito ang mga taong nakikinig.",
+      "episode_count": 171,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-8%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "e8de07176619d977",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Kasunduan sa Tulay. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa tulay sa himpapawid ng mataas na hukuman, dumating ang mensaheng ipinadala bukas pa."
+          },
+          {
+            "mood": "tense",
+            "text": "Huli na raw ito ng isang araw. Pero paano mahuhuli ang mensaheng galing sa hinaharap?"
+          },
+          {
+            "mood": "urgent",
+            "text": "Ang mga nakarinig, nagsimulang magbago. Ang alaala nila, unti-unting napapalitan ng ibang buhay."
+          },
+          {
+            "mood": "whisper",
+            "text": "Si Liza lang ang nakakaalala ng dati... at alam niyang siya ang nagpadala ng mensahe."
+          },
+          {
+            "mood": "dramatic",
+            "text": "May isang araw lang siya para pigilan ang sarili niya. <long pause> Nagsimula na ang orasan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-028-the-kindly-stranger",
+      "title": "Mabait na Estranghero",
+      "genre": "Historical",
+      "language": "Tagalog",
+      "synopsis": "Sa bayan sa hangganan, ang isang ipinagbabawal na alyansa ay maaaring magpabagsak ng isang angkan.",
+      "episode_count": 209,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "+2%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "c5ee74ff7eb1ee53",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mabait na Estranghero. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Taong 1872. Sa bayan sa hangganan, matagal nang magkaaway ang angkang Villanueva at Salcedo."
+          },
+          {
+            "mood": "warm",
+            "text": "Isang gabi ng bagyo, isang estranghero ang tumulong kay Elena na makauwi nang ligtas."
+          },
+          {
+            "mood": "tender",
+            "text": "Mabait ang kanyang mga mata, mahinahon ang tinig. Hindi niya sinabi ang kanyang pangalan."
+          },
+          {
+            "mood": "tense",
+            "text": "Linggo-linggo silang nagkita nang lihim sa lumang simbahan. Nabuo ang alyansang maaaring magpabagsak ng angkan."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Sa mismong kasal ng kapatid niya, ipinakilala ang panganay ng mga Salcedo. Siya iyon. <gasp>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-029-ember-dividend",
+      "title": "Ember Dividend",
+      "genre": "Drama",
+      "language": "English",
+      "synopsis": "A quiet family in the archive must choose between the truth and the life they built on silence.",
+      "episode_count": 220,
+      "voices": {
+        "edge": {
+          "voice": "en-US-SteffanNeural",
+          "rate": "-5%",
+          "pitch": "+1Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "6476a0204c3aa2ef",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ember Dividend. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "The Hollis family has kept the city archive for three generations. Quiet. Careful. Proud."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Then Nora finds a sealed box in the basement, with her father's handwriting on the lid."
+          },
+          {
+            "mood": "tense",
+            "text": "Inside are letters about a fire everyone swore was an accident. It was not."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> If she tells the truth, the life they built on silence falls apart."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Downstairs, her father calls her name — and for the first time, he sounds afraid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-030-cold-room-theory",
+      "title": "Cold Room Theory",
+      "genre": "Adventure",
+      "language": "English",
+      "synopsis": "A half-finished map leads a crew out of the lower wards and into country that should not exist.",
+      "episode_count": 111,
+      "voices": {
+        "edge": {
+          "voice": "en-US-EmmaNeural",
+          "rate": "-3%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "8b91ac9f36fe5bb3",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Cold Room Theory. <short pause> Episode 1."
+          },
+          {
+            "mood": "excited",
+            "text": "Juno found the map in a cold room, half-finished and still damp with ink!"
+          },
+          {
+            "mood": "mysterious",
+            "text": "It showed a road out of the lower wards... toward country no survey has ever marked."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Her crew packed light and left at dawn, chasing the edge of the paper together."
+          },
+          {
+            "mood": "tense",
+            "text": "By noon, the map began drawing itself — always one step ahead of them."
+          },
+          {
+            "mood": "ominous",
+            "text": "And the next words it wrote, in shaking letters, were a warning: turn BACK now."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-031-laugh-track-city",
+      "title": "Laugh Track City",
+      "genre": "Crime",
+      "language": "English",
+      "synopsis": "A clean job in the harbor goes wrong, and every favor owed comes due before sunrise.",
+      "episode_count": 125,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+1%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "f6f785402681b816",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Laugh Track City. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "It was supposed to be easy. One crate, one boat, one quiet night in the harbor."
+          },
+          {
+            "mood": "tense",
+            "text": "Then the crate was empty, the boat was gone, and Rico's partner wasn't answering."
+          },
+          {
+            "mood": "urgent",
+            "text": "By midnight, every favor he ever owed came knocking at his door — all at once."
+          },
+          {
+            "mood": "whisper",
+            "text": "He has until sunrise to fix it. Or to disappear for good."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Then his phone buzzes. A single text from his missing partner: \"Don't trust ANYONE.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-032-the-unsent-letter",
+      "title": "The Unsent Letter",
+      "genre": "Supernatural",
+      "language": "English",
+      "synopsis": "The dead of the old quarter start leaving notes, and the living have to decide who to believe.",
+      "episode_count": 172,
+      "voices": {
+        "edge": {
+          "voice": "en-US-MichelleNeural",
+          "rate": "+5%",
+          "pitch": "-1Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "6af66312c249ce5c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Unsent Letter. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "In the old quarter, notes began appearing on doorsteps at dawn. Folded. Unsigned."
+          },
+          {
+            "mood": "tender",
+            "text": "One said only, \"I still keep the porch light on for you.\" Her late husband's words."
+          },
+          {
+            "mood": "tense",
+            "text": "Soon the whole quarter was reading letters from the dead — and arguing over them."
+          },
+          {
+            "mood": "whisper",
+            "text": "Because not every note was kind. Some of them were bitter accusations, naming names."
+          },
+          {
+            "mood": "ominous",
+            "text": "This morning, Lena found one with her name... and a date that hasn't happened yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-033-rogue-cartographer",
+      "title": "Rogue Cartographer",
+      "genre": "Family",
+      "language": "English",
+      "synopsis": "Three generations on the north line share one house and a secret that will not stay upstairs.",
+      "episode_count": 180,
+      "voices": {
+        "edge": {
+          "voice": "en-US-BrianNeural",
+          "rate": "-3%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "2916afa1dfc16f65",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Rogue Cartographer. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Grandma, Mom, and little Pip share one creaky house beside the north line."
+          },
+          {
+            "mood": "playful",
+            "text": "Pip draws maps of everything — the garden, the attic, even the cat's secret routes."
+          },
+          {
+            "mood": "mysterious",
+            "text": "But his newest map shows a room upstairs that no one in the family will talk about."
+          },
+          {
+            "mood": "somber",
+            "text": "Grandma's smile fades when she sees it. \"Pip... where did you learn about that room?\""
+          },
+          {
+            "mood": "whisper",
+            "text": "Pip points slowly at the ceiling. \"The lady up there drew it for me.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-034-palace-of-rain",
+      "title": "Palace of Rain",
+      "genre": "Slice of Life",
+      "language": "English",
+      "synopsis": "Ordinary days in the glass district become a season of small promises, late trains, and second chances.",
+      "episode_count": 227,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-OliverNeural",
+          "rate": "+5%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "20355029ad2a24b3",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Palace of Rain. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "In the glass district, the rain makes every lit window glow like a little palace."
+          },
+          {
+            "mood": "playful",
+            "text": "Mina misses the last train again — and so does the shy baker from the corner shop."
+          },
+          {
+            "mood": "tender",
+            "text": "They share an umbrella and a warm bun, and promise to catch the early train together."
+          },
+          {
+            "mood": "somber",
+            "text": "She has made promises like this before... and somehow broken every single one."
+          },
+          {
+            "mood": "hopeful",
+            "text": "<breath> But tomorrow morning, maybe, under the rain, she'll finally keep one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-035-static-bloom",
+      "title": "Static Bloom",
+      "genre": "Action",
+      "language": "English",
+      "synopsis": "A night-market chase turns a courier run into a fight the whole city can hear.",
+      "episode_count": 232,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AvaNeural",
+          "rate": "-6%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "4a7147a87169aefb",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Static Bloom. <short pause> Episode 1."
+          },
+          {
+            "mood": "excited",
+            "text": "Kai's job was simple: grab the package, cross the night market, deliver by ten."
+          },
+          {
+            "mood": "urgent",
+            "text": "Then three riders in black cut through the noodle stalls — heading straight for him!"
+          },
+          {
+            "mood": "tense",
+            "text": "He vaults a fruit cart, slides under a shutter, and the package in his arms starts to hum."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Every speaker in the market crackles at once, broadcasting his racing heartbeat."
+          },
+          {
+            "mood": "ominous",
+            "text": "Now the whole city can hear him. And so can the people who are hunting him."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-036-night-market-saint",
+      "title": "Night Market Saint",
+      "genre": "Fantasy",
+      "language": "English",
+      "synopsis": "An old spell wakes under the river station, and the only map left is written in salt.",
+      "episode_count": 114,
+      "voices": {
+        "edge": {
+          "voice": "en-US-RogerNeural",
+          "rate": "-11%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "f17e8a88900ba8d2",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Night Market Saint. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Deep beneath the river station, something old is waking. The tiles begin to sweat salt."
+          },
+          {
+            "mood": "tense",
+            "text": "Sela, a night-market charm seller, feels the ancient spell tug at her bones."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Her grandmother once left her a map, written in salt on a sheet of black glass."
+          },
+          {
+            "mood": "urgent",
+            "text": "But the river is rising fast tonight... and salt dissolves in water."
+          },
+          {
+            "mood": "dramatic",
+            "text": "She has one night to read the map — before the spell, and the whole city, drown."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-037-the-long-detour",
+      "title": "The Long Detour",
+      "genre": "Romance",
+      "language": "English",
+      "synopsis": "Two rivals keep crossing paths at the high court until the lie between them starts to crack.",
+      "episode_count": 140,
+      "voices": {
+        "edge": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "-9%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "0f70f21e1fd6660a",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Long Detour. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Iris and Callum argue cases at the high court like they were born to annoy each other."
+          },
+          {
+            "mood": "warm",
+            "text": "Yet they keep sharing the same elevator, the same coffee cart, the same late nights."
+          },
+          {
+            "mood": "tense",
+            "text": "Then she discovers the lie he told to win their very first case against each other."
+          },
+          {
+            "mood": "tender",
+            "text": "\"I did it to protect you,\" he says softly. \"You just never knew.\""
+          },
+          {
+            "mood": "dramatic",
+            "text": "And for the first time in years, Iris has no argument ready."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-038-ivory-switch",
+      "title": "Ivory Switch",
+      "genre": "Billionaire Romance",
+      "language": "English",
+      "synopsis": "A locked office in the border town puts an heir and a clerk on opposite sides of one deal.",
+      "episode_count": 202,
+      "voices": {
+        "edge": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+1%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "1781a6365b80a3fd",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ivory Switch. <short pause> Episode 1."
+          },
+          {
+            "mood": "tense",
+            "text": "The office door clicks shut. Locked. In a border town with no locksmith till morning."
+          },
+          {
+            "mood": "playful",
+            "text": "Inside: Julian Ward, heir to a fortune, and Rosa, the clerk who rejected his deal."
+          },
+          {
+            "mood": "warm",
+            "text": "Hours pass. Cold coffee, a shared jacket, and a laugh neither of them expected."
+          },
+          {
+            "mood": "tender",
+            "text": "\"You're not who I thought you were,\" she finally admits, smiling in the dark."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Then she finds the contract on his desk — with her family's land on the line."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-039-burn-notice-wedding",
+      "title": "Burn Notice Wedding",
+      "genre": "Revenge",
+      "language": "English",
+      "synopsis": "Someone returns to the archive with a list of names and one season to settle them.",
+      "episode_count": 192,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-HollieNeural",
+          "rate": "-2%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "e548210d00fa20e9",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Burn Notice Wedding. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "She walks into the city archive wearing white, like a bride with nowhere to be."
+          },
+          {
+            "mood": "somber",
+            "text": "Seven years ago, her wedding burned to the ground. So did her name, and her future."
+          },
+          {
+            "mood": "tense",
+            "text": "Now she carries a list. Seven names. And one season to settle every last one."
+          },
+          {
+            "mood": "whisper",
+            "text": "The old archivist looks up and recognizes her. His hands start to shake."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Because she is already smiling at him... and his name is first."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-040-cipher-garden",
+      "title": "Cipher Garden",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "The lights in the lower wards stay on after midnight, and something answers when they flicker.",
+      "episode_count": 124,
+      "voices": {
+        "edge": {
+          "voice": "en-US-EricNeural",
+          "rate": "+3%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "38aa064f5370e6ee",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Cipher Garden. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "In the lower wards, the old streetlights never go out. Not even long after midnight, in the fog."
+          },
+          {
+            "mood": "tense",
+            "text": "Nell counts the flickers from her window. Short. Long. Short. Like someone spelling."
+          },
+          {
+            "mood": "whisper",
+            "text": "One night, she flicks her bedroom lamp back once... just to see what happens."
+          },
+          {
+            "mood": "ominous",
+            "text": "<long pause> Every light on the street goes dark at the same moment."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Then, one by one, they flicker back on — each one a little closer to her door."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-041-south-pier-ghosts",
+      "title": "South Pier Ghosts",
+      "genre": "Thriller",
+      "language": "English",
+      "synopsis": "A missing file from the harbor pulls an ordinary witness into a closing net.",
+      "episode_count": 156,
+      "voices": {
+        "edge": {
+          "voice": "en-US-RogerNeural",
+          "rate": "-10%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "ce8841ae312d0942",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "South Pier Ghosts. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Dana only went to the harbor office to drop off a delivery. Nothing more."
+          },
+          {
+            "mood": "tense",
+            "text": "She saw a man slip a file under his coat — and he saw her see it."
+          },
+          {
+            "mood": "urgent",
+            "text": "By morning, the file is missing, the man is gone, and the police are at her door."
+          },
+          {
+            "mood": "whisper",
+            "text": "They say she was the last person in that office. Alone, with the cabinet open."
+          },
+          {
+            "mood": "ominous",
+            "text": "Someone is building a story around her. And the net is closing fast."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-042-golden-handcuffs",
+      "title": "Golden Handcuffs",
+      "genre": "Comedy",
+      "language": "English",
+      "synopsis": "One bad decision in the old quarter snowballs into a week nobody can explain with a straight face.",
+      "episode_count": 176,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-OliverNeural",
+          "rate": "+4%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "3f39952453e7642c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Golden Handcuffs. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Benny only wanted to win a bet. So he wore the mayor's golden handcuffs to brunch."
+          },
+          {
+            "mood": "excited",
+            "text": "Then the tiny key fell into a soup pot — and the soup pot got sold!"
+          },
+          {
+            "mood": "playful",
+            "text": "Now he's chasing a stranger across the old quarter, cuffed to a parade float."
+          },
+          {
+            "mood": "excited",
+            "text": "<chuckle> And somehow, the whole town thinks he's this year's grand marshal."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Then the real mayor steps onto the float... asking very politely where her handcuffs went."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-043-the-last-rehearsal",
+      "title": "The Last Rehearsal",
+      "genre": "Mystery",
+      "language": "English",
+      "synopsis": "A locked room on the north line leaves one clue and too many people with a reason to hide it.",
+      "episode_count": 205,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+3%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "a77dc17f82d00f64",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Last Rehearsal. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The theater on the north line held its final rehearsal behind locked doors."
+          },
+          {
+            "mood": "tense",
+            "text": "By morning, the lead actor was gone. The room was still locked from the inside."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Only one clue remained: a script page with a single line circled in red."
+          },
+          {
+            "mood": "whisper",
+            "text": "Every cast member had a reason to hide it. And every one of them is lying."
+          },
+          {
+            "mood": "ominous",
+            "text": "The circled line reads: \"Someone in this room won't see opening night.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-044-marble-witness",
+      "title": "Marble Witness",
+      "genre": "Sci-Fi",
+      "language": "English",
+      "synopsis": "A signal from the glass district arrives years late and starts rewriting the people who hear it.",
+      "episode_count": 228,
+      "voices": {
+        "edge": {
+          "voice": "en-US-GuyNeural",
+          "rate": "+6%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "f8713da501d0ed2b",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Marble Witness. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The signal reached the glass district twelve years too late. Nobody knows who sent it."
+          },
+          {
+            "mood": "tense",
+            "text": "Everyone who heard it started remembering things that never happened to them."
+          },
+          {
+            "mood": "somber",
+            "text": "Ava's little brother now calls her by a stranger's name... and he means it."
+          },
+          {
+            "mood": "urgent",
+            "text": "She traces the broadcast to an old marble tower at the edge of town, still transmitting."
+          },
+          {
+            "mood": "ominous",
+            "text": "Inside, a recording plays in her own voice: \"Stop listening. It's already rewriting you.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-045-drift-code",
+      "title": "Drift Code",
+      "genre": "Historical",
+      "language": "English",
+      "synopsis": "In the night market, a forbidden alliance could change a dynasty before the season ends.",
+      "episode_count": 119,
+      "voices": {
+        "edge": {
+          "voice": "en-US-SteffanNeural",
+          "rate": "-4%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "2b13fa3107d71f77",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Drift Code. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Lanterns sway over the night market as the dynasty's spies drift through the crowd."
+          },
+          {
+            "mood": "tender",
+            "text": "A silk merchant's daughter quietly passes a folded fan to the exiled prince."
+          },
+          {
+            "mood": "tense",
+            "text": "Hidden inside is a code — and an offer of alliance the emperor himself has forbidden."
+          },
+          {
+            "mood": "urgent",
+            "text": "If they are caught together tonight, both of their families will fall."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Behind them, a palace guard lifts his torch... and calls the prince by his true name."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-046-honeytrap-holiday",
+      "title": "Honeytrap Holiday",
+      "genre": "Drama",
+      "language": "English",
+      "synopsis": "A family at the river station has to protect a child who remembers a night nobody else will name.",
+      "episode_count": 130,
+      "voices": {
+        "edge": {
+          "voice": "en-US-EmmaNeural",
+          "rate": "-2%",
+          "pitch": "+1Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "9a7d81ca4472e110",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Honeytrap Holiday. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "The Reyes family runs a tiny noodle stand at the river station. Loud, loving, close."
+          },
+          {
+            "mood": "tender",
+            "text": "Little Sami draws pictures every night. Bright houses. Smiling suns. Her whole family."
+          },
+          {
+            "mood": "somber",
+            "text": "Until tonight. Tonight she draws the station, a red car, and a man falling."
+          },
+          {
+            "mood": "tense",
+            "text": "Her mother goes pale. That night was never spoken of in this house. Not once."
+          },
+          {
+            "mood": "ominous",
+            "text": "Then a stranger stops at the stand and asks, \"Does your daughter like to draw?\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-047-broken-compass-club",
+      "title": "Broken Compass Club",
+      "genre": "Adventure",
+      "language": "English",
+      "synopsis": "A broken compass sends three friends past the last road and into a valley the maps refuse.",
+      "episode_count": 168,
+      "voices": {
+        "edge": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "-6%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "ed1f2486355da50c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Broken Compass Club. <short pause> Episode 1."
+          },
+          {
+            "mood": "excited",
+            "text": "Three best friends, one rusty compass, and a whole summer with nothing left to lose!"
+          },
+          {
+            "mood": "playful",
+            "text": "The needle spins wildly, like it is laughing — then points past the last road on the map."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Beyond the ridge lies a green valley that no atlas, old or new, has ever drawn."
+          },
+          {
+            "mood": "hopeful",
+            "text": "They step inside, laughing. It feels like the start of something huge."
+          },
+          {
+            "mood": "ominous",
+            "text": "Then they look back... and the road they came on is simply gone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-048-the-glass-alibi",
+      "title": "The Glass Alibi",
+      "genre": "Crime",
+      "language": "English",
+      "synopsis": "Every favor in the border town comes due after a clean job goes wrong.",
+      "episode_count": 182,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AvaNeural",
+          "rate": "+4%",
+          "pitch": "-10Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "a63dec1ad1906859",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Glass Alibi. <short pause> Episode 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Marco planned the job down to the second. In and out. Nobody gets hurt."
+          },
+          {
+            "mood": "urgent",
+            "text": "Then the alarm screams three minutes early, and his getaway driver simply vanishes."
+          },
+          {
+            "mood": "somber",
+            "text": "In a border town, every favor has a price — and all of his are coming due tonight."
+          },
+          {
+            "mood": "whisper",
+            "text": "His only alibi is a shop window that caught his reflection across town at midnight."
+          },
+          {
+            "mood": "dramatic",
+            "text": "But somebody just smashed that window to pieces. On purpose. Tonight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-049-thunder-orchard",
+      "title": "Thunder Orchard",
+      "genre": "Supernatural",
+      "language": "English",
+      "synopsis": "The dead of the archive start leaving notes in handwriting the living still recognize.",
+      "episode_count": 229,
+      "voices": {
+        "edge": {
+          "voice": "en-US-MichelleNeural",
+          "rate": "-3%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "cc0d5f2b235a3270",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Thunder Orchard. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Thunder rolls over the archive, and small notes begin appearing between the files."
+          },
+          {
+            "mood": "tender",
+            "text": "Eli recognizes the looping handwriting at once. It belongs to his mother. It always has."
+          },
+          {
+            "mood": "somber",
+            "text": "She passed away three winters ago. He still keeps her last grocery list in his wallet."
+          },
+          {
+            "mood": "tense",
+            "text": "The newest note says, \"The orchard. Before the storm breaks. Please hurry.\""
+          },
+          {
+            "mood": "ominous",
+            "text": "Outside, the first bolt of lightning strikes the old orchard — and it begins to burn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-050-velvet-heist",
+      "title": "Velvet Heist",
+      "genre": "Family",
+      "language": "English",
+      "synopsis": "Three generations in the lower wards share one kitchen and a letter that keeps moving rooms.",
+      "episode_count": 237,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+0%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "1cd45a110534a38f",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Velvet Heist. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "In the lower wards, three generations share one tiny kitchen and one very loud table."
+          },
+          {
+            "mood": "playful",
+            "text": "Then a velvet envelope appears in the bread box. Then the sock drawer. Then the oven!"
+          },
+          {
+            "mood": "mysterious",
+            "text": "Nobody admits to moving it. And nobody, not even the kids, dares to open it."
+          },
+          {
+            "mood": "tender",
+            "text": "Grandpa finally holds it to his chest. \"This was meant for your grandmother.\""
+          },
+          {
+            "mood": "whisper",
+            "text": "And when they wake up, the letter has moved again... into the locked attic."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-051-moonlit-audit",
+      "title": "Moonlit Audit",
+      "genre": "Slice of Life",
+      "language": "English",
+      "synopsis": "Late trains, borrowed umbrellas, and a promise made on the harbor platform fill an ordinary season.",
+      "episode_count": 137,
+      "voices": {
+        "edge": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+6%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "9a7e68c54138661c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Moonlit Audit. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Every night, Leo audits receipts at the harbor office and catches the late train home."
+          },
+          {
+            "mood": "playful",
+            "text": "Every night, the same stranger borrows his umbrella — and returns it the next day."
+          },
+          {
+            "mood": "tender",
+            "text": "Tonight, there is a note tied to the handle: \"Same platform, same time, always.\""
+          },
+          {
+            "mood": "somber",
+            "text": "But starting tomorrow, his office is moving to the other side of the city."
+          },
+          {
+            "mood": "hopeful",
+            "text": "He stands on the harbor platform, umbrella in hand... deciding whether to stay."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-052-scarlet-frequency",
+      "title": "Scarlet Frequency",
+      "genre": "Action",
+      "language": "English",
+      "synopsis": "A rooftop chase across the old quarter turns a routine pickup into a citywide alarm.",
+      "episode_count": 142,
+      "voices": {
+        "edge": {
+          "voice": "en-US-BrianNeural",
+          "rate": "-12%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "86018dbe555cad29",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Scarlet Frequency. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Routine pickup. That's what the dispatcher told Tess. Grab a radio, bring it back."
+          },
+          {
+            "mood": "urgent",
+            "text": "Then the rooftop door bursts open, and men in red jackets come running at her!"
+          },
+          {
+            "mood": "excited",
+            "text": "She leaps the gap between two buildings, the radio blaring a strange scarlet frequency."
+          },
+          {
+            "mood": "tense",
+            "text": "Below her, every siren in the old quarter starts wailing at once."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Then the radio crackles with a calm voice: \"Tess, put it down. YOU are the alarm.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-053-the-empty-platform",
+      "title": "The Empty Platform",
+      "genre": "Fantasy",
+      "language": "English",
+      "synopsis": "An old oath wakes under the north line, and the last honest map is written in ash.",
+      "episode_count": 227,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "-3%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "b0d3655924bc177c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Empty Platform. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Beneath the north line lies a platform no train has stopped at in a hundred years."
+          },
+          {
+            "mood": "tense",
+            "text": "Tonight, the old oath sworn there has woken. The rails glow like embers."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Wren carries the last honest map, written in ash on her late father's coat."
+          },
+          {
+            "mood": "urgent",
+            "text": "But ash scatters in the wind — and the tunnel wind is rising."
+          },
+          {
+            "mood": "ominous",
+            "text": "Then, out of the dark, a train arrives. Empty. Doors open. Waiting just for her."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-054-wild-card-manor",
+      "title": "Wild Card Manor",
+      "genre": "Romance",
+      "language": "English",
+      "synopsis": "Two former partners meet again in the harbor and discover the breakup was arranged.",
+      "episode_count": 106,
+      "voices": {
+        "edge": {
+          "voice": "en-US-RogerNeural",
+          "rate": "+1%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "80bc9cf1fa4a1a33",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Wild Card Manor. <short pause> Episode 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Three years after the breakup, Leah sees him again on a rainy harbor dock."
+          },
+          {
+            "mood": "warm",
+            "text": "Sam still remembers how she takes her tea. She still remembers his crooked smile."
+          },
+          {
+            "mood": "tense",
+            "text": "Then he shows her a letter. Signed in her name. A cruel letter she never wrote."
+          },
+          {
+            "mood": "tender",
+            "text": "\"We didn't fall apart,\" he says quietly. \"Someone pulled us apart, on purpose.\""
+          },
+          {
+            "mood": "dramatic",
+            "text": "And the handwriting at the bottom of that letter belongs to her own mother."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-055-blue-hour-case",
+      "title": "Blue Hour Case",
+      "genre": "Billionaire Romance",
+      "language": "English",
+      "synopsis": "A quiet deal in the night market traps two people from different worlds in the same locked suite.",
+      "episode_count": 168,
+      "voices": {
+        "edge": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "-8%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "0abb1ed48e2da879",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Blue Hour Case. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The deal was supposed to be quiet. A signature in a suite above the night market."
+          },
+          {
+            "mood": "tense",
+            "text": "Then the doors seal shut, trapping a billionaire and a street vendor inside."
+          },
+          {
+            "mood": "playful",
+            "text": "He offers her champagne. She offers him pork dumplings. Neither one of them backs down."
+          },
+          {
+            "mood": "tender",
+            "text": "By the blue hour, they're sitting on the floor, laughing like old friends."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Until she realizes the deal he came to sign... is the sale of her market."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-056-iron-orchid",
+      "title": "Iron Orchid",
+      "genre": "Revenge",
+      "language": "English",
+      "synopsis": "Someone returns to the river station with names, dates, and no interest in forgiveness.",
+      "episode_count": 158,
+      "voices": {
+        "edge": {
+          "voice": "en-US-JennyNeural",
+          "rate": "-8%",
+          "pitch": "+0Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "80535983b85242f7",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Iron Orchid. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "She steps onto the river station platform with a single iron orchid pinned to her coat."
+          },
+          {
+            "mood": "somber",
+            "text": "Ten years ago, the people she trusted left her for dead on these very tracks."
+          },
+          {
+            "mood": "tense",
+            "text": "Now she carries names. Dates. Photographs. Proof of everything they buried."
+          },
+          {
+            "mood": "whisper",
+            "text": "Soon they will beg for forgiveness. She has no interest in giving it."
+          },
+          {
+            "mood": "dramatic",
+            "text": "The first name on her list just walked past her in the crowd — and smiled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-057-afterimage",
+      "title": "Afterimage",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "The lights in the high court stay on after midnight, and the night clerk is no longer alone.",
+      "episode_count": 181,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-OliverNeural",
+          "rate": "+0%",
+          "pitch": "-1Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "8319908c69559b04",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Afterimage. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "At the high court, the lights stay on past midnight. Mia, the night clerk, is used to it."
+          },
+          {
+            "mood": "tense",
+            "text": "But tonight, the security monitor shows two figures at her desk. Her... and someone else."
+          },
+          {
+            "mood": "whisper",
+            "text": "She turns around slowly in her chair. The long hallway is empty."
+          },
+          {
+            "mood": "tense",
+            "text": "On the screen, the pale figure leans closer and closer to her shoulder."
+          },
+          {
+            "mood": "ominous",
+            "text": "<breath> Then the lights flicker... and she feels cold breath on her neck."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-058-the-quiet-coup",
+      "title": "The Quiet Coup",
+      "genre": "Thriller",
+      "language": "English",
+      "synopsis": "A missing recording from the border town pulls a witness into a net that is already closing.",
+      "episode_count": 213,
+      "voices": {
+        "edge": {
+          "voice": "en-US-BrianNeural",
+          "rate": "-1%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "bfcf273bf7aced9d",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Quiet Coup. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The recording vanished from the border town's archive overnight, without a trace."
+          },
+          {
+            "mood": "tense",
+            "text": "Only one person heard it before it disappeared — a young translator named Owen."
+          },
+          {
+            "mood": "urgent",
+            "text": "Now strangers follow him home, his phone clicks, and his friends stop calling back."
+          },
+          {
+            "mood": "whisper",
+            "text": "Whatever was on that tape, someone powerful wants it forgotten. And him with it."
+          },
+          {
+            "mood": "ominous",
+            "text": "Tonight, he comes home to find his own voice playing from a radio in his empty apartment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-059-lantern-debt",
+      "title": "Lantern Debt",
+      "genre": "Comedy",
+      "language": "English",
+      "synopsis": "One wrong invitation in the archive becomes a week of swapped rooms and public embarrassment.",
+      "episode_count": 233,
+      "voices": {
+        "edge": {
+          "voice": "en-US-MichelleNeural",
+          "rate": "-2%",
+          "pitch": "+1Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "c1a9b15f5af815ae",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Lantern Debt. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Gus sent one invitation. Just one tiny invitation. To the wrong person in the archive."
+          },
+          {
+            "mood": "excited",
+            "text": "Suddenly, his boss is in his office, his rival is in his chair... and a goat is in the lobby!"
+          },
+          {
+            "mood": "playful",
+            "text": "By Wednesday, everyone has swapped rooms, and nobody knows whose lunch is whose."
+          },
+          {
+            "mood": "excited",
+            "text": "<chuckle> By Thursday, the whole mess is on the morning news."
+          },
+          {
+            "mood": "dramatic",
+            "text": "And on Friday, the invitation's real owner finally shows up... absolutely furious."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-060-signal-hill",
+      "title": "Signal Hill",
+      "genre": "Mystery",
+      "language": "English",
+      "synopsis": "A locked studio in the lower wards leaves one reel and too many people who want it gone.",
+      "episode_count": 115,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AriaNeural",
+          "rate": "-2%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "da33e1100fa47f93",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Signal Hill. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The studio in the lower wards was locked from the inside. The engineer had vanished."
+          },
+          {
+            "mood": "tense",
+            "text": "All that remained was one film reel, still spinning on the old projector in the dark."
+          },
+          {
+            "mood": "whisper",
+            "text": "Detective Rhea watches it alone, twice. It shows the same studio... tomorrow night."
+          },
+          {
+            "mood": "urgent",
+            "text": "Producers, rivals, even the police chief — all of them want that reel destroyed."
+          },
+          {
+            "mood": "ominous",
+            "text": "And in the final frame, Rhea sees herself, standing where the engineer disappeared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-061-paper-crown-riot",
+      "title": "Pacto del Puente",
+      "genre": "Sci-Fi",
+      "language": "Spanish",
+      "synopsis": "Una señal de la corte alta llega con años de retraso y empieza a cambiar a quienes la escuchan.",
+      "episode_count": 138,
+      "voices": {
+        "edge": {
+          "voice": "es-MX-DaliaNeural",
+          "rate": "-4%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "9570ff57865578d4",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Pacto del Puente. <short pause> Episodio 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "La señal llegó a las tres de la mañana, desde una corte alta que ya no existe. Llevaba once años viajando hacia nosotros."
+          },
+          {
+            "mood": "tense",
+            "text": "Quienes la escucharon empezaron a soñar lo mismo. Un puente de luz, y una voz que los llamaba por su nombre."
+          },
+          {
+            "mood": "urgent",
+            "text": "Mi hermana la oyó anoche. Hoy despertó hablando un idioma que nadie le enseñó."
+          },
+          {
+            "mood": "whisper",
+            "text": "Yo apagué la radio a tiempo. <breath> O eso creía."
+          },
+          {
+            "mood": "ominous",
+            "text": "Porque esta mañana, en mi propia letra, encontré escrita la fecha en que el puente se abrirá."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-062-the-slow-exit",
+      "title": "El Extraño Amable",
+      "genre": "Historical",
+      "language": "Spanish",
+      "synopsis": "En el pueblo fronterizo, una alianza prohibida podría cambiar una dinastía antes de que termine la temporada.",
+      "episode_count": 176,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-ElviraNeural",
+          "rate": "+5%",
+          "pitch": "-1Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "e22754c0d576b76c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "El Extraño Amable. <short pause> Episodio 1."
+          },
+          {
+            "mood": "somber",
+            "text": "El invierno llegó temprano al pueblo fronterizo, y con él, un extraño que pidió refugio sin decir su nombre."
+          },
+          {
+            "mood": "warm",
+            "text": "Ayudó a reparar el molino y cuidó a los niños con fiebre. Pronto, todos lo querían."
+          },
+          {
+            "mood": "tense",
+            "text": "Pero yo vi el sello bajo su capa. El emblema de la casa enemiga, la que juró derribar nuestra dinastía."
+          },
+          {
+            "mood": "tender",
+            "text": "Esa noche me ofreció su mano. Dijo que juntos podríamos detener la guerra antes del deshielo."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Si acepto, traiciono a mi padre. <short pause> Si me niego, el pueblo arderá con la primavera."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-063-copper-horizon",
+      "title": "Dividendo de Brasas",
+      "genre": "Drama",
+      "language": "Spanish",
+      "synopsis": "Una familia del archivo debe elegir entre la verdad y la vida que construyó sobre el silencio.",
+      "episode_count": 187,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-XimenaNeural",
+          "rate": "-11%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "355827b3bfb93f12",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Dividendo de Brasas. <short pause> Episodio 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Durante treinta años, mi familia cuidó el archivo de la ciudad. Guardábamos los secretos de todos, menos los nuestros."
+          },
+          {
+            "mood": "tense",
+            "text": "Hoy encontré una caja sellada con el nombre de mi madre, escondida detrás de los registros de incendios."
+          },
+          {
+            "mood": "urgent",
+            "text": "Dentro había una confesión. El incendio que nos hizo ricos no fue un accidente."
+          },
+          {
+            "mood": "tender",
+            "text": "Mi madre me miró desde la puerta, con los ojos llenos de lágrimas. Me pidió que la quemara."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Tengo un fósforo en una mano y la verdad en la otra. <sigh> Y solo una de las dos sobrevivirá esta noche."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-064-midnight-transcript",
+      "title": "Teoría del Cuarto Frío",
+      "genre": "Adventure",
+      "language": "Spanish",
+      "synopsis": "Un mapa a medias saca a una tripulación de los barrios bajos hacia una tierra que no debería existir.",
+      "episode_count": 225,
+      "voices": {
+        "edge": {
+          "voice": "es-MX-JorgeNeural",
+          "rate": "-3%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "51e009938f3f7968",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Teoría del Cuarto Frío. <short pause> Episodio 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "El mapa apareció cosido dentro de un abrigo viejo, en el mercado de los barrios bajos. Solo era la mitad."
+          },
+          {
+            "mood": "excited",
+            "text": "Mostraba una costa que ningún atlas conoce. Esa misma noche reuní a mi tripulación: una ladrona, un mecánico y mi hermano."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Si esa tierra existe, podríamos empezar de nuevo. Lejos del hambre, lejos de las deudas."
+          },
+          {
+            "mood": "tense",
+            "text": "Al tercer día, la brújula empezó a girar sin control. El mar se volvió blanco como la escarcha."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Entonces, entre la niebla, vimos la costa del mapa. <gasp> Alguien ya nos estaba esperando en el muelle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-065-saltwater-crown",
+      "title": "Ciudad de Risas",
+      "genre": "Crime",
+      "language": "Spanish",
+      "synopsis": "Un trabajo limpio en el puerto sale mal, y cada favor pendiente se cobra a la vez.",
+      "episode_count": 239,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-AlvaroNeural",
+          "rate": "-11%",
+          "pitch": "-1Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "713bb0a7e28cad6c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ciudad de Risas. <short pause> Episodio 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Era un trabajo limpio. Entrar al almacén del puerto, cambiar una caja y salir antes del amanecer."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pero la caja no estaba. En su lugar había un teléfono sonando, con mi nombre en la pantalla."
+          },
+          {
+            "mood": "ominous",
+            "text": "Contesté. Una voz conocida me recordó cada favor que debo, uno por uno, con fecha y precio."
+          },
+          {
+            "mood": "somber",
+            "text": "Los socios que me ayudaron ya no contestan. El policía que me cubría acaba de pedir su traslado."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Tengo hasta medianoche para pagarlo todo. <short pause> Y la única moneda que aceptan es la verdad sobre mi hermano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-066-hidden-track",
+      "title": "La Carta no Enviada",
+      "genre": "Supernatural",
+      "language": "Spanish",
+      "synopsis": "Los muertos del barrio viejo empiezan a dejar notas, y los vivos deben decidir a quién creer.",
+      "episode_count": 195,
+      "voices": {
+        "edge": {
+          "voice": "es-MX-JorgeNeural",
+          "rate": "-7%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "1c377dd1ef614ccc",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "La Carta no Enviada. <short pause> Episodio 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "La primera nota apareció en la panadería del barrio viejo, con la letra de don Ernesto. Él murió hace diez años."
+          },
+          {
+            "mood": "tense",
+            "text": "Después llegaron más. En los buzones, bajo las puertas, dentro de los misales de la iglesia."
+          },
+          {
+            "mood": "whisper",
+            "text": "Algunas piden perdón. Otras advierten que alguien entre nosotros miente."
+          },
+          {
+            "mood": "somber",
+            "text": "Anoche encontré una sobre mi almohada. Era de mi abuela, y decía que no confiara en mi madre."
+          },
+          {
+            "mood": "ominous",
+            "text": "Esta mañana, mi madre encontró otra nota en la cocina. <breath> Dice exactamente lo mismo sobre mi abuela."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-067-the-ninth-witness",
+      "title": "Cartógrafo Rebelde",
+      "genre": "Family",
+      "language": "Spanish",
+      "synopsis": "Tres generaciones de la línea norte comparten una casa y un secreto que no se queda arriba.",
+      "episode_count": 203,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-XimenaNeural",
+          "rate": "-7%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "e29fccc15704c865",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Cartógrafo Rebelde. <short pause> Episodio 1."
+          },
+          {
+            "mood": "warm",
+            "text": "En la casa de la línea norte viven tres generaciones. El abuelo dibuja mapas, mamá cocina para todos, y yo sueño con irme."
+          },
+          {
+            "mood": "playful",
+            "text": "Discutimos por el baño, por la radio y por quién se comió el último pan dulce. Como cualquier familia."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Pero nadie sube al ático. El abuelo lleva la llave colgada del cuello, incluso cuando duerme."
+          },
+          {
+            "mood": "tense",
+            "text": "Anoche escuché pasos allá arriba. Pasos pequeños, de niño, mientras todos estábamos en la mesa."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Mamá dejó caer el plato. <gasp> Y el abuelo susurró un nombre que nunca se había dicho en esta casa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-068-gilded-detour",
+      "title": "Palacio de Lluvia",
+      "genre": "Slice of Life",
+      "language": "Spanish",
+      "synopsis": "Los días comunes del distrito de cristal se vuelven una temporada de promesas pequeñas y trenes tardíos.",
+      "episode_count": 103,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-ElviraNeural",
+          "rate": "-4%",
+          "pitch": "+8Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "2044c23272557eb8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Palacio de Lluvia. <short pause> Episodio 1."
+          },
+          {
+            "mood": "warm",
+            "text": "En el distrito de cristal, la lluvia siempre llega a las seis. Justo cuando el tren de la tarde se retrasa otra vez."
+          },
+          {
+            "mood": "playful",
+            "text": "Ahí la conocí, en el andén, compartiendo un paraguas roto y quejándonos del horario."
+          },
+          {
+            "mood": "tender",
+            "text": "Desde entonces, cada tarde nos hacemos una promesa pequeña. Un café, un libro prestado, una canción nueva."
+          },
+          {
+            "mood": "somber",
+            "text": "Hoy me dijo que se muda al otro lado de la ciudad. Que su tren ya no pasará por aquí."
+          },
+          {
+            "mood": "hopeful",
+            "text": "Le prometí esperarla en este andén una última vez. <short pause> Y el tren, por primera vez, llegó temprano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-069-ashline",
+      "title": "Flor Estática",
+      "genre": "Action",
+      "language": "Spanish",
+      "synopsis": "Una persecución por el mercado nocturno convierte un encargo rutinario en una pelea que oye toda la ciudad.",
+      "episode_count": 108,
+      "voices": {
+        "edge": {
+          "voice": "es-ES-AlvaroNeural",
+          "rate": "+3%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "e18c90576a6b9da8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Flor Estática. <short pause> Episodio 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Era un encargo rutinario. Entregar un sobre en el mercado nocturno y desaparecer antes de las once."
+          },
+          {
+            "mood": "urgent",
+            "text": "Pero tres motos me cerraron el paso entre los puestos de comida. ¡Querían el sobre, y lo querían ya!"
+          },
+          {
+            "mood": "excited",
+            "text": "Salté sobre una mesa de frutas y corrí entre linternas y humo. Toda la ciudad escuchaba el estruendo."
+          },
+          {
+            "mood": "dramatic",
+            "text": "En un callejón sin salida, por fin abrí el sobre. <gasp> Dentro había una foto mía, tomada esta misma noche."
+          },
+          {
+            "mood": "ominous",
+            "text": "Y detrás, una sola frase escrita a mano: el encargo eras tú."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-070-low-orbit-wedding",
+      "title": "Santa del Mercado",
+      "genre": "Fantasy",
+      "language": "Spanish",
+      "synopsis": "Un hechizo antiguo despierta bajo la estación del río, y el único mapa que queda está escrito en ceniza.",
+      "episode_count": 137,
+      "voices": {
+        "edge": {
+          "voice": "es-MX-DaliaNeural",
+          "rate": "-3%",
+          "pitch": "+5Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "43b9782d3f6faa31",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Santa del Mercado. <short pause> Episodio 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Bajo la estación del río duerme un hechizo más viejo que la ciudad. Anoche, por fin, despertó."
+          },
+          {
+            "mood": "tense",
+            "text": "Las vías empezaron a brillar con letras doradas. Los relojes del andén corrieron hacia atrás."
+          },
+          {
+            "mood": "urgent",
+            "text": "La santa del mercado me entregó lo único que puede detenerlo: un mapa escrito en ceniza."
+          },
+          {
+            "mood": "whisper",
+            "text": "Me advirtió que no lo tocara con las manos mojadas. <breath> Cada lágrima borra un camino."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Ahora estoy frente al túnel, y el mapa empieza a deshacerse. Y yo no puedo dejar de llorar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-071-the-borrowed-storm",
+      "title": "긴 우회로",
+      "genre": "Romance",
+      "language": "Korean",
+      "synopsis": "두 라이벌이 고등법원에서 계속 마주치다 둘 사이의 거짓말이 금이 가기 시작한다.",
+      "episode_count": 163,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-SunHiNeural",
+          "rate": "-1%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "3add2949957c2cd9",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "긴 우회로. <short pause> 1화."
+          },
+          {
+            "mood": "tense",
+            "text": "고등법원 복도에서 또 그를 마주쳤다. 오늘도 우리는 서로 반대편 변호인이다."
+          },
+          {
+            "mood": "playful",
+            "text": "그는 늘 커피 두 잔을 들고 온다. 하나는 언제나 내 취향이다."
+          },
+          {
+            "mood": "tender",
+            "text": "재판이 끝난 밤, 그가 조용히 물었다. 우리가 정말 여기서 처음 만난 거냐고."
+          },
+          {
+            "mood": "somber",
+            "text": "나는 대답하지 못했다. 십 년 전 그 비 오는 날을 그는 기억하지 못하니까."
+          },
+          {
+            "mood": "dramatic",
+            "text": "그런데 오늘 그의 서류철에서 그 날짜를 봤다. <gasp> 그는 처음부터 알고 있었다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-072-crimson-timetable",
+      "title": "상아 스위치",
+      "genre": "Billionaire Romance",
+      "language": "Korean",
+      "synopsis": "국경 마을의 조용한 거래가 서로 다른 세계의 두 사람을 같은 잠긴 사무실에 가둔다.",
+      "episode_count": 225,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "rate": "+5%",
+          "pitch": "+6Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "42b3a2dcb7a07a49",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "상아 스위치. <short pause> 1화."
+          },
+          {
+            "mood": "mysterious",
+            "text": "국경 마을의 낡은 사무실. 그곳에서 조용한 거래 하나가 오가기로 했다."
+          },
+          {
+            "mood": "tense",
+            "text": "그런데 문이 밖에서 잠겼다. 안에 남은 건 나와, 이름만 들어 본 재벌 후계자였다."
+          },
+          {
+            "mood": "playful",
+            "text": "그는 넥타이를 풀며 투덜거렸다. 휴대폰도 안 터지는 곳은 처음이라고."
+          },
+          {
+            "mood": "tender",
+            "text": "밤이 깊어지자 그가 외투를 내 어깨에 덮어 주었다. 생각보다 따뜻한 사람이었다."
+          },
+          {
+            "mood": "dramatic",
+            "text": "새벽, 문 밑으로 쪽지 한 장이 들어왔다. <short pause> 둘 중 한 명만 나갈 수 있다고."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-073-open-channel",
+      "title": "파기 통보 결혼식",
+      "genre": "Revenge",
+      "language": "Korean",
+      "synopsis": "누군가 이름 목록을 들고 기록 보관소로 돌아와 이번 시즌 안에 셈을 끝내려 한다.",
+      "episode_count": 215,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-InJoonNeural",
+          "rate": "-5%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "0bd22439b9b3b33f",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "파기 통보 결혼식. <short pause> 1화."
+          },
+          {
+            "mood": "somber",
+            "text": "칠 년 전, 나는 결혼식 날 모든 것을 잃었다. 신랑도, 가족의 이름도."
+          },
+          {
+            "mood": "ominous",
+            "text": "오늘 나는 기록 보관소로 돌아왔다. 손에는 이름 일곱 개가 적힌 목록이 있다."
+          },
+          {
+            "mood": "tense",
+            "text": "첫 번째 이름에는 이미 줄을 그었다. 그는 내 얼굴을 알아보지도 못했다."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> 마지막 이름은 아직 쓰지 않았다. 그 자리는 비워 두었다."
+          },
+          {
+            "mood": "dramatic",
+            "text": "그런데 보관소 문서 속에서 내 이름을 찾았다. 누군가 나에게도 셈을 하려 한다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-074-fable-district",
+      "title": "암호 정원",
+      "genre": "Horror",
+      "language": "Korean",
+      "synopsis": "하층 지구의 불빛이 자정 이후에도 켜져 있고, 깜빡일 때마다 무언가가 대답한다.",
+      "episode_count": 238,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-InJoonNeural",
+          "rate": "-7%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "b1d1df1adf85b7ed",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "암호 정원. <short pause> 1화."
+          },
+          {
+            "mood": "mysterious",
+            "text": "하층 지구의 가로등은 자정이 지나도 꺼지지 않는다. 아무도 이유를 묻지 않는다."
+          },
+          {
+            "mood": "tense",
+            "text": "어젯밤, 창밖의 불빛이 세 번 깜빡였다. 그리고 멀리서 무언가가 세 번 두드렸다."
+          },
+          {
+            "mood": "whisper",
+            "text": "나는 숨을 죽이고 손전등을 켰다. 한 번, 두 번."
+          },
+          {
+            "mood": "ominous",
+            "text": "대답은 바로 문 앞에서 들렸다. <long pause> 두 번, 정확하게."
+          },
+          {
+            "mood": "dramatic",
+            "text": "그리고 오늘 밤, 내 방 전등이 저절로 깜빡이기 시작했다. 이번엔 내가 보낸 신호가 아니다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-075-night-shift-saints",
+      "title": "남쪽 부두의 유령",
+      "genre": "Thriller",
+      "language": "Korean",
+      "synopsis": "항구에서 사라진 파일이 평범한 증인을 점점 좁혀 오는 그물 안으로 끌어들인다.",
+      "episode_count": 123,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "6ff2374470577555",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "남쪽 부두의 유령. <short pause> 1화."
+          },
+          {
+            "mood": "tense",
+            "text": "남쪽 부두에서 파일 하나가 사라졌다. 그날 밤 그곳에 있던 사람은 나뿐이었다."
+          },
+          {
+            "mood": "urgent",
+            "text": "다음 날 경찰이 찾아왔다. 오후에는 낯선 차가 집 앞에 멈춰 섰다."
+          },
+          {
+            "mood": "mysterious",
+            "text": "나는 아무것도 보지 못했다고 말했다. 하지만 휴대폰에 모르는 사진이 있었다."
+          },
+          {
+            "mood": "ominous",
+            "text": "부두의 창고, 그리고 그 앞에 선 형사의 얼굴."
+          },
+          {
+            "mood": "whisper",
+            "text": "방금 그 형사에게서 문자가 왔다. <short pause> 혼자 나오라고."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-076-the-last-understudy",
+      "title": "황금 수갑",
+      "genre": "Comedy",
+      "language": "Korean",
+      "synopsis": "옛 지구의 잘못된 결정 하나가 아무도 웃지 않고는 설명할 수 없는 한 주가 된다.",
+      "episode_count": 143,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-SunHiNeural",
+          "rate": "-11%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "f3cbf6dc4996b425",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "황금 수갑. <short pause> 1화."
+          },
+          {
+            "mood": "playful",
+            "text": "옛 지구 골목에서 나는 인생 최악의 결정을 내렸다. 장난감 가게에서 금색 수갑을 샀다."
+          },
+          {
+            "mood": "excited",
+            "text": "친구 결혼식 깜짝 이벤트였다! 문제는 신랑과 내 손목을 같이 채워 버렸다는 거다."
+          },
+          {
+            "mood": "playful",
+            "text": "열쇠는 케이크 속으로 떨어졌다. 그 케이크는 이미 하객 백 명이 나눠 먹었다."
+          },
+          {
+            "mood": "tense",
+            "text": "신부의 표정이 점점 굳어 간다. 신혼여행 비행기는 내일 아침이다."
+          },
+          {
+            "mood": "excited",
+            "text": "그때 한 꼬마가 손을 번쩍 들었다. <chuckle> 입안에서 뭔가 딱딱한 게 씹힌다고!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-077-river-of-keys",
+      "title": "마지막 리허설",
+      "genre": "Mystery",
+      "language": "Korean",
+      "synopsis": "북쪽 노선의 잠긴 방이 단서 하나와, 그것을 숨길 이유가 있는 너무 많은 사람을 남긴다.",
+      "episode_count": 172,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-SunHiNeural",
+          "rate": "-7%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "3cbd5adbf0350018",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "마지막 리허설. <short pause> 1화."
+          },
+          {
+            "mood": "mysterious",
+            "text": "북쪽 노선 끝의 작은 극장. 마지막 리허설 전날 밤, 연출가가 잠긴 방에서 사라졌다."
+          },
+          {
+            "mood": "tense",
+            "text": "방 안에 남은 건 찢어진 대본 한 장뿐이었다. 마지막 대사가 지워져 있었다."
+          },
+          {
+            "mood": "somber",
+            "text": "배우 다섯, 스태프 셋. 모두 그를 미워할 이유가 있었다."
+          },
+          {
+            "mood": "whisper",
+            "text": "대본의 필체를 보고 나는 숨을 삼켰다. 그건 내 글씨였다."
+          },
+          {
+            "mood": "dramatic",
+            "text": "그리고 오늘, 무대 바닥에 그 지워진 대사가 다시 적혀 있다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-078-static-harvest",
+      "title": "대리석 증인",
+      "genre": "Sci-Fi",
+      "language": "Korean",
+      "synopsis": "유리 지구에서 온 신호가 몇 년 늦게 도착해 그것을 들은 사람들을 바꾸기 시작한다.",
+      "episode_count": 195,
+      "voices": {
+        "edge": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "-2Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "1a998cac9a6a259d",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "대리석 증인. <short pause> 1화."
+          },
+          {
+            "mood": "mysterious",
+            "text": "유리 지구에서 보낸 신호가 칠 년 늦게 도착했다. 발신지는 이미 사라진 연구소였다."
+          },
+          {
+            "mood": "tense",
+            "text": "신호를 들은 사람들은 같은 꿈을 꾸기 시작했다. 하얀 대리석 방과 멈춘 시계."
+          },
+          {
+            "mood": "urgent",
+            "text": "어제 동료가 신호를 들었다. 오늘 그는 아직 일어나지 않은 사고를 정확히 말했다."
+          },
+          {
+            "mood": "whisper",
+            "text": "나는 헤드폰을 벗었다. <breath> 분명히 끝까지 듣지 않았다."
+          },
+          {
+            "mood": "ominous",
+            "text": "그런데 지금 내 귓가에서, 그 신호가 내 목소리로 속삭이고 있다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-079-glasshouse-siege",
+      "title": "漂流コード",
+      "genre": "Historical",
+      "language": "Japanese",
+      "synopsis": "夜市で結ばれた禁じられた同盟が、季節が終わる前に王朝を変えかねない。",
+      "episode_count": 142,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-NanamiNeural",
+          "rate": "-11%",
+          "pitch": "+8Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "0c22fad00129526c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "漂流コード。 <short pause> 第1話。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "提灯の灯る夜市で、私は見知らぬ男と杯を交わした。それが敵国の皇子だとも知らずに。"
+          },
+          {
+            "mood": "tense",
+            "text": "翌朝、城に密書が届いた。夜市で結ばれた同盟は、王朝への反逆だと。"
+          },
+          {
+            "mood": "tender",
+            "text": "それでも彼は、また夜市に現れた。この戦を終わらせたいと、静かに言った。"
+          },
+          {
+            "mood": "somber",
+            "text": "父は王、私は王女。この手を取れば、一族を裏切ることになる。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "季節が終わる前に、答えを出さなければ。<short pause> 城門には、もう兵が集まっている。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-080-winter-frequency",
+      "title": "ハニー・ホリデー",
+      "genre": "Drama",
+      "language": "Japanese",
+      "synopsis": "川の駅の家族は、真実と沈黙の上に築いた暮らしのどちらかを選ばなければならない。",
+      "episode_count": 153,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-KeitaNeural",
+          "rate": "-1%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "af80367e7a60270e",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "ハニー・ホリデー。 <short pause> 第1話。"
+          },
+          {
+            "mood": "warm",
+            "text": "川の駅のそばで、私たち家族は小さな食堂を営んできた。毎朝、父が一番に灯りをつける。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "ある日、古い切符が一枚届いた。二十年前の日付と、知らない女性の名前。"
+          },
+          {
+            "mood": "tense",
+            "text": "父はそれを見た瞬間、顔色を変えた。母は何も聞かず、皿を洗い続けた。"
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> この家の穏やかな日々は、ずっと沈黙の上に建っていたのだ。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "今夜、その女性が店の扉を開けた。そして、私の名前を呼んだ。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-081-the-soft-alarm",
+      "title": "折れた羅針盤クラブ",
+      "genre": "Adventure",
+      "language": "Japanese",
+      "synopsis": "書きかけの地図が一行を高等法院の外へ連れ出し、存在しないはずの土地へ導く。",
+      "episode_count": 191,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-NanamiNeural",
+          "rate": "-9%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "733a44827cf59ed6",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "折れた羅針盤クラブ。 <short pause> 第1話。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "高等法院の書庫で、書きかけの地図を見つけた。そこには、存在しないはずの島が描かれていた。"
+          },
+          {
+            "mood": "excited",
+            "text": "私たちは仲間を集めた。壊れた羅針盤を持つ、四人だけのクラブだ！"
+          },
+          {
+            "mood": "hopeful",
+            "text": "地図の続きは、旅の途中で描けばいい。そう信じて、船を出した。"
+          },
+          {
+            "mood": "tense",
+            "text": "三日目の夜、羅針盤の針が一斉に同じ方角を指した。地図にない、暗い海の向こうを。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "霧が晴れたとき、島が見えた。<gasp> 浜辺の石碑には、私たちの名前が刻まれていた。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-082-brightwater-pact",
+      "title": "ガラスのアリバイ",
+      "genre": "Crime",
+      "language": "Japanese",
+      "synopsis": "国境の町のきれいな仕事が崩れ、借りのある恩が一度に返ってくる。",
+      "episode_count": 205,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-KeitaNeural",
+          "rate": "+4%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "112b0327bd771357",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "ガラスのアリバイ。 <short pause> 第1話。"
+          },
+          {
+            "mood": "tense",
+            "text": "国境の町での仕事は、きれいに終わるはずだった。金庫を開け、夜明け前に消えるだけ。"
+          },
+          {
+            "mood": "urgent",
+            "text": "だが金庫は空だった。代わりに、私の名前が書かれた封筒が置かれていた。"
+          },
+          {
+            "mood": "ominous",
+            "text": "その夜から、昔の借りが次々と返ってきた。助けた者も、裏切った者も、全員が私を探している。"
+          },
+          {
+            "mood": "somber",
+            "text": "唯一のアリバイは、ガラス越しに私を見ていた一人の女性だけ。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "その彼女が今、警察署の窓の向こうで、<short pause> 静かに首を横に振った。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-083-hollow-broadcast",
+      "title": "雷の果樹園",
+      "genre": "Supernatural",
+      "language": "Japanese",
+      "synopsis": "記録庫の死者たちが書き置きを残し始め、生きている者は誰を信じるべきか決めねばならない。",
+      "episode_count": 105,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-NanamiNeural",
+          "rate": "-2%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "b808d49d33a7aa39",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "雷の果樹園。 <short pause> 第1話。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "雷の夜から、記録庫に書き置きが現れるようになった。差出人は、とうに亡くなった人々だ。"
+          },
+          {
+            "mood": "tense",
+            "text": "ある紙は謝罪を、ある紙は警告を記していた。この町に、嘘をついている者がいると。"
+          },
+          {
+            "mood": "whisper",
+            "text": "今朝、私の机にも一枚あった。<breath> 亡き兄の字だった。"
+          },
+          {
+            "mood": "somber",
+            "text": "兄は書いていた。父の言葉を信じるな、と。"
+          },
+          {
+            "mood": "ominous",
+            "text": "けれど同じ朝、父のもとにも書き置きが届いた。私を信じるな、と。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-084-secondhand-stars",
+      "title": "ビロードの強奪",
+      "genre": "Family",
+      "language": "Japanese",
+      "synopsis": "下層区の三世代が一つの家を分け合い、上の階に留まらない秘密を抱えている。",
+      "episode_count": 113,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-KeitaNeural",
+          "rate": "-1%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "42bb749d7e0ba71e",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "ビロードの強奪。 <short pause> 第1話。"
+          },
+          {
+            "mood": "warm",
+            "text": "下層区の古い家に、三世代が肩を寄せて暮らしている。祖母の煮物の匂いが、毎晩家じゅうに広がる。"
+          },
+          {
+            "mood": "playful",
+            "text": "弟はテレビを独り占めし、母は電気代に文句を言う。どこにでもある、にぎやかな家族だ。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "でも、誰も三階には上がらない。祖母が鍵を握ったまま、決して離さないから。"
+          },
+          {
+            "mood": "tense",
+            "text": "昨夜、真上の部屋から足音が聞こえた。家族全員が、食卓にそろっていたのに。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "祖母は箸を置き、震える声で言った。<short pause> もう隠しておけない、と。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-085-iron-veil",
+      "title": "月明かりの監査",
+      "genre": "Slice of Life",
+      "language": "Japanese",
+      "synopsis": "港の何でもない日々が、小さな約束と遅い電車、やり直しの季節になる。",
+      "episode_count": 160,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-NanamiNeural",
+          "rate": "+5%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "47e67a140245858f",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "月明かりの監査。 <short pause> 第1話。"
+          },
+          {
+            "mood": "warm",
+            "text": "港町に引っ越して一か月。朝の電車は、今日も五分遅れている。"
+          },
+          {
+            "mood": "playful",
+            "text": "ホームで毎朝会う彼女は、遅延のたびに小さく肩をすくめる。それが、なぜか少し楽しみだった。"
+          },
+          {
+            "mood": "tender",
+            "text": "ある朝、彼女が缶コーヒーを差し出した。明日はあなたの番ね、と笑って。"
+          },
+          {
+            "mood": "hopeful",
+            "text": "小さな約束が、一日ずつ増えていく。ここでなら、やり直せる気がした。"
+          },
+          {
+            "mood": "whisper",
+            "text": "けれど今朝、ホームに彼女の姿はなかった。<short pause> ベンチには、封をした手紙だけが残っていた。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-086-the-quiet-heist",
+      "title": "緋色の周波数",
+      "genre": "Action",
+      "language": "Japanese",
+      "synopsis": "旧市街の追跡が、ありふれた仕事を街中に聞こえる争いに変える。",
+      "episode_count": 165,
+      "voices": {
+        "edge": {
+          "voice": "ja-JP-KeitaNeural",
+          "rate": "+3%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "68bda733bdd92f5d",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "緋色の周波数。 <short pause> 第1話。"
+          },
+          {
+            "mood": "tense",
+            "text": "旧市街での仕事は、ありふれた配達のはずだった。小さな箱を一つ、川向こうへ届けるだけ。"
+          },
+          {
+            "mood": "urgent",
+            "text": "角を曲がった瞬間、黒いバイクが三台、背後に迫った。狙いは、この箱だ！"
+          },
+          {
+            "mood": "excited",
+            "text": "屋台を飛び越え、石段を駆け下りる。サイレンが鳴り、街じゅうが目を覚ました。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "行き止まりで、箱が震え始めた。<gasp> 中から、無線の声が聞こえる。"
+          },
+          {
+            "mood": "ominous",
+            "text": "緋色の周波数で、誰かが私の名前を呼んでいた。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-087-marquee-ghosts",
+      "title": "Peron yang Kosong",
+      "genre": "Fantasy",
+      "language": "Indonesian",
+      "synopsis": "Mantra lama terbangun di bawah jalur utara, dan satu-satunya peta yang tersisa ditulis dengan abu.",
+      "episode_count": 194,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-GadisNeural",
+          "rate": "-6%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "99767dfc64e40d82",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Peron yang Kosong. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Di bawah jalur utara, ada peron yang tak pernah tercatat di peta mana pun. Malam ini, lampunya menyala sendiri."
+          },
+          {
+            "mood": "tense",
+            "text": "Raka menemukan selembar kertas hangus di bangku tua. Garis-garisnya ternyata sebuah peta, ditulis dengan abu."
+          },
+          {
+            "mood": "excited",
+            "text": "Setiap langkah yang ia ikuti membuat abu itu berkilau, seolah peta itu hidup dan menuntunnya turun."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Lalu terdengar gumaman dari terowongan gelap. Mantra lama itu sudah bangun."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Dan peta di tangannya mulai terbakar, menghapus satu-satunya jalan pulang!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-088-north-room",
+      "title": "Rumah Kartu Liar",
+      "genre": "Romance",
+      "language": "Indonesian",
+      "synopsis": "Dua saingan terus berpapasan di distrik kaca sampai kebohongan di antara mereka mulai retak.",
+      "episode_count": 220,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-ArdiNeural",
+          "rate": "+6%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "e7c3a477c27f0101",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Rumah Kartu Liar. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Di distrik kaca, setiap dinding memantulkan rahasia. Nadia dan Arga sudah tiga kali berpapasan minggu ini."
+          },
+          {
+            "mood": "playful",
+            "text": "Mereka saling sindir, saling menang, dan saling pura-pura tidak peduli."
+          },
+          {
+            "mood": "tender",
+            "text": "Tapi malam itu, saat hujan memburamkan kaca, Arga menyerahkan payungnya tanpa berkata apa-apa."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> Nadia sudah berbohong sejak hari pertama. Ia dikirim untuk menjatuhkan Arga."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Dan ketika kebohongan itu mulai retak, Arga berbisik pelan, “Aku sudah tahu.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-089-solar-debt",
+      "title": "Kasus Jam Biru",
+      "genre": "Billionaire Romance",
+      "language": "Indonesian",
+      "synopsis": "Kesepakatan sunyi di pasar malam menempatkan dua orang dari dunia berbeda di kantor yang sama.",
+      "episode_count": 135,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-GadisNeural",
+          "rate": "-10%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "ff12b70ee807eab7",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Kasus Jam Biru. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Pasar malam selalu ramai, tapi kesepakatan itu dibuat dalam sunyi, di balik tenda berlampu biru."
+          },
+          {
+            "mood": "tense",
+            "text": "Laras, penjual kopi sederhana, menandatangani kontrak yang tak sepenuhnya ia pahami."
+          },
+          {
+            "mood": "playful",
+            "text": "Esok paginya, ia berdiri di menara tertinggi kota, memegang kartu karyawan dengan nama yang salah eja."
+          },
+          {
+            "mood": "tender",
+            "text": "Pria di balik meja itu, Adrian Wijaya, menatapnya terlalu lama. Seolah mereka pernah bertemu."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<short pause> Lalu ia berkata tenang, “Mulai hari ini, kau istriku di atas kertas.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-090-the-paper-trail",
+      "title": "Anggrek Besi",
+      "genre": "Revenge",
+      "language": "Indonesian",
+      "synopsis": "Seseorang kembali ke stasiun sungai membawa daftar nama dan satu musim untuk menagihnya.",
+      "episode_count": 125,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-ArdiNeural",
+          "rate": "-7%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "6188661175a6e995",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Anggrek Besi. <short pause> Episode 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Sepuluh tahun lalu, stasiun sungai ini merenggut segalanya dari Sekar: rumah, nama, dan ayahnya."
+          },
+          {
+            "mood": "tense",
+            "text": "Kini ia kembali dengan mantel hitam dan sebuah daftar berisi tujuh nama."
+          },
+          {
+            "mood": "ominous",
+            "text": "Orang-orang yang dulu tertawa di dermaga tak mengenali wajahnya. Belum."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Ia hanya punya satu musim. Satu musim untuk menagih setiap utang."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Dan nama pertama di daftar itu… adalah pria yang membesarkannya sendiri."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-091-crimson-rehearsal",
+      "title": "Bayangan Sisa",
+      "genre": "Horror",
+      "language": "Indonesian",
+      "synopsis": "Lampu di pengadilan tinggi tetap menyala setelah tengah malam, dan sesuatu menjawab saat lampu itu berkedip.",
+      "episode_count": 148,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-ArdiNeural",
+          "rate": "-6%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "a0d84eb798bfdba6",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Bayangan Sisa. <short pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Pengadilan tinggi seharusnya gelap setelah tengah malam. Tapi lampu di ruang sidang tiga tetap menyala."
+          },
+          {
+            "mood": "tense",
+            "text": "Dimas, penjaga malam baru, mengira itu korsleting. Sampai lampu itu berkedip tiga kali, seperti sebuah kode."
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath> Ia memanggil, “Siapa di sana?” Dari kursi terdakwa yang kosong, sesuatu menjawab."
+          },
+          {
+            "mood": "ominous",
+            "text": "Suara itu menyebut namanya. Lalu menyebut tanggal kematiannya."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Dan seketika, lampu itu padam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-092-low-tide-letters",
+      "title": "Kudeta yang Sunyi",
+      "genre": "Thriller",
+      "language": "Indonesian",
+      "synopsis": "Berkas yang hilang dari kota perbatasan menarik saksi biasa ke dalam jaring yang semakin rapat.",
+      "episode_count": 236,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-GadisNeural",
+          "rate": "+4%",
+          "pitch": "+7Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "00347385b7db3411",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Kudeta yang Sunyi. <short pause> Episode 1."
+          },
+          {
+            "mood": "tense",
+            "text": "Di kota perbatasan, sebuah berkas menghilang dari kantor arsip. Anehnya, tak ada yang melapor."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Bayu hanya kurir biasa. Ia kebetulan melihat siapa yang membawa berkas itu keluar."
+          },
+          {
+            "mood": "urgent",
+            "text": "Sejak itu, mobil yang sama terus mengikutinya. Ponselnya berdering, tapi tak ada suara di ujung sana."
+          },
+          {
+            "mood": "whisper",
+            "text": "Seorang wanita asing menyelipkan catatan ke sakunya: “Jangan percaya polisi.”"
+          },
+          {
+            "mood": "dramatic",
+            "text": "<gasp> Saat ia membuka pintu rumah, berkas itu sudah tergeletak di mejanya!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-093-after-the-oath",
+      "title": "Utang Lentera",
+      "genre": "Comedy",
+      "language": "Indonesian",
+      "synopsis": "Satu keputusan buruk di arsip berubah menjadi minggu yang tak bisa dijelaskan tanpa senyum.",
+      "episode_count": 109,
+      "voices": {
+        "edge": {
+          "voice": "id-ID-GadisNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "acf8a1c3beb58f15",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Utang Lentera. <short pause> Episode 1."
+          },
+          {
+            "mood": "playful",
+            "text": "Tio hanya ingin satu hal: menyelesaikan magang di arsip kota tanpa masalah."
+          },
+          {
+            "mood": "excited",
+            "text": "Lalu ia menekan tombol yang salah, dan seluruh berkas tahun 1987 tercetak sekaligus!"
+          },
+          {
+            "mood": "playful",
+            "text": "<chuckle> Kertas memenuhi lorong, kucing kantor menghilang, dan kepala arsip terjebak di lift."
+          },
+          {
+            "mood": "warm",
+            "text": "Untung ada Sari, rekan magang yang tenang, yang anehnya justru menikmati kekacauan ini."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Tapi di antara tumpukan kertas, mereka menemukan surat utang atas nama Tio. Ditandatangani tiga puluh tahun lalu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-094-silver-orchard",
+      "title": "信号山",
+      "genre": "Mystery",
+      "language": "Chinese",
+      "synopsis": "下层街区一间锁着的屋子只留下一条线索，而太多人都有理由把它藏起来。",
+      "episode_count": 138,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-YunxiNeural",
+          "rate": "-3%",
+          "pitch": "+4Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "3fa892014f6aa007",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "信号山。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "下层街区的雨，总是下得没完没了。那间屋子，已经锁了整整七天。"
+          },
+          {
+            "mood": "tense",
+            "text": "林警探撬开门锁，屋里空无一人。桌上的茶还是温的，墙上留着一行粉笔数字。"
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath>房东说什么都没看见。邻居说什么都没听见。可每个人的眼神，都在躲闪。"
+          },
+          {
+            "mood": "ominous",
+            "text": "这是唯一的线索。而这条街上，太多人有理由把它抹掉。"
+          },
+          {
+            "mood": "urgent",
+            "text": "当晚，林警探的门缝里多了一张纸条：别再查了。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "可他已经认出来了。那串数字，正是他自己的警号。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-095-the-night-index",
+      "title": "纸冠暴动",
+      "genre": "Sci-Fi",
+      "language": "Chinese",
+      "synopsis": "来自港口的信号迟到了好几年，开始改写每一个听见它的人。",
+      "episode_count": 161,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+5%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "ed514fe3505c00c8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "纸冠暴动。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "港口的接收站收到了一段信号。按记录，它早在六年前就该抵达。"
+          },
+          {
+            "mood": "tense",
+            "text": "工程师苏晴第一个听见了它。那不是噪音，而是一首她小时候听过的歌。"
+          },
+          {
+            "mood": "excited",
+            "text": "第二天，她竟能读懂从未学过的文字。同事们说，她的眼睛在发光。"
+          },
+          {
+            "mood": "ominous",
+            "text": "可听过信号的人越来越多。他们的记忆，一个接一个地被改写。"
+          },
+          {
+            "mood": "whisper",
+            "text": "<short pause>今晚，苏晴在镜子里看见了一个陌生人。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "而信号的最后一句话，正在呼唤她的名字！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-096-gold-circuit",
+      "title": "缓慢的出口",
+      "genre": "Historical",
+      "language": "Chinese",
+      "synopsis": "旧城区里，一场被禁止的结盟可能在本季结束前改变一个王朝。",
+      "episode_count": 199,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-YunyangNeural",
+          "rate": "-8%",
+          "pitch": "+0Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "3b6aa5c1968d6b2e",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "缓慢的出口。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "旧城区的钟声响了三下，宫门在夜色中缓缓关闭。"
+          },
+          {
+            "mood": "tense",
+            "text": "丞相之女沈云，奉命嫁入敌对的萧家。人人都说，这是一场注定失败的联姻。"
+          },
+          {
+            "mood": "tender",
+            "text": "可大婚前夜，萧家世子悄悄递来一封密信。信上只有四个字：与我同谋。"
+          },
+          {
+            "mood": "urgent",
+            "text": "若他们联手，王朝的命运或许就此改写。若失败，两家都将血流成河。"
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh>沈云握着那封信，整夜未眠。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "天亮时，宫中传来消息：皇上，驾崩了。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-097-raincheck-empire",
+      "title": "铜色地平线",
+      "genre": "Drama",
+      "language": "Chinese",
+      "synopsis": "北线的一家人必须在真相和他们靠沉默建起的生活之间做出选择。",
+      "episode_count": 210,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-YunjianNeural",
+          "rate": "-10%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "521c9a63c15c8fc8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "铜色地平线。 <short pause> 第1集。"
+          },
+          {
+            "mood": "warm",
+            "text": "北线的小镇上，陈家的面馆开了二十年。每天清晨，汤锅总是最先热起来。"
+          },
+          {
+            "mood": "somber",
+            "text": "可这个家一直守着一个秘密。父亲从不提起母亲离开的那一年。"
+          },
+          {
+            "mood": "tense",
+            "text": "直到一封旧信寄到了店里。寄信人的名字，正是早已“去世”的母亲。"
+          },
+          {
+            "mood": "tender",
+            "text": "女儿小雨看着父亲颤抖的手，第一次发现他老了。"
+          },
+          {
+            "mood": "somber",
+            "text": "<long pause>说出真相，这个家可能会碎。继续沉默，他们又能骗自己多久？"
+          },
+          {
+            "mood": "dramatic",
+            "text": "就在这时，门外有人轻轻敲了三下。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-098-the-hidden-platform",
+      "title": "午夜笔录",
+      "genre": "Adventure",
+      "language": "Chinese",
+      "synopsis": "一张未完成的地图把一队人带出玻璃区，走进本不该存在的地方。",
+      "episode_count": 101,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-XiaoyiNeural",
+          "rate": "-1%",
+          "pitch": "+2Hz"
+        },
+        "gemini": "Kore"
+      },
+      "episode1": {
+        "hash": "353777b3febf4ae5",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "午夜笔录。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "那张地图只画了一半，边缘像被火烧过。没有人知道，它为何停在玻璃区的尽头。"
+          },
+          {
+            "mood": "excited",
+            "text": "阿哲召集了四个伙伴，趁着夜色，翻出了玻璃区的围墙。"
+          },
+          {
+            "mood": "tense",
+            "text": "指南针开始乱转，脚下的路在身后一点点消失。"
+          },
+          {
+            "mood": "hopeful",
+            "text": "可他们没有回头。地图上的线条，正随着他们的脚步慢慢浮现。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "<gasp>翻过最后一道山脊，眼前出现了一座城。一座任何记录里都不存在的城。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "而城门上刻着的，竟是他们五个人的名字！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-099-ember-witness",
+      "title": "盐水王冠",
+      "genre": "Crime",
+      "language": "Chinese",
+      "synopsis": "夜市里一桩干净的活计出了差错，所有欠下的人情同时到期。",
+      "episode_count": 115,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-XiaoyiNeural",
+          "rate": "+0%",
+          "pitch": "+3Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "235ad9c74f11b60c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "盐水王冠。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "夜市的灯笼刚刚亮起，老周接下了一单最简单的活。"
+          },
+          {
+            "mood": "tense",
+            "text": "只是把一个铁盒从鱼摊送到码头。不问来路，不看里面。"
+          },
+          {
+            "mood": "urgent",
+            "text": "可铁盒在半路被人调了包。等他发现时，追兵已经堵住了巷口。"
+          },
+          {
+            "mood": "ominous",
+            "text": "这些年欠下的人情，偏偏在今晚一起到期。每个人都想要他的命，或者他的盒子。"
+          },
+          {
+            "mood": "whisper",
+            "text": "<breath>老周打开那个假盒子，里面只有一枚生锈的王冠。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "还有一张纸条：这一次，轮到你还了。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-100-last-light-radio",
+      "title": "隐藏音轨",
+      "genre": "Supernatural",
+      "language": "Chinese",
+      "synopsis": "河站的亡者开始留下字条，活着的人必须决定该相信谁。",
+      "episode_count": 162,
+      "voices": {
+        "edge": {
+          "voice": "zh-CN-YunxiNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "34d79b1f35134c5c",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "隐藏音轨。 <short pause> 第1集。"
+          },
+          {
+            "mood": "mysterious",
+            "text": "河站的末班车开走后，候车室总会多出一张字条。没有人看见是谁放的。"
+          },
+          {
+            "mood": "tense",
+            "text": "上面的字迹，属于三年前那场沉船中的遇难者。"
+          },
+          {
+            "mood": "tender",
+            "text": "小月一眼认出了哥哥的笔迹。他写道：别怕，我还在这里。"
+          },
+          {
+            "mood": "ominous",
+            "text": "可第二天，另一张字条出现了，写着完全相反的话：别相信他。"
+          },
+          {
+            "mood": "whisper",
+            "text": "<long pause>亡者在说话。可他们，并不都说真话。"
+          },
+          {
+            "mood": "dramatic",
+            "text": "今夜，小月收到了第三张字条。落款，是她自己的名字。"
+          }
+        ]
+      }
+    }
+  ]
+}

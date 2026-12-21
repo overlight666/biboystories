@@ -8,8 +8,10 @@ import { ExpandedAudioPlayer } from '@/components/ExpandedAudioPlayer';
 import { MiniAudioPlayer } from '@/components/MiniAudioPlayer';
 import { AdsProvider } from '@/context/AdsContext';
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
+import { EpisodesProvider } from '@/context/EpisodesContext';
 import { LanguagePreferencesProvider } from '@/context/LanguagePreferencesContext';
 import { NarrationsProvider } from '@/context/NarrationsContext';
+import { StoriesProvider } from '@/context/StoriesContext';
 import { WaitlistProvider } from '@/context/WaitlistContext';
 import { colors } from '@/theme';
 
@@ -18,26 +20,30 @@ export default function RootLayout() {
     <WaitlistProvider>
       <AdsProvider>
         <LanguagePreferencesProvider>
-          <NarrationsProvider>
-            <AudioPlayerProvider>
-              <StatusBar style="light" />
-              <View style={{ flex: 1, backgroundColor: colors.background }}>
-                <Stack
-                  screenOptions={{
-                    headerStyle: { backgroundColor: colors.background },
-                    headerTintColor: colors.text,
-                    headerShadowVisible: false,
-                    contentStyle: { backgroundColor: colors.background },
-                  }}
-                >
-                  <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                  <Stack.Screen name="story/[id]" options={{ title: 'Story' }} />
-                </Stack>
-                <MiniAudioPlayer />
-                <ExpandedAudioPlayer />
-              </View>
-            </AudioPlayerProvider>
-          </NarrationsProvider>
+          <StoriesProvider>
+            <NarrationsProvider>
+              <EpisodesProvider>
+                <AudioPlayerProvider>
+                  <StatusBar style="light" />
+                  <View style={{ flex: 1, backgroundColor: colors.background }}>
+                    <Stack
+                      screenOptions={{
+                        headerStyle: { backgroundColor: colors.background },
+                        headerTintColor: colors.text,
+                        headerShadowVisible: false,
+                        contentStyle: { backgroundColor: colors.background },
+                      }}
+                    >
+                      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                      <Stack.Screen name="story/[id]" options={{ title: 'Story' }} />
+                    </Stack>
+                    <MiniAudioPlayer />
+                    <ExpandedAudioPlayer />
+                  </View>
+                </AudioPlayerProvider>
+              </EpisodesProvider>
+            </NarrationsProvider>
+          </StoriesProvider>
         </LanguagePreferencesProvider>
       </AdsProvider>
     </WaitlistProvider>

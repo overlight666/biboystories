@@ -11,6 +11,7 @@ import {
 import { AppState } from 'react-native';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
+import { useEpisodes } from '@/context/EpisodesContext';
 import { useRemoteNarrations } from '@/context/NarrationsContext';
 import { STORY_AUDIO } from '@/data/audioSources';
 import { getStoryById, type Story } from '@/data/stories';
@@ -18,9 +19,15 @@ import type { RemoteNarration } from '@/services/narrationService';
 
 export type PlaybackPhase = 'story' | 'ended';
 
+/** Episodes to have the server prepare beyond the one being played. */
+const PREFETCH_AHEAD = 2;
+
 type SessionState = {
   storyId: string;
-  /** Server narration being played, or null when playing the bundled audio. */
+  episode: number;
+  /** Title of a generated episode; null for Episode 1. */
+  episodeTitle: string | null;
+  /** Server audio being played, or null when playing the bundled Episode 1. */
   narration: RemoteNarration | null;
   phase: PlaybackPhase;
   playing: boolean;
@@ -31,6 +38,8 @@ type SessionState = {
 
 type AudioPlayerContextValue = {
   story: Story | null;
+  episode: number;
+  episodeTitle: string | null;
   narration: RemoteNarration | null;
   phase: PlaybackPhase | null;
   playing: boolean;
@@ -38,6 +47,8 @@ type AudioPlayerContextValue = {
   currentTime: number;
   duration: number;
   playStory: (storyId: string) => void;
+  /** Plays an episode that's ready; returns false when it isn't. */
+  playEpisode: (storyId: string, episode: number) => boolean;
   togglePlay: () => void;
   expand: () => void;
   collapse: () => void;
@@ -55,11 +66,67 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     remoteRef.current = remoteNarrations;
   }, [remoteNarrations]);
+  const { getEpisodes, request } = useEpisodes();
 
   const commit = useCallback((next: SessionState | null) => {
     sessionRef.current = next;
     setSession(next);
   }, []);
+
+  const prefetchAfter = useCallback(
+    (storyId: string, episode: number) => {
+      const count = getStoryById(storyId)?.episodeCount ?? 0;
+      const through = Math.min(count, episode + PREFETCH_AHEAD);
+      if (through > episode) {
+        void request(storyId, through);
+      }
+    },
+    [request],
+  );
+
+  const playEpisode = useCallback(
+    (storyId: string, episode: number, options?: { expanded?: boolean }) => {
+      const player = playerRef.current;
+      if (!player || !getStoryById(storyId)) {
+        return false;
+      }
+      let narration: RemoteNarration | null;
+      let episodeTitle: string | null = null;
+      let source: number | { uri: string } | undefined;
+      if (episode === 1) {
+        narration = remoteRef.current[storyId] ?? null;
+        source = narration ? { uri: narration.uri } : STORY_AUDIO[storyId];
+      } else {
+        const generated = getEpisodes(storyId).episodes[episode];
+        narration = generated ?? null;
+        episodeTitle = generated?.title ?? null;
+        source = generated ? { uri: generated.uri } : undefined;
+      }
+      if (source == null) {
+        return false;
+      }
+      commit({
+        storyId,
+        episode,
+        episodeTitle,
+        narration,
+        phase: 'story',
+        playing: true,
+        expanded: options?.expanded ?? true,
+        currentTime: 0,
+        duration: 0,
+      });
+      player.replace(source);
+      player.play();
+      prefetchAfter(storyId, episode);
+      return true;
+    },
+    [commit, getEpisodes, prefetchAfter],
+  );
+  const playEpisodeRef = useRef(playEpisode);
+  useEffect(() => {
+    playEpisodeRef.current = playEpisode;
+  }, [playEpisode]);
 
   useEffect(() => {
     void setAudioModeAsync({
@@ -77,6 +144,9 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       }
 
       if (status.didJustFinish) {
+        if (playEpisodeRef.current(current.storyId, current.episode + 1, { expanded: current.expanded })) {
+          return;
+        }
         commit({
           ...current,
           phase: 'ended',
@@ -104,25 +174,9 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
   const playStory = useCallback(
     (storyId: string) => {
-      const player = playerRef.current;
-      const narration = remoteRef.current[storyId] ?? null;
-      const source = narration ? { uri: narration.uri } : STORY_AUDIO[storyId];
-      if (!player || source == null || !getStoryById(storyId)) {
-        return;
-      }
-      commit({
-        storyId,
-        narration,
-        phase: 'story',
-        playing: true,
-        expanded: true,
-        currentTime: 0,
-        duration: 0,
-      });
-      player.replace(source);
-      player.play();
+      playEpisode(storyId, 1);
     },
-    [commit],
+    [playEpisode],
   );
 
   const togglePlay = useCallback(() => {
@@ -180,6 +234,8 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AudioPlayerContextValue>(
     () => ({
       story,
+      episode: session?.episode ?? 1,
+      episodeTitle: session?.episodeTitle ?? null,
       narration: session?.narration ?? null,
       phase: session?.phase ?? null,
       playing: session?.playing ?? false,
@@ -187,12 +243,13 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       currentTime: session?.currentTime ?? 0,
       duration: session?.duration ?? 0,
       playStory,
+      playEpisode: (storyId: string, episode: number) => playEpisode(storyId, episode),
       togglePlay,
       expand,
       collapse,
       close,
     }),
-    [close, collapse, expand, playStory, session, story, togglePlay],
+    [close, collapse, expand, playEpisode, playStory, session, story, togglePlay],
   );
 
   return <AudioPlayerContext.Provider value={value}>{children}</AudioPlayerContext.Provider>;

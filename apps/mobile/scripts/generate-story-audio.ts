@@ -5,7 +5,7 @@
  * volume, joined with pauses, and the measured timings are written as subtitles.
  *
  * Gemini narration is produced by the API's narration worker on Railway; see
- * scripts/export-narration-jobs.ts.
+ * scripts/export-story-catalog.ts.
  *
  *   pip install edge-tts
  *   npx tsx scripts/generate-story-audio.ts

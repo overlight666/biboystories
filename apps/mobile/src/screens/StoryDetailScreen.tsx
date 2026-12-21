@@ -6,7 +6,7 @@ import { ButtonLabel } from '@/components/ButtonLabel';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
 import { useRemoteNarrations } from '@/context/NarrationsContext';
-import { getStoryById } from '@/data/stories';
+import { useStories } from '@/context/StoriesContext';
 import { STORY_VOICES } from '@/data/storyVoices';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
 import { usePlayStoryWithAds } from '@/hooks/usePlayStoryWithAds';
@@ -17,8 +17,8 @@ type StoryDetailScreenProps = {
 };
 
 export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
-  const story = getStoryById(storyId);
-  const { story: activeStory, phase, playing } = useAudioPlayerSession();
+  const story = useStories().find((item) => item.id === storyId);
+  const { story: activeStory, episode, phase, playing } = useAudioPlayerSession();
   const playStory = usePlayStoryWithAds();
   const miniInset = useMiniPlayerInset();
   const remoteNarration = useRemoteNarrations()[storyId];
@@ -50,12 +50,12 @@ export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
           <Text style={styles.synopsis}>{story.synopsis}</Text>
           <Text style={styles.note}>
             {isActive && phase === 'ended'
-              ? 'Episode 1 has finished. More episodes are on the way.'
+              ? `Episode ${episode} has finished. Open the player to pick the next episode.`
               : isActive && playing
-                ? 'Episode 1 is playing.'
+                ? `Episode ${episode} is playing. The next one starts automatically when it's ready.`
                 : isActive
                   ? 'Playback is paused. The mini player stays available while you browse.'
-                  : 'Tap Listen to play Episode 1.'}
+                  : 'Tap Listen to play Episode 1. Later episodes are written for you as you listen.'}
           </Text>
           <Pressable
             onPress={() => {

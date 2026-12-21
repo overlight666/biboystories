@@ -77,6 +77,13 @@ export const STORIES: Story[] = [...ORIGINAL_STORIES, ...EXTRA_STORIES];
 
 export const STORY_GENRES: string[] = [...new Set(STORIES.map((story) => story.genre))];
 
+/** Stories created on the server after this build shipped; filled by StoriesProvider. */
+let remoteStories: Story[] = [];
+
+export function setRemoteStories(stories: Story[]): void {
+  remoteStories = stories.filter((story) => !STORIES.some((bundled) => bundled.id === story.id));
+}
+
 export function getStoryById(storyId: string): Story | undefined {
-  return STORIES.find((story) => story.id === storyId);
+  return STORIES.find((story) => story.id === storyId) ?? remoteStories.find((story) => story.id === storyId);
 }

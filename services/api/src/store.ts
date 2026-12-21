@@ -178,34 +178,284 @@ export async function saveNarration(input: NarrationInput): Promise<void> {
   );
 }
 
-const NARRATION_WORKER_LOCK_ID = 7_301_996;
-
 /**
- * Runs `task` only if no other API instance holds the narration worker lock,
- * so replicas or overlapping deploys never spend the Gemini quota twice.
+ * Runs `task` only if no other API instance holds advisory lock `lockId`, so
+ * replicas or overlapping deploys never run the same worker twice.
  */
-export async function withNarrationWorkerLock(task: () => Promise<void>): Promise<boolean> {
+export async function withAdvisoryLock(lockId: number, task: () => Promise<void>): Promise<boolean> {
   const db = getPool();
   if (!db) {
     return false;
   }
   const client = await db.connect();
   try {
-    const locked = await client.query<{ locked: boolean }>('SELECT pg_try_advisory_lock($1) AS locked', [
-      NARRATION_WORKER_LOCK_ID,
-    ]);
+    const locked = await client.query<{ locked: boolean }>('SELECT pg_try_advisory_lock($1) AS locked', [lockId]);
     if (!locked.rows[0]?.locked) {
       return false;
     }
     try {
       await task();
     } finally {
-      await client.query('SELECT pg_advisory_unlock($1)', [NARRATION_WORKER_LOCK_ID]).catch(() => undefined);
+      await client.query('SELECT pg_advisory_unlock($1)', [lockId]).catch(() => undefined);
     }
     return true;
   } finally {
     client.release();
   }
+}
+
+// ---- Episodes ---------------------------------------------------------------
+
+export type EpisodeBeat = { mood: string; text: string };
+
+export type EpisodeSummary = {
+  episode_number: number;
+  title: string;
+  voice_engine: 'edge' | 'gemini';
+  voice: string;
+  duration_seconds: number;
+  subtitles: NarrationCue[];
+  version: string;
+};
+
+export async function listEpisodes(storyId: string): Promise<EpisodeSummary[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<EpisodeSummary>(
+    `SELECT episode_number, title, voice_engine, voice, duration_seconds, subtitles,
+            voice_engine || '-' || (EXTRACT(EPOCH FROM updated_at)::bigint)::text AS version
+       FROM story_episodes WHERE story_id = $1 ORDER BY episode_number`,
+    [storyId],
+  );
+  return result.rows;
+}
+
+export async function getPriorEpisodes(
+  storyId: string,
+): Promise<{ number: number; title: string; summary: string; beats: EpisodeBeat[] }[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<{ number: number; title: string; summary: string; beats: EpisodeBeat[] }>(
+    'SELECT episode_number AS number, title, summary, beats FROM story_episodes WHERE story_id = $1 ORDER BY episode_number',
+    [storyId],
+  );
+  return result.rows;
+}
+
+export async function getEpisodeAudio(storyId: string, episode: number): Promise<Buffer | null> {
+  const db = getPool();
+  if (!db) {
+    return null;
+  }
+  const result = await db.query<{ audio: Buffer }>(
+    'SELECT audio FROM story_episodes WHERE story_id = $1 AND episode_number = $2',
+    [storyId, episode],
+  );
+  return result.rows[0]?.audio ?? null;
+}
+
+export type EpisodeInput = {
+  story_id: string;
+  episode_number: number;
+  title: string;
+  summary: string;
+  beats: EpisodeBeat[];
+  voice_engine: 'edge' | 'gemini';
+  voice: string;
+  audio: Buffer;
+  duration_seconds: number;
+  subtitles: NarrationCue[];
+};
+
+export async function saveEpisode(input: EpisodeInput): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `INSERT INTO story_episodes
+       (story_id, episode_number, title, summary, beats, voice_engine, voice, audio, duration_seconds, subtitles)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+     ON CONFLICT (story_id, episode_number) DO NOTHING`,
+    [
+      input.story_id,
+      input.episode_number,
+      input.title,
+      input.summary,
+      JSON.stringify(input.beats),
+      input.voice_engine,
+      input.voice,
+      input.audio,
+      input.duration_seconds,
+      JSON.stringify(input.subtitles),
+    ],
+  );
+}
+
+export async function updateEpisodeVoice(
+  storyId: string,
+  episode: number,
+  voice: { voice_engine: 'edge' | 'gemini'; voice: string; audio: Buffer; duration_seconds: number; subtitles: NarrationCue[] },
+): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `UPDATE story_episodes
+        SET voice_engine = $3, voice = $4, audio = $5, duration_seconds = $6, subtitles = $7, updated_at = NOW()
+      WHERE story_id = $1 AND episode_number = $2`,
+    [storyId, episode, voice.voice_engine, voice.voice, voice.audio, voice.duration_seconds, JSON.stringify(voice.subtitles)],
+  );
+}
+
+/** Edge-voiced episodes awaiting a Gemini voice, most recently requested stories first. */
+export async function edgeEpisodesToUpgrade(limit: number): Promise<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }>(
+    `SELECT e.story_id, e.episode_number, e.beats
+       FROM story_episodes e
+       LEFT JOIN story_episode_demand d ON d.story_id = e.story_id
+      WHERE e.voice_engine = 'edge'
+      ORDER BY d.requested_at DESC NULLS LAST, e.episode_number
+      LIMIT $1`,
+    [limit],
+  );
+  return result.rows;
+}
+
+export async function getDemand(storyId: string): Promise<number> {
+  const db = getPool();
+  if (!db) {
+    return 1;
+  }
+  const result = await db.query<{ wanted_through: number }>(
+    'SELECT wanted_through FROM story_episode_demand WHERE story_id = $1',
+    [storyId],
+  );
+  return result.rows[0]?.wanted_through ?? 1;
+}
+
+export async function raiseDemand(storyId: string, through: number): Promise<number> {
+  const db = getPool();
+  if (!db) {
+    return 1;
+  }
+  const result = await db.query<{ wanted_through: number }>(
+    `INSERT INTO story_episode_demand (story_id, wanted_through) VALUES ($1, $2)
+     ON CONFLICT (story_id) DO UPDATE SET
+       wanted_through = GREATEST(story_episode_demand.wanted_through, EXCLUDED.wanted_through),
+       requested_at = NOW()
+     RETURNING wanted_through`,
+    [storyId, through],
+  );
+  return result.rows[0]?.wanted_through ?? through;
+}
+
+/** Number of generated episodes (2 and later) per story. */
+export async function episodeCounts(): Promise<Map<string, number>> {
+  const db = getPool();
+  if (!db) {
+    return new Map();
+  }
+  const result = await db.query<{ story_id: string; count: number }>(
+    'SELECT story_id, COUNT(*)::int AS count FROM story_episodes GROUP BY story_id',
+  );
+  return new Map(result.rows.map((row) => [row.story_id, row.count]));
+}
+
+// ---- Generated stories and scheduler state ----------------------------------
+
+export type GeneratedStoryRow = {
+  id: string;
+  title: string;
+  genre: string;
+  language: string;
+  synopsis: string;
+  episode_count: number;
+  voices: { edge: { voice: string; rate: string; pitch: string }; gemini: string };
+  episode1: { hash: string; beats: EpisodeBeat[] };
+  created_at: string;
+};
+
+export async function listGeneratedStories(): Promise<GeneratedStoryRow[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<GeneratedStoryRow>('SELECT * FROM generated_stories ORDER BY created_at');
+  return result.rows;
+}
+
+export async function saveGeneratedStory(story: Omit<GeneratedStoryRow, 'created_at'>): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `INSERT INTO generated_stories (id, title, genre, language, synopsis, episode_count, voices, episode1)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+    [
+      story.id,
+      story.title,
+      story.genre,
+      story.language,
+      story.synopsis,
+      story.episode_count,
+      JSON.stringify(story.voices),
+      JSON.stringify(story.episode1),
+    ],
+  );
+}
+
+export type SchedulerState = { last_run_on: string | null; story_id: string | null };
+
+export async function getSchedulerState(job: string): Promise<SchedulerState> {
+  const db = getPool();
+  if (!db) {
+    return { last_run_on: null, story_id: null };
+  }
+  const result = await db.query<SchedulerState>(
+    "SELECT to_char(last_run_on, 'YYYY-MM-DD') AS last_run_on, story_id FROM scheduler_state WHERE job = $1",
+    [job],
+  );
+  return result.rows[0] ?? { last_run_on: null, story_id: null };
+}
+
+export async function setSchedulerState(job: string, lastRunOn: string, storyId: string): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `INSERT INTO scheduler_state (job, last_run_on, story_id) VALUES ($1, $2, $3)
+     ON CONFLICT (job) DO UPDATE SET last_run_on = EXCLUDED.last_run_on, story_id = EXCLUDED.story_id, updated_at = NOW()`,
+    [job, lastRunOn, storyId],
+  );
+}
+
+/** Stories whose demand is ahead of their generated episodes, oldest request first. */
+export async function storiesNeedingEpisodes(): Promise<{ story_id: string; next_episode: number; wanted_through: number }[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<{ story_id: string; next_episode: number; wanted_through: number }>(
+    `SELECT d.story_id, COALESCE(MAX(e.episode_number), 1) + 1 AS next_episode, d.wanted_through
+       FROM story_episode_demand d
+       LEFT JOIN story_episodes e ON e.story_id = d.story_id
+      GROUP BY d.story_id, d.wanted_through, d.requested_at
+     HAVING COALESCE(MAX(e.episode_number), 1) < d.wanted_through
+      ORDER BY d.requested_at`,
+  );
+  return result.rows;
 }
 
 export async function closeStore(): Promise<void> {

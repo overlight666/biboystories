@@ -6,7 +6,7 @@ const SAMPLE_IOS_APP_ID = 'ca-app-pub-3940256099942544~1458002511';
 const SAMPLE_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 
 const TRACKING_PERMISSION =
-  'biboystories uses this identifier to show you more relevant ads, which keep the stories free.';
+  'Biboy Stories uses this identifier to show you more relevant ads, which keep the stories free.';
 
 // Google's advised SKAdNetwork IDs: https://developers.google.com/admob/ios/3p-skadnetworks
 const SK_AD_NETWORK_ITEMS = [
@@ -69,7 +69,7 @@ function env(name: string, fallback: string): string {
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: config.name ?? 'biboystories',
+  name: config.name ?? 'Biboy Stories',
   slug: config.slug ?? 'biboystories',
   plugins: [
     ...(config.plugins ?? []),

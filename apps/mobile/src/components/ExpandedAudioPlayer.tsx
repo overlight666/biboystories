@@ -4,14 +4,37 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StoryBanner } from '@/components/StoryBanner';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
+import { useEpisodes, useStoryEpisodes } from '@/context/EpisodesContext';
 import { subtitleAt, subtitleCues } from '@/data/narration';
 import type { Story } from '@/data/stories';
 import { STORY_VOICES } from '@/data/storyVoices';
+import { episodesAvailable, type StoryEpisodes } from '@/services/episodeService';
 import { colors, radii, spacing } from '@/theme';
 
-/** Only Episode 1 has bundled audio; later episodes are listed as upcoming. */
-const PLAYABLE_EPISODES = 1;
-const CURRENT_EPISODE = 1;
+/** Matches the API's cap on how far past the newest episode listeners can queue. */
+const MAX_EPISODES_AHEAD = 3;
+
+type EpisodeState = 'ready' | 'writing' | 'prepare' | 'locked';
+
+function episodeState(episode: number, data: StoryEpisodes): EpisodeState {
+  if (episode === 1 || data.episodes[episode]) {
+    return 'ready';
+  }
+  if (episode <= data.wantedThrough) {
+    return 'writing';
+  }
+  if (episodesAvailable() && episode <= data.newestReady + MAX_EPISODES_AHEAD) {
+    return 'prepare';
+  }
+  return 'locked';
+}
+
+const STATE_LABEL: Record<EpisodeState, string | null> = {
+  ready: null,
+  writing: 'Writing',
+  prepare: 'Prepare',
+  locked: 'Soon',
+};
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) {
@@ -32,8 +55,21 @@ export function ExpandedAudioPlayer() {
 }
 
 function PlayerScreen({ story }: { story: Story }) {
-  const { narration: remote, playing, phase, currentTime, duration, togglePlay, collapse, close } =
-    useAudioPlayerSession();
+  const {
+    narration: remote,
+    episode,
+    episodeTitle,
+    playing,
+    phase,
+    currentTime,
+    duration,
+    playEpisode,
+    togglePlay,
+    collapse,
+    close,
+  } = useAudioPlayerSession();
+  const episodeData = useStoryEpisodes(story.id);
+  const { request } = useEpisodes();
   const insets = useSafeAreaInsets();
   const [episodesOpen, setEpisodesOpen] = useState(false);
 
@@ -61,6 +97,30 @@ function PlayerScreen({ story }: { story: Story }) {
   const narrator = remote?.voice ?? STORY_VOICES[story.id]?.narrator;
   const subtitle = phase === 'ended' ? null : subtitleAt(cues, currentTime);
   const centerGlyph = phase === 'ended' ? '↻' : playing ? null : '▶';
+  const nextEpisode = episode + 1;
+  const nextState = nextEpisode <= story.episodeCount ? episodeState(nextEpisode, episodeData) : null;
+
+  const selectEpisode = (item: number, state: EpisodeState) => {
+    if (state === 'ready') {
+      setEpisodesOpen(false);
+      if (item === episode) {
+        if (phase === 'ended' || !playing) {
+          togglePlay();
+        }
+      } else {
+        playEpisode(story.id, item);
+      }
+    } else if (state === 'prepare') {
+      void request(story.id, item);
+    }
+  };
+
+  const readyCount = Object.keys(episodeData.episodes).length + 1;
+  const sheetNote = !episodesAvailable()
+    ? 'Episode 1 is available now. More episodes are on the way.'
+    : episodeData.generating
+      ? `${readyCount} ready. New episodes are being written; they appear here in a minute or two.`
+      : `${readyCount} ready. Tap "Prepare" to have the next episodes written for you.`;
 
   return (
     <View style={styles.overlay}>
@@ -99,7 +159,7 @@ function PlayerScreen({ story }: { story: Story }) {
           style={({ pressed }) => [styles.episodeChip, pressed && styles.pressed]}
         >
           <Text style={styles.episodeChipLabel} numberOfLines={1}>
-            Episode {CURRENT_EPISODE} / {story.episodeCount} {episodesOpen ? '▴' : '▾'}
+            Episode {episode} / {story.episodeCount} {episodesOpen ? '▴' : '▾'}
           </Text>
         </Pressable>
         <Pressable
@@ -119,12 +179,33 @@ function PlayerScreen({ story }: { story: Story }) {
             <Text style={styles.subtitle}>{subtitle}</Text>
           </View>
         ) : null}
+        {phase === 'ended' && nextState && nextState !== 'locked' ? (
+          <Pressable
+            disabled={nextState === 'writing'}
+            onPress={() => selectEpisode(nextEpisode, nextState)}
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.nextButton,
+              nextState === 'writing' && styles.nextButtonWaiting,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.nextButtonLabel}>
+              {nextState === 'ready'
+                ? `▶ Play Episode ${nextEpisode}`
+                : nextState === 'writing'
+                  ? `Writing Episode ${nextEpisode}…`
+                  : `Prepare Episode ${nextEpisode}`}
+            </Text>
+          </Pressable>
+        ) : null}
         <View pointerEvents="none">
           <Text style={styles.title} numberOfLines={1}>
             {story.title}
           </Text>
           <Text style={styles.meta} numberOfLines={1}>
-            {phase === 'ended' ? `Episode ${CURRENT_EPISODE} finished` : `Episode ${CURRENT_EPISODE}`} · {story.genre}
+            {phase === 'ended' ? `Episode ${episode} finished` : `Episode ${episode}`}
+            {episodeTitle ? ` · ${episodeTitle}` : ''} · {story.genre}
             {narrator ? ` · Narrated by ${narrator}` : ''}
           </Text>
         </View>
@@ -142,40 +223,46 @@ function PlayerScreen({ story }: { story: Story }) {
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setEpisodesOpen(false)} accessibilityLabel="Dismiss episodes" />
           <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}>
             <Text style={styles.sheetTitle}>Episodes</Text>
-            <Text style={styles.sheetNote}>
-              Episode {CURRENT_EPISODE} is available now. More episodes are on the way.
-            </Text>
+            <Text style={styles.sheetNote}>{sheetNote}</Text>
             <FlatList
               data={episodes}
+              extraData={episodeData}
               keyExtractor={(item) => String(item)}
               numColumns={5}
               columnWrapperStyle={styles.gridRow}
               contentContainerStyle={styles.grid}
               initialNumToRender={30}
               renderItem={({ item }) => {
-                const available = item <= PLAYABLE_EPISODES;
-                const current = item === CURRENT_EPISODE;
+                const state = episodeState(item, episodeData);
+                const current = item === episode;
+                const label = STATE_LABEL[state];
                 return (
                   <Pressable
-                    disabled={!available}
-                    onPress={() => {
-                      setEpisodesOpen(false);
-                      if (phase === 'ended' || !playing) {
-                        togglePlay();
-                      }
-                    }}
+                    disabled={state === 'locked' || state === 'writing'}
+                    onPress={() => selectEpisode(item, state)}
                     accessibilityRole="button"
-                    accessibilityLabel={available ? `Play episode ${item}` : `Episode ${item}, coming soon`}
-                    accessibilityState={{ disabled: !available, selected: current }}
+                    accessibilityLabel={
+                      state === 'ready'
+                        ? `Play episode ${item}`
+                        : state === 'writing'
+                          ? `Episode ${item}, being written`
+                          : state === 'prepare'
+                            ? `Prepare episode ${item}`
+                            : `Episode ${item}, coming soon`
+                    }
+                    accessibilityState={{ disabled: state === 'locked' || state === 'writing', selected: current }}
                     style={({ pressed }) => [
                       styles.episodeCell,
                       current && styles.episodeCellCurrent,
-                      !available && styles.episodeCellLocked,
+                      state === 'prepare' && styles.episodeCellPrepare,
+                      (state === 'locked' || state === 'writing') && styles.episodeCellLocked,
                       pressed && styles.pressed,
                     ]}
                   >
                     <Text style={[styles.episodeNumber, current && styles.episodeNumberCurrent]}>{item}</Text>
-                    {!available ? <Text style={styles.episodeSoon}>Soon</Text> : null}
+                    {label ? (
+                      <Text style={[styles.episodeSoon, state === 'prepare' && styles.episodePrepare]}>{label}</Text>
+                    ) : null}
                   </Pressable>
                 );
               }}
@@ -379,6 +466,31 @@ const styles = StyleSheet.create({
   },
   episodeCellLocked: {
     opacity: 0.45,
+  },
+  episodeCellPrepare: {
+    borderStyle: 'dashed',
+    borderColor: colors.accent,
+  },
+  episodePrepare: {
+    color: colors.accent,
+  },
+  nextButton: {
+    alignSelf: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.pill,
+    backgroundColor: colors.accent,
+    marginBottom: spacing.md,
+  },
+  nextButtonWaiting: {
+    backgroundColor: 'rgba(11, 11, 15, 0.6)',
+    borderWidth: 1,
+    borderColor: 'rgba(244, 241, 234, 0.25)',
+  },
+  nextButtonLabel: {
+    color: colors.text,
+    fontSize: 15,
+    fontWeight: '800',
   },
   episodeNumber: {
     color: colors.text,

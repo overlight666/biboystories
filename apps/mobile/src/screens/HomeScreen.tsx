@@ -11,7 +11,8 @@ import { VideoComingSoonBanner } from '@/components/VideoComingSoonBanner';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
 import { LANGUAGE_LABELS, useLanguagePreferences } from '@/context/LanguagePreferencesContext';
-import { STORIES, type Story, type StoryLanguage } from '@/data/stories';
+import { useStories } from '@/context/StoriesContext';
+import type { Story, StoryLanguage } from '@/data/stories';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
 import { usePlayStoryWithAds } from '@/hooks/usePlayStoryWithAds';
 import { colors, radii, spacing } from '@/theme';
@@ -102,6 +103,7 @@ function StoryCard({ story }: { story: Story }) {
 
 export function HomeScreen() {
   const miniInset = useMiniPlayerInset();
+  const allStories = useStories();
   const { enabledLanguages } = useLanguagePreferences();
   const [languageChoice, setLanguageChoice] = useState<string>(ALL);
   const [genreChoice, setGenreChoice] = useState<string>(ALL);
@@ -110,10 +112,10 @@ export function HomeScreen() {
 
   const languageStories = useMemo(
     () =>
-      STORIES.filter((story) =>
+      allStories.filter((story) =>
         language === ALL ? enabledLanguages.includes(story.language) : story.language === language,
       ),
-    [enabledLanguages, language],
+    [allStories, enabledLanguages, language],
   );
 
   const genres = useMemo(

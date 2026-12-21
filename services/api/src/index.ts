@@ -1,12 +1,16 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
-import { narrationJobCount, narrationWorkerStatus, startNarrationWorker } from './narrationWorker.js';
+import { catalogStories, getCatalogStory, loadCatalog } from './catalog.js';
 import {
   closeStore,
+  getDemand,
+  getEpisodeAudio,
   getNarrationAudio,
   getWaitlistByDevice,
+  listEpisodes,
   listNarrations,
   persistenceMode,
+  raiseDemand,
   unsubscribeWaitlist,
   upsertWaitlist,
 } from './store.js';
@@ -16,6 +20,10 @@ import {
   type VideoStoriesStatus,
   type WaitlistUpsertInput,
 } from './types.js';
+import { loadGeneratedStories, nudgeEpisodeWorker, startWorkers, workerStatus } from './workers.js';
+
+/** Listeners can queue at most this many episodes beyond the newest one already generated. */
+const MAX_EPISODES_AHEAD = 3;
 
 const PORT = Number.parseInt(process.env.PORT ?? '3000', 10);
 const CORS_ORIGIN = process.env.CORS_ORIGIN ?? '*';
@@ -198,9 +206,9 @@ const server = createServer(async (req, res) => {
     if (method === 'GET' && url.pathname === '/narrations') {
       const rows = await listNarrations();
       sendJson(res, 200, {
-        total: narrationJobCount(),
+        total: catalogStories().length,
         ready: rows.length,
-        worker: narrationWorkerStatus(),
+        worker: workerStatus(),
         stories: rows.map((row) => ({
           story_id: row.story_id,
           voice: row.voice,
@@ -220,6 +228,80 @@ const server = createServer(async (req, res) => {
         return;
       }
       sendAudio(req, res, narration.audio, method === 'HEAD');
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/stories') {
+      // Stories created by the scheduler; bundled ones already ship in the app.
+      const generated = catalogStories().slice(bundledStoryCount);
+      sendJson(res, 200, {
+        stories: generated.map((story) => ({
+          id: story.id,
+          title: story.title,
+          genre: story.genre,
+          language: story.language,
+          synopsis: story.synopsis,
+          episode_count: story.episode_count,
+        })),
+      });
+      return;
+    }
+
+    const episodesMatch = /^\/stories\/([^/]+)\/episodes(\/request)?$/.exec(url.pathname);
+    if (episodesMatch && (method === 'GET' || method === 'POST')) {
+      const storyId = decodeURIComponent(episodesMatch[1]!);
+      const story = getCatalogStory(storyId);
+      if (!story) {
+        sendJson(res, 404, { error: 'not_found' });
+        return;
+      }
+      const isRequest = Boolean(episodesMatch[2]);
+      if (isRequest !== (method === 'POST')) {
+        sendJson(res, 404, { error: 'not_found' });
+        return;
+      }
+      let episodes = await listEpisodes(storyId);
+      let wantedThrough = await getDemand(storyId);
+      if (isRequest) {
+        const through = Number(asRecord(await readJson(req)).through);
+        if (!Number.isInteger(through) || through < 2) {
+          sendJson(res, 400, { error: 'through must be an integer of at least 2' });
+          return;
+        }
+        const newest = episodes[episodes.length - 1]?.episode_number ?? 1;
+        const capped = Math.min(through, story.episode_count, newest + MAX_EPISODES_AHEAD);
+        if (capped > wantedThrough) {
+          wantedThrough = await raiseDemand(storyId, capped);
+          nudgeEpisodeWorker();
+        }
+        episodes = await listEpisodes(storyId);
+      }
+      sendJson(res, 200, {
+        story_id: storyId,
+        episode_count: story.episode_count,
+        wanted_through: wantedThrough,
+        generating: workerStatus().enabled && wantedThrough > (episodes[episodes.length - 1]?.episode_number ?? 1),
+        episodes: episodes.map((episode) => ({
+          episode_number: episode.episode_number,
+          title: episode.title,
+          voice_engine: episode.voice_engine,
+          voice: episode.voice,
+          duration_seconds: episode.duration_seconds,
+          subtitles: episode.subtitles,
+          audio_path: `/stories/${encodeURIComponent(storyId)}/episodes/${episode.episode_number}/audio.mp3?v=${episode.version}`,
+        })),
+      });
+      return;
+    }
+
+    const episodeAudioMatch = /^\/stories\/([^/]+)\/episodes\/(\d+)\/audio\.mp3$/.exec(url.pathname);
+    if ((method === 'GET' || method === 'HEAD') && episodeAudioMatch) {
+      const audio = await getEpisodeAudio(decodeURIComponent(episodeAudioMatch[1]!), Number(episodeAudioMatch[2]));
+      if (!audio) {
+        sendJson(res, 404, { error: 'not_found' });
+        return;
+      }
+      sendAudio(req, res, audio, method === 'HEAD');
       return;
     }
 
@@ -268,11 +350,15 @@ const server = createServer(async (req, res) => {
   }
 });
 
+await loadCatalog();
+const bundledStoryCount = catalogStories().length;
+await loadGeneratedStories().catch((error: unknown) => {
+  console.error('could not load generated stories', error);
+});
+
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
-  startNarrationWorker().catch((error: unknown) => {
-    console.error('narration worker failed to start', error);
-  });
+  console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence, ${catalogStories().length} stories)`);
+  startWorkers();
 });
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
