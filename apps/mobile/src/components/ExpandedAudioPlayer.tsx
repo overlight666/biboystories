@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StoryBanner } from '@/components/StoryBanner';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
 import { useEpisodes, useStoryEpisodes } from '@/context/EpisodesContext';
+import { usePlaybackHistory } from '@/context/PlaybackHistoryContext';
 import { subtitleAt, subtitleCues } from '@/data/narration';
 import type { Story } from '@/data/stories';
 import { STORY_VOICES } from '@/data/storyVoices';
@@ -57,6 +58,7 @@ export function ExpandedAudioPlayer() {
 function PlayerScreen({ story }: { story: Story }) {
   const {
     narration: remote,
+    ad,
     episode,
     episodeTitle,
     playing,
@@ -70,6 +72,7 @@ function PlayerScreen({ story }: { story: Story }) {
   } = useAudioPlayerSession();
   const episodeData = useStoryEpisodes(story.id);
   const { request } = useEpisodes();
+  const completedEpisodes = usePlaybackHistory().completed[story.id];
   const insets = useSafeAreaInsets();
   const [episodesOpen, setEpisodesOpen] = useState(false);
 
@@ -87,7 +90,10 @@ function PlayerScreen({ story }: { story: Story }) {
     };
   }, [collapse, episodesOpen]);
 
-  const cues = useMemo(() => subtitleCues(story, duration, remote?.subtitles), [duration, remote, story]);
+  const cues = useMemo(
+    () => (ad ? ad.subtitles : subtitleCues(story, duration, remote?.subtitles)),
+    [ad, duration, remote, story],
+  );
   const episodes = useMemo(
     () => Array.from({ length: story.episodeCount }, (_, index) => index + 1),
     [story.episodeCount],
@@ -116,11 +122,12 @@ function PlayerScreen({ story }: { story: Story }) {
   };
 
   const readyCount = Object.keys(episodeData.episodes).length + 1;
+  const completedCount = completedEpisodes?.length ?? 0;
   const sheetNote = !episodesAvailable()
     ? 'Episode 1 is available now. More episodes are on the way.'
     : episodeData.generating
-      ? `${readyCount} ready. New episodes are being written; they appear here in a minute or two.`
-      : `${readyCount} ready. Tap "Prepare" to have the next episodes written for you.`;
+      ? `${readyCount} ready, ${completedCount} finished. New episodes are being written; they appear here in a minute or two.`
+      : `${readyCount} ready, ${completedCount} finished. Tap "Prepare" to have the next episodes written for you.`;
 
   return (
     <View style={styles.overlay}>
@@ -203,11 +210,20 @@ function PlayerScreen({ story }: { story: Story }) {
           <Text style={styles.title} numberOfLines={1}>
             {story.title}
           </Text>
-          <Text style={styles.meta} numberOfLines={1}>
-            {phase === 'ended' ? `Episode ${episode} finished` : `Episode ${episode}`}
-            {episodeTitle ? ` · ${episodeTitle}` : ''} · {story.genre}
-            {narrator ? ` · Narrated by ${narrator}` : ''}
-          </Text>
+          {phase === 'ad' ? (
+            <View style={styles.adRow}>
+              <Text style={styles.adBadge}>AD</Text>
+              <Text style={styles.meta} numberOfLines={1}>
+                Episode {episode} starts in {Math.max(0, Math.ceil(duration - currentTime))}s
+              </Text>
+            </View>
+          ) : (
+            <Text style={styles.meta} numberOfLines={1}>
+              {phase === 'ended' ? `Episode ${episode} finished` : `Episode ${episode}`}
+              {episodeTitle ? ` · ${episodeTitle}` : ''} · {story.genre}
+              {narrator ? ` · Narrated by ${narrator}` : ''}
+            </Text>
+          )}
         </View>
         <View style={styles.track} pointerEvents="none">
           <View style={[styles.fill, { width: `${Math.round(progress * 100)}%` }]} />
@@ -226,7 +242,7 @@ function PlayerScreen({ story }: { story: Story }) {
             <Text style={styles.sheetNote}>{sheetNote}</Text>
             <FlatList
               data={episodes}
-              extraData={episodeData}
+              extraData={[episodeData, completedEpisodes, episode]}
               keyExtractor={(item) => String(item)}
               numColumns={5}
               columnWrapperStyle={styles.gridRow}
@@ -235,7 +251,8 @@ function PlayerScreen({ story }: { story: Story }) {
               renderItem={({ item }) => {
                 const state = episodeState(item, episodeData);
                 const current = item === episode;
-                const label = STATE_LABEL[state];
+                const done = state === 'ready' && (completedEpisodes?.includes(item) ?? false);
+                const label = done && !current ? 'Done' : STATE_LABEL[state];
                 return (
                   <Pressable
                     disabled={state === 'locked' || state === 'writing'}
@@ -243,7 +260,7 @@ function PlayerScreen({ story }: { story: Story }) {
                     accessibilityRole="button"
                     accessibilityLabel={
                       state === 'ready'
-                        ? `Play episode ${item}`
+                        ? `Play episode ${item}${done ? ', finished' : ''}`
                         : state === 'writing'
                           ? `Episode ${item}, being written`
                           : state === 'prepare'
@@ -253,15 +270,32 @@ function PlayerScreen({ story }: { story: Story }) {
                     accessibilityState={{ disabled: state === 'locked' || state === 'writing', selected: current }}
                     style={({ pressed }) => [
                       styles.episodeCell,
+                      done && styles.episodeCellDone,
                       current && styles.episodeCellCurrent,
                       state === 'prepare' && styles.episodeCellPrepare,
                       (state === 'locked' || state === 'writing') && styles.episodeCellLocked,
                       pressed && styles.pressed,
                     ]}
                   >
-                    <Text style={[styles.episodeNumber, current && styles.episodeNumberCurrent]}>{item}</Text>
+                    <Text
+                      style={[
+                        styles.episodeNumber,
+                        done && styles.episodeNumberDone,
+                        current && styles.episodeNumberCurrent,
+                      ]}
+                    >
+                      {item}
+                    </Text>
                     {label ? (
-                      <Text style={[styles.episodeSoon, state === 'prepare' && styles.episodePrepare]}>{label}</Text>
+                      <Text
+                        style={[
+                          styles.episodeSoon,
+                          state === 'prepare' && styles.episodePrepare,
+                          done && styles.episodeDoneLabel,
+                        ]}
+                      >
+                        {done && !current ? '✓ Done' : label}
+                      </Text>
                     ) : null}
                   </Pressable>
                 );
@@ -473,6 +507,32 @@ const styles = StyleSheet.create({
   },
   episodePrepare: {
     color: colors.accent,
+  },
+  episodeCellDone: {
+    backgroundColor: 'rgba(125, 206, 160, 0.14)',
+    borderColor: 'rgba(125, 206, 160, 0.55)',
+  },
+  episodeNumberDone: {
+    color: colors.success,
+  },
+  episodeDoneLabel: {
+    color: colors.success,
+  },
+  adRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginTop: 2,
+  },
+  adBadge: {
+    color: colors.background,
+    backgroundColor: colors.accent,
+    fontSize: 11,
+    fontWeight: '900',
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: radii.sm,
+    overflow: 'hidden',
   },
   nextButton: {
     alignSelf: 'center',

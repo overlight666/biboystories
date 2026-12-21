@@ -2,12 +2,10 @@ import { catalogStories, edgeVoiceName, getCatalogStory, registerStory, type Bea
 import { writeEpisode } from './episodeWriter.js';
 import { createStory } from './storyCreator.js';
 import {
-  edgeEpisodesToUpgrade,
   episodeCounts,
   getPriorEpisodes,
   getSchedulerState,
   listGeneratedStories,
-  listNarrations,
   persistenceMode,
   raiseDemand,
   saveEpisode,
@@ -15,26 +13,22 @@ import {
   saveNarration,
   setSchedulerState,
   storiesNeedingEpisodes,
-  updateEpisodeVoice,
   withAdvisoryLock,
 } from './store.js';
-import { DailyQuotaError, renderWithEdge, renderWithGemini } from './voices.js';
+import { DailyQuotaError, renderWithEdge } from './voices.js';
 
 /**
  * Background workers, run inside the API process:
  *
  * - Episode worker: when listeners ask for episodes a story doesn't have yet,
- *   writes them in order with a Gemini text model and voices them right away
- *   with edge-tts.
- * - Gemini voice worker: re-voices Episode 1 scripts (story_narrations) and
- *   edge-voiced episodes with Gemini TTS, pausing when the daily quota runs out.
+ *   writes them in order with a Gemini text model and voices them with the
+ *   story's own edge-tts narrator, so every episode of a story sounds the same.
  * - Daily scheduler: once a day, queues every remaining episode of one
  *   incomplete story; when all stories are complete, creates a new story and
  *   queues all of its episodes.
  */
 
 const EPISODE_LOCK_ID = 7_301_997;
-const GEMINI_VOICE_LOCK_ID = 7_301_996;
 const SCHEDULER_LOCK_ID = 7_301_998;
 const SCHEDULER_JOB = 'daily-story-completion';
 /** The scheduler checks hourly; it starts at most one story per calendar day (SCHEDULER_TIMEZONE). */
@@ -44,22 +38,13 @@ const SCHEDULER_TIMEZONE = process.env.SCHEDULER_TIMEZONE ?? 'Asia/Manila';
 const NEW_STORY_INTERVAL_DAYS = Math.max(0, Math.floor(Number(process.env.NEW_STORY_INTERVAL_DAYS ?? 1) || 0));
 const DAY_MS = 24 * 60 * 60_000;
 const EPISODE_INTERVAL_MS = Number(process.env.EPISODE_WORKER_INTERVAL_SECONDS ?? 15) * 1000;
-const GEMINI_VOICE_INTERVAL_MS = Number(process.env.NARRATION_WORKER_INTERVAL_MINUTES ?? 60) * 60_000;
 /** Episodes written per episode-worker tick, so one busy story can't starve the others for long. */
 const EPISODES_PER_TICK = 6;
-/** Gemini TTS free tier allows 3 requests per minute. */
-const TTS_SPACING_MS = 21_000;
-/** Stops a voice pass early when Gemini is failing for reasons other than quota (outage, bad model). */
-const MAX_VOICE_FAILURES_IN_A_ROW = 3;
-
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const state = {
   episodeRunning: false,
-  voiceRunning: false,
   schedulerRunning: false,
-  pausedUntil: null as Date | null,
   writerPausedUntil: null as Date | null,
   scheduledStoryId: null as string | null,
   nextStoryOn: null as string | null,
@@ -176,10 +161,9 @@ async function createAndSaveStory(generatedIds: Set<string>): Promise<CatalogSto
   const story = await createStory(generatedIds);
   const rendered = await renderWithEdge(story, story.episode1.beats);
   await saveGeneratedStory(story);
-  // The "edge-" prefix makes the Gemini voice worker re-voice Episode 1 later.
   await saveNarration({
     story_id: story.id,
-    script_hash: `edge-${story.episode1.hash}`,
+    script_hash: story.episode1.hash,
     voice: edgeVoiceName(story.voices.edge.voice),
     audio: rendered.audio,
     duration_seconds: rendered.duration,
@@ -249,96 +233,6 @@ async function schedulerTick(): Promise<void> {
   }
 }
 
-// ---- Gemini voice worker ----------------------------------------------------
-
-type VoiceJob = { label: string; run: () => Promise<void> };
-
-async function voiceJobs(): Promise<VoiceJob[]> {
-  const done = new Map((await listNarrations()).map((row) => [row.story_id, row.script_hash]));
-  const episodeOnes: VoiceJob[] = catalogStories()
-    .filter((story) => done.get(story.id) !== story.episode1.hash)
-    .map((story) => ({
-      label: `${story.id} episode 1`,
-      run: async () => {
-        const rendered = await renderWithGemini(story.voices.gemini, story.episode1.beats);
-        await saveNarration({
-          story_id: story.id,
-          script_hash: story.episode1.hash,
-          voice: story.voices.gemini,
-          audio: rendered.audio,
-          duration_seconds: rendered.duration,
-          subtitles: rendered.subtitles,
-        });
-      },
-    }));
-
-  const upgrades: VoiceJob[] = (await edgeEpisodesToUpgrade(200)).flatMap((row) => {
-    const story = getCatalogStory(row.story_id);
-    if (!story) {
-      return [];
-    }
-    return [
-      {
-        label: `${row.story_id} episode ${row.episode_number}`,
-        run: async () => {
-          const rendered = await renderWithGemini(story.voices.gemini, row.beats as Beat[]);
-          await updateEpisodeVoice(row.story_id, row.episode_number, {
-            voice_engine: 'gemini',
-            voice: story.voices.gemini,
-            audio: rendered.audio,
-            duration_seconds: rendered.duration,
-            subtitles: rendered.subtitles,
-          });
-        },
-      },
-    ];
-  });
-
-  // Episodes listeners are actively waiting on come before re-voicing Episode 1.
-  return [...upgrades, ...episodeOnes];
-}
-
-async function voiceTick(): Promise<void> {
-  if (state.voiceRunning || (state.pausedUntil && state.pausedUntil > new Date())) {
-    return;
-  }
-  state.voiceRunning = true;
-  try {
-    await withAdvisoryLock(GEMINI_VOICE_LOCK_ID, async () => {
-      const jobs = await voiceJobs();
-      let failuresInARow = 0;
-      for (const [index, job] of jobs.entries()) {
-        if (index > 0) {
-          await sleep(TTS_SPACING_MS);
-        }
-        try {
-          await job.run();
-          failuresInARow = 0;
-          console.log(`gemini voice worker: voiced ${job.label}`);
-        } catch (error) {
-          if (error instanceof DailyQuotaError) {
-            state.pausedUntil = error.retryAt;
-            console.log(`gemini voice worker: daily quota reached, resuming after ${state.pausedUntil.toISOString()}`);
-            return;
-          }
-          state.lastError = errorText(error);
-          console.error(`gemini voice worker: ${job.label} failed`, state.lastError);
-          failuresInARow += 1;
-          if (failuresInARow >= MAX_VOICE_FAILURES_IN_A_ROW) {
-            console.error('gemini voice worker: too many failures in a row, retrying next interval');
-            return;
-          }
-        }
-      }
-    });
-  } catch (error) {
-    state.lastError = errorText(error);
-    console.error('gemini voice worker: tick failed', state.lastError);
-  } finally {
-    state.voiceRunning = false;
-  }
-}
-
 // ---- Lifecycle --------------------------------------------------------------
 
 /** Wakes the episode worker right away, e.g. after a listener requests episodes. */
@@ -354,13 +248,12 @@ export function workerStatus() {
     scheduled_story_id: state.scheduledStoryId,
     new_story_interval_days: NEW_STORY_INTERVAL_DAYS,
     next_new_story_on: state.nextStoryOn,
-    gemini_voice_paused_until: state.pausedUntil?.toISOString() ?? null,
     gemini_text_paused_until: state.writerPausedUntil?.toISOString() ?? null,
     last_error: state.lastError,
   };
 }
 
-/** Starts both workers; expects the catalog to be loaded already. */
+/** Starts the episode worker and daily scheduler; expects the catalog to be loaded already. */
 export function startWorkers(): void {
   if (!enabled()) {
     console.log('workers: disabled (needs GEMINI_API_KEY and DATABASE_URL)');
@@ -371,6 +264,4 @@ export function startWorkers(): void {
   setInterval(() => void episodeTick(), EPISODE_INTERVAL_MS).unref();
   setTimeout(() => void schedulerTick(), 30_000).unref();
   setInterval(() => void schedulerTick(), SCHEDULER_CHECK_MS).unref();
-  setTimeout(() => void voiceTick(), 15_000).unref();
-  setInterval(() => void voiceTick(), GEMINI_VOICE_INTERVAL_MS).unref();
 }

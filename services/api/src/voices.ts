@@ -1,10 +1,9 @@
-import { Mp3Encoder } from '@breezystack/lamejs';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
 import { moodDelivery, splitSentences, stripVocalTags, type Beat, type CatalogStory } from './catalog.js';
 import type { NarrationCue } from './store.js';
 
-/** Renders performed beats to MP3 plus subtitle cues, with edge-tts or Gemini TTS. */
+/** Renders performed beats to MP3 plus subtitle cues with edge-tts. */
 
 export type Rendered = { audio: Buffer; duration: number; subtitles: NarrationCue[] };
 
@@ -158,118 +157,4 @@ export async function renderWithEdge(story: CatalogStory, beats: Beat[]): Promis
     last.end = round(cursor);
   }
   return { audio: Buffer.concat(parts), duration: cursor, subtitles };
-}
-
-// ---- Gemini TTS -------------------------------------------------------------
-
-const SAMPLE_RATE = 24000;
-const TTS_MODEL = process.env.GEMINI_TTS_MODEL ?? 'gemini-3.8-flash-tts';
-
-function encodeMp3(pcm: Buffer): Buffer {
-  const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.length / 2));
-  const encoder = new Mp3Encoder(1, SAMPLE_RATE, 64);
-  // lamejs returns Int8Array views despite its typings.
-  const toBuffer = (data: ArrayBufferView) => Buffer.from(data.buffer, data.byteOffset, data.byteLength);
-  const chunks: Buffer[] = [];
-  for (let i = 0; i < samples.length; i += 1152) {
-    chunks.push(toBuffer(encoder.encodeBuffer(samples.subarray(i, i + 1152))));
-  }
-  chunks.push(toBuffer(encoder.flush()));
-  return Buffer.concat(chunks);
-}
-
-/** Seconds where speech starts and ends in 16-bit PCM. */
-function speechBounds(pcm: Buffer): { start: number; end: number } {
-  const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.length / 2));
-  let first = 0;
-  while (first < samples.length && Math.abs(samples[first]!) < 600) first += 1;
-  let last = samples.length - 1;
-  while (last > first && Math.abs(samples[last]!) < 600) last -= 1;
-  return { start: first / SAMPLE_RATE, end: (last + 1) / SAMPLE_RATE };
-}
-
-async function geminiTts(voice: string, beats: Beat[]): Promise<Buffer> {
-  const body = {
-    model: TTS_MODEL,
-    input: [
-      {
-        type: 'user_input',
-        content: beats.map((beat) => {
-          const mood = moodDelivery(beat.mood);
-          return {
-            type: 'text',
-            text: `${beat.text} ${mood.pause_after_ms >= 750 ? '<long pause>' : '<short pause>'}`,
-            annotations: [{ type: 'speech_metadata', style: mood.style }],
-          };
-        }),
-      },
-    ],
-    response_format: { type: 'audio', mime_type: 'audio/l16', sample_rate: SAMPLE_RATE },
-    generation_config: { speech_config: [{ voice }] },
-  };
-
-  for (let attempt = 1; ; attempt += 1) {
-    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY ?? '' },
-      body: JSON.stringify(body),
-    });
-    if (response.ok) {
-      const json = (await response.json()) as { steps?: { content?: { type?: string; data?: string }[] }[] };
-      const audio = (json.steps ?? [])
-        .flatMap((step) => step.content ?? [])
-        .filter((part) => part.type === 'audio' && part.data)
-        .pop();
-      if (!audio?.data) {
-        throw new Error('Gemini TTS returned no audio');
-      }
-      return Buffer.from(audio.data, 'base64');
-    }
-    const text = await response.text();
-    const delay = retryDelayMs(text);
-    if (response.status === 429 && /per day|daily/i.test(text)) {
-      throw new DailyQuotaError(new Date(Date.now() + (delay ?? 6 * 60 * 60_000) + 60_000));
-    }
-    if ((response.status === 429 || response.status >= 500) && attempt < 6) {
-      await sleep((delay ?? attempt * 10_000) + 2_000);
-      continue;
-    }
-    throw new Error(`Gemini TTS ${response.status}: ${text.slice(0, 300)}`);
-  }
-}
-
-/**
- * Performs all beats in one request (each with its own acting direction). The
- * clip has no per-line timings, so subtitle lines are spread over the spoken span
- * by character count, with each beat's trailing pause weighted in.
- */
-export async function renderWithGemini(voice: string, beats: Beat[]): Promise<Rendered> {
-  const speech = await geminiTts(voice, beats);
-  const pcm = Buffer.concat([speech, Buffer.alloc(Math.round(0.4 * SAMPLE_RATE) * 2)]);
-  const duration = pcm.length / 2 / SAMPLE_RATE;
-
-  const { start, end } = speechBounds(speech);
-  const lines = beats.flatMap((beat) => {
-    const sentences = splitSentences(stripVocalTags(beat.text));
-    return sentences.map((text, index) => ({
-      text,
-      gap: index === sentences.length - 1 ? moodDelivery(beat.mood).pause_after_ms / 1000 : 0.15,
-    }));
-  });
-  const totalGap = lines.reduce((sum, line) => sum + line.gap, 0);
-  const totalChars = lines.reduce((sum, line) => sum + line.text.length, 0) || 1;
-  const perChar = Math.max(0, end - start - totalGap) / totalChars;
-  let at = start;
-  const subtitles = lines.map((line) => {
-    const cueStart = at;
-    at += line.text.length * perChar;
-    const cue = { text: line.text, start: round(cueStart), end: round(at) };
-    at += line.gap;
-    return cue;
-  });
-  const last = subtitles[subtitles.length - 1];
-  if (last) {
-    last.end = round(duration);
-  }
-  return { audio: encodeMp3(pcm), duration, subtitles };
 }

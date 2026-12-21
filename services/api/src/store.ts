@@ -296,41 +296,6 @@ export async function saveEpisode(input: EpisodeInput): Promise<void> {
   );
 }
 
-export async function updateEpisodeVoice(
-  storyId: string,
-  episode: number,
-  voice: { voice_engine: 'edge' | 'gemini'; voice: string; audio: Buffer; duration_seconds: number; subtitles: NarrationCue[] },
-): Promise<void> {
-  const db = getPool();
-  if (!db) {
-    return;
-  }
-  await db.query(
-    `UPDATE story_episodes
-        SET voice_engine = $3, voice = $4, audio = $5, duration_seconds = $6, subtitles = $7, updated_at = NOW()
-      WHERE story_id = $1 AND episode_number = $2`,
-    [storyId, episode, voice.voice_engine, voice.voice, voice.audio, voice.duration_seconds, JSON.stringify(voice.subtitles)],
-  );
-}
-
-/** Edge-voiced episodes awaiting a Gemini voice, most recently requested stories first. */
-export async function edgeEpisodesToUpgrade(limit: number): Promise<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }[]> {
-  const db = getPool();
-  if (!db) {
-    return [];
-  }
-  const result = await db.query<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }>(
-    `SELECT e.story_id, e.episode_number, e.beats
-       FROM story_episodes e
-       LEFT JOIN story_episode_demand d ON d.story_id = e.story_id
-      WHERE e.voice_engine = 'edge'
-      ORDER BY d.requested_at DESC NULLS LAST, e.episode_number
-      LIMIT $1`,
-    [limit],
-  );
-  return result.rows;
-}
-
 export async function getDemand(storyId: string): Promise<number> {
   const db = getPool();
   if (!db) {

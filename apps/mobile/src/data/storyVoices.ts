@@ -5,14 +5,15 @@ export type StoryVoice = {
   narrator: string;
   rate: string;
   pitch: string;
+  /** Voice used by the API's Gemini narration worker. */
   geminiVoice?: string;
 };
 
 export const STORY_VOICES: Record<string, StoryVoice> = {
-  "season-heir-contract": {"voice":"en-US-AriaNeural","narrator":"Vindemiatrix","rate":"+4%","pitch":"-5Hz","geminiVoice":"Vindemiatrix"},
-  "season-glass-crown": {"voice":"en-US-GuyNeural","narrator":"Kore","rate":"-6%","pitch":"+5Hz","geminiVoice":"Kore"},
-  "season-night-ledger": {"voice":"en-GB-HollieNeural","narrator":"Orus","rate":"+6%","pitch":"-3Hz","geminiVoice":"Orus"},
-  "season-ember-court": {"voice":"en-US-EricNeural","narrator":"Iapetus","rate":"+0%","pitch":"+4Hz","geminiVoice":"Iapetus"},
+  "season-heir-contract": {"voice":"en-US-AriaNeural","narrator":"Aria","rate":"+4%","pitch":"-5Hz","geminiVoice":"Vindemiatrix"},
+  "season-glass-crown": {"voice":"en-US-GuyNeural","narrator":"Guy","rate":"-6%","pitch":"+5Hz","geminiVoice":"Kore"},
+  "season-night-ledger": {"voice":"en-GB-HollieNeural","narrator":"Hollie","rate":"+6%","pitch":"-3Hz","geminiVoice":"Orus"},
+  "season-ember-court": {"voice":"en-US-EricNeural","narrator":"Eric","rate":"+0%","pitch":"+4Hz","geminiVoice":"Iapetus"},
   "season-001-iron-harbor": {"voice":"fil-PH-BlessicaNeural","narrator":"Blessica","rate":"-5%","pitch":"+5Hz","geminiVoice":"Enceladus"},
   "season-002-ashen-gate": {"voice":"fil-PH-AngeloNeural","narrator":"Angelo","rate":"-9%","pitch":"-6Hz","geminiVoice":"Despina"},
   "season-003-velvet-tide": {"voice":"fil-PH-AngeloNeural","narrator":"Angelo","rate":"-5%","pitch":"+3Hz","geminiVoice":"Algenib"},

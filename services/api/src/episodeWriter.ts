@@ -1,4 +1,4 @@
-import { MOOD_NAMES, announceBeat, stripVocalTags, type Beat, type CatalogStory, type Mood } from './catalog.js';
+import { MOOD_NAMES, stripVocalTags, type Beat, type CatalogStory, type Mood } from './catalog.js';
 import { generateJson } from './geminiText.js';
 
 /** Writes the next episode of a story with a Gemini text model, continuing from earlier episodes. */
@@ -46,7 +46,10 @@ function arcStage(episode: number, total: number): string {
 }
 
 function scriptText(beats: Beat[]): string {
-  return beats.map((beat) => stripVocalTags(beat.text)).join(' ');
+  return beats
+    .filter((beat) => beat.mood !== 'announce')
+    .map((beat) => stripVocalTags(beat.text))
+    .join(' ');
 }
 
 /** Length, tag and style rules shared by every script the writer produces. */
@@ -54,7 +57,7 @@ export function scriptRules(language: string): string[] {
   const cjk = ['Korean', 'Japanese', 'Chinese'].includes(language);
   return [
     `- Write every beat natively in ${language}.`,
-    '- 5 or 6 beats. Do NOT include the title or episode number; the app adds the opening line.',
+    '- 5 or 6 beats. Do NOT mention the series title or episode number; start straight in the story.',
     cjk
       ? '- 220-350 characters in total; each sentence under 45 characters, ending with proper punctuation.'
       : '- 90-140 words in total; each sentence under 90 characters.',
@@ -99,9 +102,9 @@ function buildPrompt(story: CatalogStory, episode: number, prior: PriorEpisode[]
     `Series: "${story.title}". Language: ${story.language}. ${story.episode_count} episodes in total.`,
     `Premise: ${story.synopsis}`,
     '',
-    `Episode 1 script: ${scriptText(story.episode1.beats.slice(1))}`,
+    `Episode 1 script: ${scriptText(story.episode1.beats)}`,
     recaps ? `\nStory so far:\n${recaps}` : '',
-    previous && previous.number > 1 ? `\nFull script of episode ${previous.number}: ${scriptText(previous.beats.slice(1))}` : '',
+    previous && previous.number > 1 ? `\nFull script of episode ${previous.number}: ${scriptText(previous.beats)}` : '',
     '',
     `Write episode ${episode} of ${story.episode_count}. ${arcStage(episode, story.episode_count)}`,
     'Rules:',
@@ -124,6 +127,5 @@ function validate(raw: unknown): WrittenEpisode {
 }
 
 export async function writeEpisode(story: CatalogStory, episode: number, prior: PriorEpisode[]): Promise<WrittenEpisode> {
-  const written = await generateJson(buildPrompt(story, episode, prior), RESPONSE_SCHEMA, validate);
-  return { ...written, beats: [announceBeat(story, episode), ...written.beats] };
+  return generateJson(buildPrompt(story, episode, prior), RESPONSE_SCHEMA, validate);
 }

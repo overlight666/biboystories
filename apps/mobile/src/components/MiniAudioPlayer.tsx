@@ -9,13 +9,13 @@ import { subtitleAt, subtitleCues } from '@/data/narration';
 import { colors, radii, spacing } from '@/theme';
 
 export function MiniAudioPlayer() {
-  const { story, episode, narration, playing, expanded, phase, currentTime, duration, togglePlay, expand, close } =
+  const { story, episode, narration, ad, playing, expanded, phase, currentTime, duration, togglePlay, expand, close } =
     useAudioPlayerSession();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
   const cues = useMemo(
-    () => (story ? subtitleCues(story, duration, narration?.subtitles) : []),
-    [duration, narration, story],
+    () => (ad ? ad.subtitles : story ? subtitleCues(story, duration, narration?.subtitles) : []),
+    [ad, duration, narration, story],
   );
 
   if (!story || expanded) {
@@ -26,9 +26,11 @@ export function MiniAudioPlayer() {
   const bottom = onTabs ? 72 + insets.bottom : insets.bottom;
   const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
   const status =
-    phase === 'ended'
-      ? `Episode ${episode} finished`
-      : (subtitleAt(cues, currentTime) ?? `Now playing · Episode ${episode}`);
+    phase === 'ad'
+      ? `Ad · Episode ${episode} starts in ${Math.max(0, Math.ceil(duration - currentTime))}s`
+      : phase === 'ended'
+        ? `Episode ${episode} finished`
+        : (subtitleAt(cues, currentTime) ?? `Now playing · Episode ${episode}`);
 
   return (
     <View style={[styles.wrap, { bottom }]}>
