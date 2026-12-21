@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 
+import { ButtonLabel } from '@/components/ButtonLabel';
 import { colors, radii, spacing } from '@/theme';
 
 type EmailWaitlistFormProps = {
@@ -61,7 +62,7 @@ export function EmailWaitlistForm({ onSubmit }: EmailWaitlistFormProps) {
         {busy ? (
           <ActivityIndicator color={colors.background} />
         ) : (
-          <Text style={styles.buttonLabel}>Join with email</Text>
+          <ButtonLabel style={styles.buttonLabel}>Join with email</ButtonLabel>
         )}
       </Pressable>
     </View>
@@ -98,11 +99,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
   },
   buttonLabel: {
     color: colors.background,
     fontWeight: '700',
     fontSize: 15,
+    lineHeight: 20,
   },
   pressed: {
     opacity: 0.86,

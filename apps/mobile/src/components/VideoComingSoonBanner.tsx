@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ButtonLabel } from '@/components/ButtonLabel';
 import { EmailWaitlistForm } from '@/components/EmailWaitlistForm';
 import { useWaitlist } from '@/context/WaitlistContext';
 import {
@@ -94,7 +95,7 @@ export function VideoComingSoonBanner() {
           {notifying ? (
             <ActivityIndicator color={colors.background} />
           ) : (
-            <Text style={styles.ctaLabel}>Notify Me</Text>
+            <ButtonLabel style={styles.ctaLabel}>Notify Me</ButtonLabel>
           )}
         </Pressable>
       )}
@@ -165,11 +166,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
   },
   ctaLabel: {
     color: colors.background,
     fontWeight: '700',
     fontSize: 15,
+    lineHeight: 20,
   },
   confirmed: {
     color: colors.success,

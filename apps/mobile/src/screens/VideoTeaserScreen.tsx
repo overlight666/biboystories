@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ButtonLabel } from '@/components/ButtonLabel';
 import { EmailWaitlistForm } from '@/components/EmailWaitlistForm';
 import { GenrePoll } from '@/components/GenrePoll';
 import { StoryPreviewCard } from '@/components/StoryPreviewCard';
@@ -93,7 +94,7 @@ export function VideoTeaserScreen() {
             {notifying ? (
               <ActivityIndicator color={colors.background} />
             ) : (
-              <Text style={styles.ctaLabel}>Notify Me When It Launches</Text>
+              <ButtonLabel style={styles.ctaLabel}>Notify Me When It Launches</ButtonLabel>
             )}
           </Pressable>
         )}
@@ -162,6 +163,7 @@ const styles = StyleSheet.create({
     color: colors.background,
     fontWeight: '800',
     fontSize: 16,
+    lineHeight: 22,
   },
   confirmed: {
     color: colors.success,

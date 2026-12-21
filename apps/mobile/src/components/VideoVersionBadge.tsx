@@ -20,7 +20,9 @@ export function VideoVersionBadge({ storyId }: VideoVersionBadgeProps) {
   return (
     <View style={styles.row}>
       <View style={styles.pill} accessibilityRole="text">
-        <Text style={styles.pillLabel}>Video version coming soon</Text>
+        <Text numberOfLines={1} style={styles.pillLabel}>
+          Video version coming soon
+        </Text>
       </View>
       <Pressable
         onPress={() => {
@@ -35,7 +37,7 @@ export function VideoVersionBadge({ storyId }: VideoVersionBadgeProps) {
         }
         style={({ pressed }) => [styles.bell, upvoted && styles.bellActive, pressed && styles.pressed]}
       >
-        <Text style={[styles.bellLabel, upvoted && styles.bellLabelActive]}>
+        <Text numberOfLines={1} style={[styles.bellLabel, upvoted && styles.bellLabelActive]}>
           {upvoted ? '🔔 Voted' : '🔔 Upvote'}
         </Text>
       </Pressable>

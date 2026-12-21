@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ButtonLabel } from '@/components/ButtonLabel';
 import { useWaitlist } from '@/context/WaitlistContext';
 import { colors, radii, spacing } from '@/theme';
 
@@ -27,7 +28,7 @@ export function SettingsScreen() {
             accessibilityLabel="Unsubscribe from Video Stories waitlist"
             style={({ pressed }) => [styles.button, pressed && styles.pressed]}
           >
-            <Text style={styles.buttonLabel}>Unsubscribe</Text>
+            <ButtonLabel style={styles.buttonLabel}>Unsubscribe</ButtonLabel>
           </Pressable>
         ) : null}
       </View>
@@ -71,11 +72,13 @@ const styles = StyleSheet.create({
     borderColor: colors.coral,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
   },
   buttonLabel: {
     color: colors.coral,
     fontWeight: '800',
     fontSize: 15,
+    lineHeight: 20,
   },
   pressed: {
     opacity: 0.86,
