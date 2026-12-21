@@ -1,0 +1,21 @@
+{
+  "name": "biboystories",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/mobile",
+    "services/api"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=@biboystories/mobile",
+    "mobile": "npm run start --workspace=@biboystories/mobile",
+    "android": "npm run android --workspace=@biboystories/mobile",
+    "ios": "npm run ios --workspace=@biboystories/mobile",
+    "api": "npm run dev --workspace=@biboystories/api",
+    "build": "npm run build --workspace=@biboystories/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
