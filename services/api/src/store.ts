@@ -124,6 +124,90 @@ export async function migrate(): Promise<string[]> {
   return applied;
 }
 
+export type NarrationCue = { text: string; start: number; end: number };
+
+export type NarrationSummary = {
+  story_id: string;
+  script_hash: string;
+  voice: string;
+  duration_seconds: number;
+  subtitles: NarrationCue[];
+};
+
+export type NarrationInput = NarrationSummary & { audio: Buffer };
+
+export async function listNarrations(): Promise<NarrationSummary[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<NarrationSummary>(
+    'SELECT story_id, script_hash, voice, duration_seconds, subtitles FROM story_narrations ORDER BY story_id',
+  );
+  return result.rows;
+}
+
+export async function getNarrationAudio(storyId: string): Promise<{ audio: Buffer; script_hash: string } | null> {
+  const db = getPool();
+  if (!db) {
+    return null;
+  }
+  const result = await db.query<{ audio: Buffer; script_hash: string }>(
+    'SELECT audio, script_hash FROM story_narrations WHERE story_id = $1',
+    [storyId],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function saveNarration(input: NarrationInput): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `INSERT INTO story_narrations (story_id, script_hash, voice, audio, duration_seconds, subtitles)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (story_id) DO UPDATE SET
+       script_hash = EXCLUDED.script_hash,
+       voice = EXCLUDED.voice,
+       audio = EXCLUDED.audio,
+       duration_seconds = EXCLUDED.duration_seconds,
+       subtitles = EXCLUDED.subtitles,
+       created_at = NOW()`,
+    [input.story_id, input.script_hash, input.voice, input.audio, input.duration_seconds, JSON.stringify(input.subtitles)],
+  );
+}
+
+const NARRATION_WORKER_LOCK_ID = 7_301_996;
+
+/**
+ * Runs `task` only if no other API instance holds the narration worker lock,
+ * so replicas or overlapping deploys never spend the Gemini quota twice.
+ */
+export async function withNarrationWorkerLock(task: () => Promise<void>): Promise<boolean> {
+  const db = getPool();
+  if (!db) {
+    return false;
+  }
+  const client = await db.connect();
+  try {
+    const locked = await client.query<{ locked: boolean }>('SELECT pg_try_advisory_lock($1) AS locked', [
+      NARRATION_WORKER_LOCK_ID,
+    ]);
+    if (!locked.rows[0]?.locked) {
+      return false;
+    }
+    try {
+      await task();
+    } finally {
+      await client.query('SELECT pg_advisory_unlock($1)', [NARRATION_WORKER_LOCK_ID]).catch(() => undefined);
+    }
+    return true;
+  } finally {
+    client.release();
+  }
+}
+
 export async function closeStore(): Promise<void> {
   if (pool) {
     await pool.end();

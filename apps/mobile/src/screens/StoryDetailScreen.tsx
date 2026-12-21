@@ -1,11 +1,15 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdBanner } from '@/components/AdBanner';
 import { ButtonLabel } from '@/components/ButtonLabel';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
-import { useActiveVoiceAd, useAudioPlayerSession } from '@/context/AudioPlayerContext';
+import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
+import { useRemoteNarrations } from '@/context/NarrationsContext';
 import { getStoryById } from '@/data/stories';
+import { STORY_VOICES } from '@/data/storyVoices';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
+import { usePlayStoryWithAds } from '@/hooks/usePlayStoryWithAds';
 import { colors, radii, spacing } from '@/theme';
 
 type StoryDetailScreenProps = {
@@ -14,9 +18,11 @@ type StoryDetailScreenProps = {
 
 export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
   const story = getStoryById(storyId);
-  const { playStory, story: activeStory, phase, playing } = useAudioPlayerSession();
-  const ad = useActiveVoiceAd();
+  const { story: activeStory, phase, playing } = useAudioPlayerSession();
+  const playStory = usePlayStoryWithAds();
   const miniInset = useMiniPlayerInset();
+  const remoteNarration = useRemoteNarrations()[storyId];
+  const narrator = remoteNarration?.voice ?? STORY_VOICES[storyId]?.narrator;
 
   if (!story) {
     return (
@@ -37,25 +43,19 @@ export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
           <Text style={styles.meta}>
             {story.genre} · {story.episodeCount} episodes
           </Text>
-          <Text style={styles.language}>Language: {story.language}</Text>
+          <Text style={styles.language}>
+            Language: {story.language}
+            {narrator ? ` · Narrated by ${narrator}` : ''}
+          </Text>
           <Text style={styles.synopsis}>{story.synopsis}</Text>
-          {isActive && ad ? (
-            <View style={styles.adBanner} accessibilityLabel="Advertisement. Voice ad playing.">
-              <Text style={styles.adBadge}>AD</Text>
-              <Text style={styles.adHeading}>{ad.heading}</Text>
-              <Text style={styles.adCopy}>{ad.transcript}</Text>
-            </View>
-          ) : null}
           <Text style={styles.note}>
-            {isActive && ad
-              ? 'A labeled voice advertisement is playing. The episode continues after this break.'
-              : isActive && phase === 'ended'
-                ? 'This episode has finished. Replay starts with another voice ad.'
-                : isActive && playing
-                  ? 'The voiced episode is playing. A labeled voice ad is inserted mid-story.'
-                  : isActive
-                    ? 'Playback is paused. The mini player stays available while you browse.'
-                    : 'Tap Listen to play the voiced episode. A spoken advertisement plays first and again as a mid-story break. There is no video player here.'}
+            {isActive && phase === 'ended'
+              ? 'Episode 1 has finished. More episodes are on the way.'
+              : isActive && playing
+                ? 'Episode 1 is playing.'
+                : isActive
+                  ? 'Playback is paused. The mini player stays available while you browse.'
+                  : 'Tap Listen to play Episode 1.'}
           </Text>
           <Pressable
             onPress={() => {
@@ -65,10 +65,11 @@ export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
             accessibilityLabel={`Listen to ${story.title}`}
             style={({ pressed }) => [styles.listen, pressed && styles.pressed]}
           >
-            <ButtonLabel style={styles.listenLabel}>{isActive ? 'Restart with ad' : 'Listen'}</ButtonLabel>
+            <ButtonLabel style={styles.listenLabel}>{isActive ? 'Restart episode 1' : 'Listen to episode 1'}</ButtonLabel>
           </Pressable>
           <VideoVersionBadge storyId={story.id} genre={story.genre} />
         </View>
+        <AdBanner />
       </ScrollView>
     </SafeAreaView>
   );
@@ -81,6 +82,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
+    gap: spacing.lg,
   },
   card: {
     backgroundColor: colors.surface,
@@ -119,35 +121,6 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     fontSize: 13,
     lineHeight: 18,
-  },
-  adBanner: {
-    backgroundColor: 'rgba(255, 107, 107, 0.12)',
-    borderColor: colors.coral,
-    borderWidth: 1,
-    borderRadius: radii.md,
-    padding: spacing.md,
-    gap: spacing.sm,
-  },
-  adBadge: {
-    alignSelf: 'flex-start',
-    color: colors.background,
-    backgroundColor: colors.coral,
-    overflow: 'hidden',
-    borderRadius: radii.sm,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  adHeading: {
-    color: colors.coral,
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  adCopy: {
-    color: colors.text,
-    fontSize: 14,
-    lineHeight: 20,
   },
   listen: {
     minHeight: 48,

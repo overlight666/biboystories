@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -5,14 +6,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useWaitlist } from '@/context/WaitlistContext';
 import { colors, radii } from '@/theme';
 
-function TabIcon({ label, color }: { label: string; color: string }) {
-  return <Text style={{ color, fontSize: 16, fontWeight: '700' }}>{label}</Text>;
+const TAB_ICON_SIZE = 24;
+
+type IconName = keyof typeof Ionicons.glyphMap;
+
+function TabIcon({ name, color }: { name: IconName; color: string }) {
+  return <Ionicons name={name} size={TAB_ICON_SIZE} color={color} />;
 }
 
-function VideoTabIcon({ color, showSoon }: { color: string; showSoon: boolean }) {
+function VideoTabIcon({ color, focused, showSoon }: { color: string; focused: boolean; showSoon: boolean }) {
   return (
     <View style={styles.videoIconWrap}>
-      <TabIcon label="▣" color={color} />
+      <TabIcon name={focused ? 'play-circle' : 'play-circle-outline'} color={color} />
       {showSoon ? (
         <View style={styles.soonPill} accessibilityElementsHidden>
           <Text style={styles.soonLabel}>SOON</Text>
@@ -52,7 +57,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarAccessibilityLabel: 'Home feed of audio and text stories',
-          tabBarIcon: ({ color }) => <TabIcon label="⌂" color={String(color)} />,
+          tabBarIcon: ({ color, focused }) => <TabIcon name={focused ? 'home' : 'home-outline'} color={String(color)} />,
         }}
       />
       <Tabs.Screen
@@ -60,7 +65,9 @@ export default function TabsLayout() {
         options={{
           title: 'Video',
           tabBarAccessibilityLabel: showSoon ? 'Video Stories, coming soon' : 'Video Stories',
-          tabBarIcon: ({ color }) => <VideoTabIcon color={String(color)} showSoon={showSoon} />,
+          tabBarIcon: ({ color, focused }) => (
+            <VideoTabIcon color={String(color)} focused={focused} showSoon={showSoon} />
+          ),
         }}
       />
       <Tabs.Screen
@@ -68,7 +75,9 @@ export default function TabsLayout() {
         options={{
           title: 'Settings',
           tabBarAccessibilityLabel: 'Settings',
-          tabBarIcon: ({ color }) => <TabIcon label="⚙" color={String(color)} />,
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name={focused ? 'settings' : 'settings-outline'} color={String(color)} />
+          ),
         }}
       />
     </Tabs>
@@ -77,15 +86,15 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   videoIconWrap: {
-    width: 44,
-    height: 24,
+    width: TAB_ICON_SIZE,
+    height: TAB_ICON_SIZE,
     alignItems: 'center',
     justifyContent: 'center',
   },
   soonPill: {
     position: 'absolute',
     top: -8,
-    right: -18,
+    right: -22,
     backgroundColor: colors.accent,
     borderRadius: radii.pill,
     paddingHorizontal: 5,

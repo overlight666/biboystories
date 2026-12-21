@@ -1,16 +1,22 @@
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ButtonLabel } from '@/components/ButtonLabel';
-import { useActiveVoiceAd, useAudioPlayerSession } from '@/context/AudioPlayerContext';
+import { StoryBanner } from '@/components/StoryBanner';
+import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
+import { subtitleAt, subtitleCues } from '@/data/narration';
 import { colors, radii, spacing } from '@/theme';
 
 export function MiniAudioPlayer() {
-  const { story, playing, expanded, phase, togglePlay, expand, close } = useAudioPlayerSession();
-  const ad = useActiveVoiceAd();
+  const { story, narration, playing, expanded, phase, currentTime, duration, togglePlay, expand, close } =
+    useAudioPlayerSession();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
+  const cues = useMemo(
+    () => (story ? subtitleCues(story, duration, narration?.subtitles) : []),
+    [duration, narration, story],
+  );
 
   if (!story || expanded) {
     return null;
@@ -18,56 +24,58 @@ export function MiniAudioPlayer() {
 
   const onTabs = pathname === '/' || pathname === '/video' || pathname === '/settings';
   const bottom = onTabs ? 72 + insets.bottom : insets.bottom;
+  const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
+  const status =
+    phase === 'ended' ? 'Episode 1 finished' : (subtitleAt(cues, currentTime) ?? 'Now playing · Episode 1');
 
   return (
-    <View
-      style={[styles.wrap, { bottom }]}
-      accessibilityRole="summary"
-      accessibilityLabel={
-        ad
-          ? `Minimized player. Advertisement playing before ${story.title}`
-          : `Minimized player for ${story.title}`
-      }
-    >
-      <View style={styles.card}>
-        {ad ? (
-          <View style={styles.adRow}>
-            <Text style={styles.adBadge}>AD</Text>
-            <Text style={styles.adLabel}>Advertisement · voice ad</Text>
-          </View>
-        ) : (
-          <Text style={styles.kicker}>{phase === 'ended' ? 'Finished' : 'Now playing'}</Text>
-        )}
-        <Text style={styles.title} numberOfLines={1}>
-          {story.title}
-        </Text>
-        <View style={styles.actions}>
-          <Pressable
-            onPress={togglePlay}
-            accessibilityRole="button"
-            accessibilityLabel={playing ? 'Pause' : 'Play'}
-            style={({ pressed }) => [styles.action, pressed && styles.pressed]}
-          >
-            <ButtonLabel style={styles.actionLabel}>{playing ? 'Pause' : 'Play'}</ButtonLabel>
-          </Pressable>
-          <Pressable
-            onPress={expand}
-            accessibilityRole="button"
-            accessibilityLabel="Expand player"
-            style={({ pressed }) => [styles.action, pressed && styles.pressed]}
-          >
-            <ButtonLabel style={styles.actionLabel}>Expand</ButtonLabel>
-          </Pressable>
-          <Pressable
-            onPress={close}
-            accessibilityRole="button"
-            accessibilityLabel="Close player"
-            style={({ pressed }) => [styles.action, styles.close, pressed && styles.pressed]}
-          >
-            <ButtonLabel style={styles.closeLabel}>Close</ButtonLabel>
-          </Pressable>
+    <View style={[styles.wrap, { bottom }]}>
+      <Pressable
+        onPress={expand}
+        accessibilityRole="button"
+        accessibilityLabel={`Maximize player for ${story.title}`}
+        style={styles.card}
+      >
+        <StoryBanner story={story} compact style={styles.thumb} />
+        <View style={styles.info}>
+          <Text style={styles.title} numberOfLines={1}>
+            {story.title}
+          </Text>
+          <Text style={styles.status} numberOfLines={1}>
+            {status}
+          </Text>
         </View>
-      </View>
+        <Pressable
+          onPress={togglePlay}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel={playing ? 'Pause' : phase === 'ended' ? 'Replay' : 'Play'}
+          style={({ pressed }) => [styles.action, styles.primary, pressed && styles.pressed]}
+        >
+          <Text style={styles.primaryGlyph}>{playing ? '❚❚' : phase === 'ended' ? '↻' : '▶'}</Text>
+        </Pressable>
+        <Pressable
+          onPress={expand}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel="Maximize player"
+          style={({ pressed }) => [styles.action, pressed && styles.pressed]}
+        >
+          <Text style={styles.glyph}>⤢</Text>
+        </Pressable>
+        <Pressable
+          onPress={close}
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel="Close player"
+          style={({ pressed }) => [styles.action, pressed && styles.pressed]}
+        >
+          <Text style={styles.glyph}>✕</Text>
+        </Pressable>
+        <View style={styles.track} pointerEvents="none">
+          <View style={[styles.fill, { width: `${Math.round(progress * 100)}%` }]} />
+        </View>
+      </Pressable>
     </View>
   );
 }
@@ -80,74 +88,72 @@ const styles = StyleSheet.create({
     zIndex: 20,
   },
   card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     backgroundColor: colors.surfaceRaised,
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: radii.lg,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    gap: 4,
-  },
-  adRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  adBadge: {
-    color: colors.background,
-    backgroundColor: colors.coral,
+    padding: spacing.sm,
+    paddingRight: spacing.md,
     overflow: 'hidden',
-    borderRadius: radii.sm,
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-    fontSize: 11,
-    fontWeight: '800',
   },
-  adLabel: {
-    color: colors.coral,
-    fontSize: 12,
-    fontWeight: '800',
+  thumb: {
+    width: 52,
+    height: 52,
+    borderRadius: radii.md,
   },
-  kicker: {
-    color: colors.success,
-    fontSize: 11,
-    fontWeight: '700',
+  info: {
+    flex: 1,
+    gap: 2,
   },
   title: {
     color: colors.text,
     fontSize: 15,
     fontWeight: '800',
   },
-  actions: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    marginTop: 2,
+  status: {
+    color: colors.textMuted,
+    fontSize: 12,
+    fontWeight: '600',
   },
   action: {
-    minHeight: 36,
-    paddingHorizontal: spacing.md,
-    borderRadius: radii.md,
+    width: 36,
+    height: 36,
+    borderRadius: radii.pill,
     borderWidth: 1,
-    borderColor: colors.accent,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  actionLabel: {
-    color: colors.accent,
-    fontSize: 13,
-    fontWeight: '800',
-    lineHeight: 18,
+  primary: {
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
-  close: {
-    borderColor: colors.border,
-  },
-  closeLabel: {
-    color: colors.textMuted,
+  primaryGlyph: {
+    color: colors.background,
     fontSize: 13,
+    fontWeight: '900',
+  },
+  glyph: {
+    color: colors.text,
+    fontSize: 15,
     fontWeight: '800',
-    lineHeight: 18,
+  },
+  track: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 2,
+    backgroundColor: colors.border,
+  },
+  fill: {
+    height: 2,
+    backgroundColor: colors.accent,
   },
   pressed: {
-    opacity: 0.86,
+    opacity: 0.8,
   },
 });

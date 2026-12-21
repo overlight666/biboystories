@@ -21,6 +21,9 @@ apps/mobile/android
 # Metro
 .metro-health-check*
 
+# Local TTS tooling for scripts/generate-story-audio.ts
+.venv-tts/
+
 # debug
 npm-debug.*
 yarn-debug.*

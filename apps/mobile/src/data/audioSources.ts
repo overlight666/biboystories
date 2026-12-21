@@ -1,5 +1,3 @@
-import type { StoryLanguage } from './stories';
-
 /** Bundled spoken episode audio, keyed by story id. */
 export const STORY_AUDIO: Record<string, number> = {
   "season-heir-contract": require('../../assets/audio/stories/season-heir-contract.mp3'),
@@ -106,35 +104,4 @@ export const STORY_AUDIO: Record<string, number> = {
   "season-098-the-hidden-platform": require('../../assets/audio/stories/season-098-the-hidden-platform.mp3'),
   "season-099-ember-witness": require('../../assets/audio/stories/season-099-ember-witness.mp3'),
   "season-100-last-light-radio": require('../../assets/audio/stories/season-100-last-light-radio.mp3'),
-};
-
-export const VOICE_AD_AUDIO: Record<StoryLanguage, { preroll: number; midroll: number }> = {
-  English: {
-    preroll: require('../../assets/audio/ads/english-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/english-midroll.mp3'),
-  },
-  Tagalog: {
-    preroll: require('../../assets/audio/ads/tagalog-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/tagalog-midroll.mp3'),
-  },
-  Spanish: {
-    preroll: require('../../assets/audio/ads/spanish-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/spanish-midroll.mp3'),
-  },
-  Korean: {
-    preroll: require('../../assets/audio/ads/korean-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/korean-midroll.mp3'),
-  },
-  Japanese: {
-    preroll: require('../../assets/audio/ads/japanese-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/japanese-midroll.mp3'),
-  },
-  Indonesian: {
-    preroll: require('../../assets/audio/ads/indonesian-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/indonesian-midroll.mp3'),
-  },
-  Chinese: {
-    preroll: require('../../assets/audio/ads/chinese-preroll.mp3'),
-    midroll: require('../../assets/audio/ads/chinese-midroll.mp3'),
-  },
 };

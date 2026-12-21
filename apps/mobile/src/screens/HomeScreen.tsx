@@ -1,36 +1,90 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdBanner } from '@/components/AdBanner';
 import { ButtonLabel } from '@/components/ButtonLabel';
+import { StoryBanner } from '@/components/StoryBanner';
 import { VideoComingSoonBanner } from '@/components/VideoComingSoonBanner';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
-import { STORIES, type Story } from '@/data/stories';
+import { LANGUAGE_LABELS, useLanguagePreferences } from '@/context/LanguagePreferencesContext';
+import { STORIES, type Story, type StoryLanguage } from '@/data/stories';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
+import { usePlayStoryWithAds } from '@/hooks/usePlayStoryWithAds';
 import { colors, radii, spacing } from '@/theme';
 
+const BANNER_EVERY_N_STORIES = 6;
+const ALL = 'all';
+
+type FilterOption = { value: string; label: string };
+
+function FilterRow({
+  label,
+  options,
+  selected,
+  onSelect,
+}: {
+  label: string;
+  options: FilterOption[];
+  selected: string;
+  onSelect: (value: string) => void;
+}) {
+  return (
+    <View style={styles.filterGroup}>
+      <Text style={styles.filterLabel}>{label}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+        {options.map((option) => {
+          const active = option.value === selected;
+          return (
+            <Pressable
+              key={option.value}
+              onPress={() => onSelect(option.value)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`${label}: ${option.label}`}
+              style={({ pressed }) => [styles.chip, active && styles.chipActive, pressed && styles.pressed]}
+            >
+              <Text style={[styles.chipLabel, active && styles.chipLabelActive]}>{option.label}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+}
+
 function StoryCard({ story }: { story: Story }) {
-  const { playStory } = useAudioPlayerSession();
+  const playStory = usePlayStoryWithAds();
+  const { story: activeStory, playing } = useAudioPlayerSession();
+  const nowPlaying = activeStory?.id === story.id && playing;
 
   return (
     <View style={styles.card}>
       <Link href={`/story/${story.id}`} asChild>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Open ${story.title}, ${story.language} audio story`}
+          accessibilityLabel={`Open ${story.title}, ${story.genre}, ${LANGUAGE_LABELS[story.language]}`}
           style={({ pressed }) => [styles.cardBody, pressed && styles.pressed]}
         >
-          <Text style={styles.format}>
-            Audio · {story.language} · {story.episodeCount} episodes
-          </Text>
-          <Text style={styles.title}>{story.title}</Text>
-          <Text style={styles.genre}>{story.genre}</Text>
-          <Text style={styles.language}>Language: {story.language}</Text>
-          <Text style={styles.synopsis}>{story.synopsis}</Text>
-          {story.featuredForVideo ? <VideoVersionBadge storyId={story.id} genre={story.genre} /> : null}
+          <StoryBanner story={story} compact style={styles.thumb} />
+          <View style={styles.cardInfo}>
+            <Text style={styles.title} numberOfLines={2}>
+              {story.title}
+            </Text>
+            <Text style={styles.meta} numberOfLines={1}>
+              {story.genre} · {LANGUAGE_LABELS[story.language]}
+            </Text>
+            <Text style={styles.episodes}>{story.episodeCount} episodes</Text>
+            <Text style={styles.synopsis} numberOfLines={2}>
+              {story.synopsis}
+            </Text>
+          </View>
         </Pressable>
       </Link>
+      {story.featuredForVideo ? <VideoVersionBadge storyId={story.id} genre={story.genre} /> : null}
       <Pressable
         onPress={() => {
           playStory(story.id);
@@ -39,7 +93,8 @@ function StoryCard({ story }: { story: Story }) {
         accessibilityLabel={`Listen to ${story.title}`}
         style={({ pressed }) => [styles.listen, pressed && styles.pressed]}
       >
-        <ButtonLabel style={styles.listenLabel}>Listen</ButtonLabel>
+        <Ionicons name={nowPlaying ? 'volume-high' : 'play'} size={16} color={colors.background} />
+        <ButtonLabel style={styles.listenLabel}>{nowPlaying ? 'Playing' : 'Listen'}</ButtonLabel>
       </Pressable>
     </View>
   );
@@ -47,26 +102,75 @@ function StoryCard({ story }: { story: Story }) {
 
 export function HomeScreen() {
   const miniInset = useMiniPlayerInset();
+  const { enabledLanguages } = useLanguagePreferences();
+  const [languageChoice, setLanguageChoice] = useState<string>(ALL);
+  const [genreChoice, setGenreChoice] = useState<string>(ALL);
+
+  const language = enabledLanguages.includes(languageChoice as StoryLanguage) ? languageChoice : ALL;
+
+  const languageStories = useMemo(
+    () =>
+      STORIES.filter((story) =>
+        language === ALL ? enabledLanguages.includes(story.language) : story.language === language,
+      ),
+    [enabledLanguages, language],
+  );
+
+  const genres = useMemo(
+    () => [...new Set(languageStories.map((story) => story.genre))].sort((a, b) => a.localeCompare(b)),
+    [languageStories],
+  );
+  const genre = genres.includes(genreChoice) ? genreChoice : ALL;
+
+  const stories = useMemo(
+    () => (genre === ALL ? languageStories : languageStories.filter((story) => story.genre === genre)),
+    [genre, languageStories],
+  );
+
+  const languageOptions: FilterOption[] = [
+    { value: ALL, label: 'All' },
+    ...enabledLanguages.map((item) => ({ value: item, label: LANGUAGE_LABELS[item] })),
+  ];
+  const genreOptions: FilterOption[] = [{ value: ALL, label: 'All' }, ...genres.map((item) => ({ value: item, label: item }))];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <FlatList
-        data={STORIES}
+        data={stories}
         keyExtractor={(story) => story.id}
         contentContainerStyle={[styles.content, { paddingBottom: spacing.xxl + miniInset }]}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={styles.kicker}>biboystories</Text>
-            <Text style={styles.headline}>Voiced stories, ready now</Text>
-            <Text style={styles.lede}>
-              Browse current audio seasons. A voice ad plays before and during listening. Video versions
-              are labeled separately.
-            </Text>
-            <Text style={styles.count}>{STORIES.length} stories in the catalog</Text>
+            <View style={styles.titleBlock}>
+              <Text style={styles.kicker}>biboystories</Text>
+              <Text style={styles.headline}>Voiced stories, ready now</Text>
+            </View>
             <VideoComingSoonBanner />
+            <View style={styles.filters}>
+              <FilterRow label="Language" options={languageOptions} selected={language} onSelect={setLanguageChoice} />
+              <FilterRow label="Genre" options={genreOptions} selected={genre} onSelect={setGenreChoice} />
+            </View>
+            <Text style={styles.count}>
+              {stories.length} {stories.length === 1 ? 'story' : 'stories'}
+            </Text>
           </View>
         }
-        renderItem={({ item }) => <StoryCard story={item} />}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Text style={styles.emptyTitle}>No stories match these filters</Text>
+            <Text style={styles.emptyCopy}>Try another genre, or enable more languages in Settings.</Text>
+          </View>
+        }
+        renderItem={({ item, index }) =>
+          (index + 1) % BANNER_EVERY_N_STORIES === 0 ? (
+            <View style={styles.cardWithAd}>
+              <StoryCard story={item} />
+              <AdBanner />
+            </View>
+          ) : (
+            <StoryCard story={item} />
+          )
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </SafeAreaView>
@@ -80,28 +184,62 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
-    paddingBottom: spacing.xxl,
   },
   header: {
     gap: spacing.lg,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  titleBlock: {
+    gap: spacing.xs,
   },
   kicker: {
     color: colors.accent,
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
-    textTransform: 'none',
   },
   headline: {
     color: colors.text,
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: '800',
   },
-  lede: {
+  filters: {
+    gap: spacing.md,
+  },
+  filterGroup: {
+    gap: spacing.sm,
+  },
+  filterLabel: {
     color: colors.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
+  chips: {
+    gap: spacing.sm,
+    paddingRight: spacing.lg,
+  },
+  chip: {
+    minHeight: 36,
+    paddingHorizontal: spacing.md,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    justifyContent: 'center',
+  },
+  chipActive: {
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
+  },
+  chipLabel: {
+    color: colors.textMuted,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  chipLabelActive: {
+    color: colors.accent,
   },
   count: {
     color: colors.textMuted,
@@ -111,46 +249,57 @@ const styles = StyleSheet.create({
   separator: {
     height: spacing.md,
   },
+  cardWithAd: {
+    gap: spacing.md,
+  },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.lg,
+    padding: spacing.md,
     gap: spacing.md,
   },
   cardBody: {
-    gap: spacing.sm,
+    flexDirection: 'row',
+    gap: spacing.md,
   },
-  format: {
-    color: colors.success,
-    fontSize: 12,
-    fontWeight: '700',
+  thumb: {
+    width: 72,
+    height: 96,
+    borderRadius: radii.md,
+  },
+  cardInfo: {
+    flex: 1,
+    gap: 3,
   },
   title: {
     color: colors.text,
-    fontSize: 20,
+    fontSize: 17,
     fontWeight: '800',
   },
-  genre: {
+  meta: {
     color: colors.accent,
     fontSize: 13,
     fontWeight: '700',
   },
-  language: {
-    color: colors.text,
-    fontSize: 13,
-    fontWeight: '700',
+  episodes: {
+    color: colors.textMuted,
+    fontSize: 12,
+    fontWeight: '600',
   },
   synopsis: {
     color: colors.textMuted,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 2,
   },
   listen: {
     minHeight: 44,
     borderRadius: radii.md,
     backgroundColor: colors.accent,
+    flexDirection: 'row',
+    gap: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -159,6 +308,21 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
     lineHeight: 20,
+  },
+  empty: {
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: spacing.xxl,
+  },
+  emptyTitle: {
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  emptyCopy: {
+    color: colors.textMuted,
+    fontSize: 14,
+    textAlign: 'center',
   },
   pressed: {
     opacity: 0.9,

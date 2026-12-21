@@ -1,8 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
+import { narrationJobCount, narrationWorkerStatus, startNarrationWorker } from './narrationWorker.js';
 import {
   closeStore,
+  getNarrationAudio,
   getWaitlistByDevice,
+  listNarrations,
   persistenceMode,
   unsubscribeWaitlist,
   upsertWaitlist,
@@ -36,8 +39,9 @@ class HttpError extends Error {
 function corsHeaders(): Record<string, string> {
   return {
     'Access-Control-Allow-Origin': CORS_ORIGIN,
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-device-id',
-    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-device-id, Range',
+    'Access-Control-Allow-Methods': 'GET,HEAD,POST,OPTIONS',
+    'Access-Control-Expose-Headers': 'Content-Range, Accept-Ranges, Content-Length',
   };
 }
 
@@ -48,6 +52,33 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
     ...corsHeaders(),
   });
   res.end(payload);
+}
+
+/** Serves MP3 bytes with HTTP range support, which iOS AVPlayer requires for streaming. */
+function sendAudio(req: IncomingMessage, res: ServerResponse, audio: Buffer, headOnly: boolean): void {
+  const headers: Record<string, string | number> = {
+    'Content-Type': 'audio/mpeg',
+    'Accept-Ranges': 'bytes',
+    // URLs carry the script hash, so a given URL's bytes never change.
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    ...corsHeaders(),
+  };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range && (range[1] || range[2])) {
+    const size = audio.length;
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) {
+      res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      res.end();
+      return;
+    }
+    res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+    res.end(headOnly ? undefined : audio.subarray(start, end + 1));
+    return;
+  }
+  res.writeHead(200, { ...headers, 'Content-Length': audio.length });
+  res.end(headOnly ? undefined : audio);
 }
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
@@ -164,6 +195,34 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if (method === 'GET' && url.pathname === '/narrations') {
+      const rows = await listNarrations();
+      sendJson(res, 200, {
+        total: narrationJobCount(),
+        ready: rows.length,
+        worker: narrationWorkerStatus(),
+        stories: rows.map((row) => ({
+          story_id: row.story_id,
+          voice: row.voice,
+          duration_seconds: row.duration_seconds,
+          subtitles: row.subtitles,
+          audio_path: `/narrations/${encodeURIComponent(row.story_id)}/audio.mp3?v=${row.script_hash}`,
+        })),
+      });
+      return;
+    }
+
+    const audioMatch = /^\/narrations\/([^/]+)\/audio\.mp3$/.exec(url.pathname);
+    if ((method === 'GET' || method === 'HEAD') && audioMatch) {
+      const narration = await getNarrationAudio(decodeURIComponent(audioMatch[1]!));
+      if (!narration) {
+        sendJson(res, 404, { error: 'not_found' });
+        return;
+      }
+      sendAudio(req, res, narration.audio, method === 'HEAD');
+      return;
+    }
+
     if (method === 'POST' && url.pathname === '/waitlist/upsert') {
       const parsed = parseUpsert(await readJson(req));
       if ('error' in parsed) {
@@ -211,6 +270,9 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`biboystories-api listening on ${PORT} (${persistenceMode()} persistence)`);
+  startNarrationWorker().catch((error: unknown) => {
+    console.error('narration worker failed to start', error);
+  });
 });
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
