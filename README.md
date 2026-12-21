@@ -9,16 +9,15 @@ v1.0 ships **audio and text stories**. Each season has a language, and listening
 | Path | Role |
 | :--- | :--- |
 | `apps/mobile` | Expo React Native app (iOS and Android) |
-| `services/api` | Node API for remote config and waitlist fallback |
-| `supabase/migrations` | Postgres schema and RLS for `video_waitlist` |
-| `apps/mobile/supabase/migrations` | Same migration, kept with the mobile package |
+| `services/api` | Node API for remote config and the waitlist, backed by Railway Postgres |
+| `services/api/migrations` | Postgres migrations, applied by Railway's pre-deploy command |
 
 ## Prerequisites
 
 - Node.js 20+
 - npm 10+
 - Expo Go or a development build on a device / emulator
-- Optional: a Supabase project and a Railway project
+- Optional: a Railway project with a Postgres database (or any local Postgres)
 
 ## Install
 
@@ -47,7 +46,7 @@ The service listens on `PORT` (default `3000`) and exposes:
 - `GET /waitlist/me?device_id=...`
 - `POST /waitlist/unsubscribe`
 
-Without `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, the API stores waitlist rows in memory.
+`npm run api` loads `services/api/.env`, applies pending migrations, then starts the server with reload. Without `DATABASE_URL`, the API stores waitlist rows in memory and migrations are skipped. To migrate without starting the server, run `npm run migrate:dev --workspace=@biboystories/api`.
 
 ## Run the mobile app
 
@@ -70,13 +69,11 @@ Push permission is requested only after the user taps **Notify Me**. If permissi
 
 | Name | Required | Purpose |
 | :--- | :--- | :--- |
-| `EXPO_PUBLIC_SUPABASE_URL` | For live waitlist writes | Supabase project URL |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | For live waitlist writes | Supabase anon key |
-| `EXPO_PUBLIC_API_URL` | Recommended | Railway API URL for remote config |
+| `EXPO_PUBLIC_API_URL` | For live waitlist writes | Railway API URL for remote config and waitlist sync |
 | `EXPO_PUBLIC_EAS_PROJECT_ID` | For real Expo push tokens | EAS project UUID |
 | `EXPO_PUBLIC_VIDEO_STORIES_STATUS` | Optional | Local fallback: `coming_soon` \| `beta` \| `live` |
 
-If Supabase and the API are both unset, the waitlist still works on-device with AsyncStorage so the UI can be tested without accounts.
+If the API URL is unset, the waitlist still works on-device with AsyncStorage so the UI can be tested without accounts.
 
 ### API / Railway (`services/api/.env`)
 
@@ -84,38 +81,32 @@ If Supabase and the API are both unset, the waitlist still works on-device with 
 | :--- | :--- | :--- |
 | `PORT` | Set by Railway | HTTP port |
 | `VIDEO_STORIES_STATUS` | Optional | Remote flag, default `coming_soon` |
-| `SUPABASE_URL` | For durable waitlist storage | Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | For durable waitlist storage | Server-only service role key |
+| `DATABASE_URL` | For durable waitlist storage | Postgres connection string, e.g. `${{Postgres.DATABASE_URL}}` on Railway |
+| `DATABASE_SSL` | Optional | `true` when connecting over Railway's public proxy or another TLS-only host |
 | `CORS_ORIGIN` | Optional | Allowed origin, default `*` |
 
-## Supabase
+## Railway Postgres
 
-1. Create a Supabase project.
-2. Run `supabase/migrations/001_video_waitlist.sql` in the SQL editor.
-3. Put the project URL and anon key in the mobile env.
-4. Put the project URL and service role key in the Railway env.
+1. In the Railway project, click **New → Database → PostgreSQL**.
+2. On the API service, add the variable `DATABASE_URL=${{Postgres.DATABASE_URL}}` (uses Railway's private network, no TLS needed).
+3. Deploy. Railway runs `npm run migrate` as a pre-deploy command, which applies any new file in `services/api/migrations/` once and records it in `schema_migrations`. If a migration fails, the deploy stops and the previous version keeps serving traffic.
 
-Anonymous clients send `x-device-id`. RLS allows SELECT / INSERT / UPDATE / DELETE only when that header matches `video_waitlist.device_id`. Settings unsubscribe calls `unsubscribe_video_waitlist()` and clears `push_token` and `email`.
+For local development against the Railway database, use the Postgres service's `DATABASE_PUBLIC_URL` as `DATABASE_URL` and set `DATABASE_SSL=true`.
+
+The mobile app never connects to Postgres directly. It sends its on-device `device_id` to the API, which owns all reads and writes. Settings unsubscribe calls `POST /waitlist/unsubscribe`, which clears `push_token` and `email`.
 
 ## Railway
 
-This repo is Railway-ready. No live Railway or Supabase project is created from this environment.
+Full step-by-step guide, including every env value and where to find it: [`docs/DEPLOY_RAILWAY.md`](docs/DEPLOY_RAILWAY.md).
 
-Preferred isolated deploy:
+Short version:
 
-1. Create a Railway project and connect this repository.
-2. Set the service **Root Directory** to `/services/api`.
-3. Set **Config file path** to `/services/api/railway.json`.
-4. Start command: `npm run start` (builds with `npm install && npm run build`).
-5. Add the API env vars above.
+1. Create a Railway project with a PostgreSQL database.
+2. Add a service from this GitHub repo with **Root Directory** `/services/api` and **Railway Config File** `/services/api/railway.json`.
+3. Set `DATABASE_URL=${{Postgres.DATABASE_URL}}` and `VIDEO_STORIES_STATUS=coming_soon` on the API service.
+4. Generate a public domain and use it as `EXPO_PUBLIC_API_URL` in the mobile app.
 
-Shared-monorepo alternative: keep Root Directory `/` and use the root `railway.json`:
-
-- Build: `npm ci && npm run build --workspace=@biboystories/api`
-- Start: `npm run start --workspace=@biboystories/api`
-- Healthcheck: `/health`
-
-Accounts needed: Railway, and Supabase if waitlist rows should persist.
+`services/api` has its own `package-lock.json`, so the isolated build installs only the API's dependencies. The root `railway.json` is a fallback for deploying from the repo root.
 
 ## Typecheck
 

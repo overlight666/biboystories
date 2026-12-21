@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
 import * as Notifications from 'expo-notifications';
@@ -70,7 +69,6 @@ const EMPTY_STATE: LocalWaitlistState = {
 };
 
 let cachedDeviceId: string | null = null;
-let cachedClient: SupabaseClient | null = null;
 let cachedStatus: VideoStoriesStatus | null = null;
 
 function isVideoStoriesStatus(value: unknown): value is VideoStoriesStatus {
@@ -164,50 +162,14 @@ async function writeLocalState(state: LocalWaitlistState): Promise<void> {
   await writeJson(WAITLIST_STATE_KEY, state);
 }
 
-async function getSupabase(): Promise<SupabaseClient | null> {
-  const url = cleanEnv(process.env.EXPO_PUBLIC_SUPABASE_URL);
-  const anonKey = cleanEnv(process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY);
-  if (!url || !anonKey) {
-    return null;
-  }
-
-  const deviceId = await getDeviceId();
-  if (!cachedClient) {
-    cachedClient = createClient(url, anonKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-      },
-      global: {
-        headers: {
-          'x-device-id': deviceId,
-        },
-      },
-    });
-  }
-  return cachedClient;
-}
-
 function apiBaseUrl(): string | undefined {
   return cleanEnv(process.env.EXPO_PUBLIC_API_URL)?.replace(/\/$/, '');
 }
 
 async function persistRemote(row: WaitlistRow): Promise<void> {
-  const supabase = await getSupabase();
-  if (supabase) {
-    const { error } = await supabase.from('video_waitlist').upsert(row, { onConflict: 'device_id' });
-    if (!error) {
-      return;
-    }
-  }
-
   const base = apiBaseUrl();
   if (!base) {
-    if (!supabase) {
-      return;
-    }
-    throw new Error('Waitlist sync failed');
+    return;
   }
 
   const response = await fetch(`${base}/waitlist/upsert`, {
@@ -471,22 +433,14 @@ export async function unsubscribeFromWaitlist(): Promise<void> {
   };
   await writeLocalState(next);
 
-  const deviceId = await getDeviceId();
-  const supabase = await getSupabase();
-  if (supabase) {
-    const { error } = await supabase.rpc('unsubscribe_video_waitlist');
-    if (!error) {
-      return;
-    }
-    await supabase
-      .from('video_waitlist')
-      .update({ push_token: null, email: null })
-      .eq('device_id', deviceId);
+  const base = apiBaseUrl();
+  if (!base) {
+    return;
   }
 
-  const base = apiBaseUrl();
-  if (base) {
-    await fetch(`${base}/waitlist/unsubscribe`, {
+  const deviceId = await getDeviceId();
+  try {
+    const response = await fetch(`${base}/waitlist/unsubscribe`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -494,5 +448,10 @@ export async function unsubscribeFromWaitlist(): Promise<void> {
       },
       body: JSON.stringify({ device_id: deviceId }),
     });
+    if (!response.ok) {
+      console.warn('[biboystories] waitlist unsubscribe failed', response.status);
+    }
+  } catch (error) {
+    console.warn('[biboystories] waitlist unsubscribe failed', error);
   }
 }
