@@ -61,7 +61,7 @@ export async function createStory(generatedIds: Set<string>): Promise<CatalogSto
     `Existing titles in ${language} (do not reuse or imitate closely): ${sameLanguage.map((story) => story.title).join('; ')}`,
     '',
     'Return:',
-    `- title: a catchy series title in ${language}, 1-4 words.`,
+    `- title: a catchy, scroll-stopping series title in ${language}, 2-7 words. It must hook the listener with the story's central twist, danger, or desire (like "He Doesn't Remember Me", "Someone Won't See Opening Night", "Ikaw ang Kontrata") — never a vague poetic noun phrase like "Velvet Tide" or "Glass Orchard".`,
     `- synopsis: one hooky sentence in ${language}, under 25 words, no spoilers.`,
     '- beats: the Episode 1 script. Introduce the protagonist and the central conflict, and end on a strong cliffhanger.',
     'Episode 1 rules:',

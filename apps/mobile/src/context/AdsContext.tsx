@@ -16,7 +16,8 @@ import {
 } from 'react';
 import { Platform, StatusBar } from 'react-native';
 
-import { INTERSTITIAL_EVERY_N_PLAYS, INTERSTITIAL_MIN_INTERVAL_MS } from '@/ads/adsConfig';
+import { appLovinBannerConfig, INTERSTITIAL_EVERY_N_PLAYS, INTERSTITIAL_MIN_INTERVAL_MS } from '@/ads/adsConfig';
+import { getAppLovinMax } from '@/ads/appLovinMax';
 import { getGoogleMobileAds, interstitialUnitId } from '@/ads/googleMobileAds';
 
 type InterstitialAdInstance = ReturnType<
@@ -24,8 +25,10 @@ type InterstitialAdInstance = ReturnType<
 >;
 
 type AdsContextValue = {
-  /** True once consent is resolved and the Google Mobile Ads SDK is initialized. */
+  /** True once consent is resolved and the Google Mobile Ads SDK (interstitials) is initialized. */
   ready: boolean;
+  /** True once the AppLovin MAX SDK (banners) is initialized. */
+  bannerReady: boolean;
   /**
    * Runs `action` immediately, or after a frequency-capped interstitial closes.
    * `beforeShow` runs only when an interstitial is about to cover the screen.
@@ -62,8 +65,26 @@ async function resolveConsent(ads: NonNullable<ReturnType<typeof getGoogleMobile
   return canRequestAds;
 }
 
+/** Starts AppLovin MAX for banners, passing on the consent gathered through Google's UMP form. */
+async function initializeAppLovin(hasUserConsent: boolean): Promise<boolean> {
+  const config = appLovinBannerConfig();
+  const max = getAppLovinMax();
+  if (!config || !max) {
+    return false;
+  }
+  try {
+    max.Privacy.setHasUserConsent(hasUserConsent);
+    await max.AppLovinMAX.initialize(config.sdkKey);
+    return true;
+  } catch (error) {
+    console.warn('[biboystories:ads] AppLovin MAX initialization failed', error);
+    return false;
+  }
+}
+
 export function AdsProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [bannerReady, setBannerReady] = useState(false);
   const interstitialRef = useRef<InterstitialAdInstance | null>(null);
   const interstitialLoadedRef = useRef(false);
   const pendingActionRef = useRef<(() => void) | null>(null);
@@ -86,7 +107,15 @@ export function AdsProvider({ children }: { children: ReactNode }) {
 
     void (async () => {
       const canRequestAds = await resolveConsent(ads);
-      if (cancelled || !canRequestAds) {
+      if (cancelled) {
+        return;
+      }
+      void initializeAppLovin(canRequestAds).then((initialized) => {
+        if (!cancelled && initialized) {
+          setBannerReady(true);
+        }
+      });
+      if (!canRequestAds) {
         return;
       }
       try {
@@ -162,7 +191,10 @@ export function AdsProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo<AdsContextValue>(() => ({ ready, runAfterInterstitial }), [ready, runAfterInterstitial]);
+  const value = useMemo<AdsContextValue>(
+    () => ({ ready, bannerReady, runAfterInterstitial }),
+    [ready, bannerReady, runAfterInterstitial],
+  );
 
   return <AdsContext.Provider value={value}>{children}</AdsContext.Provider>;
 }

@@ -23,7 +23,7 @@ export const BEATS_SCHEMA = {
 const RESPONSE_SCHEMA = {
   type: 'OBJECT',
   properties: {
-    title: { type: 'STRING', description: 'Episode title in the story language, 2-6 words.' },
+    title: { type: 'STRING', description: 'Catchy episode title in the story language, 2-6 words, teasing the episode\'s hook or twist without spoiling it.' },
     summary: {
       type: 'STRING',
       description:

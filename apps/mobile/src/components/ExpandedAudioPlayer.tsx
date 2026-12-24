@@ -131,7 +131,7 @@ function PlayerScreen({ story }: { story: Story }) {
 
   return (
     <View style={styles.overlay}>
-      <StoryBanner story={story} style={StyleSheet.absoluteFill} />
+      <StoryBanner story={story} showTitle={false} style={StyleSheet.absoluteFill} />
       <View style={styles.scrimTop} pointerEvents="none" />
       <View style={styles.scrimBottom} pointerEvents="none" />
 

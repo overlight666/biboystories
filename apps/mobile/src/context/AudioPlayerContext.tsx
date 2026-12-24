@@ -18,6 +18,7 @@ import { STORY_AUDIO } from '@/data/audioSources';
 import { getStoryById, type Story } from '@/data/stories';
 import { VOICE_ADS, type VoiceAd } from '@/data/voiceAds';
 import type { RemoteNarration } from '@/services/narrationService';
+import { recordPlay } from '@/services/popularityService';
 
 export type PlaybackPhase = 'ad' | 'story' | 'ended';
 
@@ -175,6 +176,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       player.play();
       showOnLockScreen(player, episodeTitle ? `${story.title}: ${episodeTitle}` : story.title, `Episode ${episode}`);
       prefetchAfter(storyId, episode);
+      recordPlay(storyId, episode);
       return true;
     },
     [commit, getEpisodes, prefetchAfter, showOnLockScreen],

@@ -23,10 +23,6 @@ export function getGoogleMobileAds(): GoogleMobileAdsModule | null {
   return cached;
 }
 
-export function bannerUnitId(ads: GoogleMobileAdsModule): string {
-  return __DEV__ ? ads.TestIds.ADAPTIVE_BANNER : (configuredAdUnits().banner ?? ads.TestIds.ADAPTIVE_BANNER);
-}
-
 export function interstitialUnitId(ads: GoogleMobileAdsModule): string {
   return __DEV__ ? ads.TestIds.INTERSTITIAL : (configuredAdUnits().interstitial ?? ads.TestIds.INTERSTITIAL);
 }

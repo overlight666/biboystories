@@ -2,7 +2,7 @@ import type { NarrationBeat } from '../narration';
 
 export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]> = {
   'season-061-paper-crown-riot': [
-    { mood: 'announce', text: 'Pacto del Puente. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "No Escuches la Señal. <short pause> Episodio 1." },
     { mood: 'mysterious', text: 'La señal llegó a las tres de la mañana, desde una corte alta que ya no existe. Llevaba once años viajando hacia nosotros.' },
     { mood: 'tense', text: 'Quienes la escucharon empezaron a soñar lo mismo. Un puente de luz, y una voz que los llamaba por su nombre.' },
     { mood: 'urgent', text: 'Mi hermana la oyó anoche. Hoy despertó hablando un idioma que nadie le enseñó.' },
@@ -10,7 +10,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'ominous', text: 'Porque esta mañana, en mi propia letra, encontré escrita la fecha en que el puente se abrirá.' },
   ],
   'season-062-the-slow-exit': [
-    { mood: 'announce', text: 'El Extraño Amable. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "El Enemigo que Amé. <short pause> Episodio 1." },
     { mood: 'somber', text: 'El invierno llegó temprano al pueblo fronterizo, y con él, un extraño que pidió refugio sin decir su nombre.' },
     { mood: 'warm', text: 'Ayudó a reparar el molino y cuidó a los niños con fiebre. Pronto, todos lo querían.' },
     { mood: 'tense', text: 'Pero yo vi el sello bajo su capa. El emblema de la casa enemiga, la que juró derribar nuestra dinastía.' },
@@ -18,7 +18,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Si acepto, traiciono a mi padre. <short pause> Si me niego, el pueblo arderá con la primavera.' },
   ],
   'season-063-copper-horizon': [
-    { mood: 'announce', text: 'Dividendo de Brasas. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "El Incendio No Fue un Accidente. <short pause> Episodio 1." },
     { mood: 'somber', text: 'Durante treinta años, mi familia cuidó el archivo de la ciudad. Guardábamos los secretos de todos, menos los nuestros.' },
     { mood: 'tense', text: 'Hoy encontré una caja sellada con el nombre de mi madre, escondida detrás de los registros de incendios.' },
     { mood: 'urgent', text: 'Dentro había una confesión. El incendio que nos hizo ricos no fue un accidente.' },
@@ -26,7 +26,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Tengo un fósforo en una mano y la verdad en la otra. <sigh> Y solo una de las dos sobrevivirá esta noche.' },
   ],
   'season-064-midnight-transcript': [
-    { mood: 'announce', text: 'Teoría del Cuarto Frío. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "La Tierra que No Existe. <short pause> Episodio 1." },
     { mood: 'mysterious', text: 'El mapa apareció cosido dentro de un abrigo viejo, en el mercado de los barrios bajos. Solo era la mitad.' },
     { mood: 'excited', text: 'Mostraba una costa que ningún atlas conoce. Esa misma noche reuní a mi tripulación: una ladrona, un mecánico y mi hermano.' },
     { mood: 'hopeful', text: 'Si esa tierra existe, podríamos empezar de nuevo. Lejos del hambre, lejos de las deudas.' },
@@ -34,7 +34,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Entonces, entre la niebla, vimos la costa del mapa. <gasp> Alguien ya nos estaba esperando en el muelle.' },
   ],
   'season-065-saltwater-crown': [
-    { mood: 'announce', text: 'Ciudad de Risas. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "Hasta Medianoche para Pagar. <short pause> Episodio 1." },
     { mood: 'tense', text: 'Era un trabajo limpio. Entrar al almacén del puerto, cambiar una caja y salir antes del amanecer.' },
     { mood: 'urgent', text: 'Pero la caja no estaba. En su lugar había un teléfono sonando, con mi nombre en la pantalla.' },
     { mood: 'ominous', text: 'Contesté. Una voz conocida me recordó cada favor que debo, uno por uno, con fecha y precio.' },
@@ -42,7 +42,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Tengo hasta medianoche para pagarlo todo. <short pause> Y la única moneda que aceptan es la verdad sobre mi hermano.' },
   ],
   'season-066-hidden-track': [
-    { mood: 'announce', text: 'La Carta no Enviada. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "Cartas de los Muertos. <short pause> Episodio 1." },
     { mood: 'mysterious', text: 'La primera nota apareció en la panadería del barrio viejo, con la letra de don Ernesto. Él murió hace diez años.' },
     { mood: 'tense', text: 'Después llegaron más. En los buzones, bajo las puertas, dentro de los misales de la iglesia.' },
     { mood: 'whisper', text: 'Algunas piden perdón. Otras advierten que alguien entre nosotros miente.' },
@@ -50,7 +50,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'ominous', text: 'Esta mañana, mi madre encontró otra nota en la cocina. <breath> Dice exactamente lo mismo sobre mi abuela.' },
   ],
   'season-067-the-ninth-witness': [
-    { mood: 'announce', text: 'Cartógrafo Rebelde. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "Pasos en el Ático. <short pause> Episodio 1." },
     { mood: 'warm', text: 'En la casa de la línea norte viven tres generaciones. El abuelo dibuja mapas, mamá cocina para todos, y yo sueño con irme.' },
     { mood: 'playful', text: 'Discutimos por el baño, por la radio y por quién se comió el último pan dulce. Como cualquier familia.' },
     { mood: 'mysterious', text: 'Pero nadie sube al ático. El abuelo lleva la llave colgada del cuello, incluso cuando duerme.' },
@@ -58,7 +58,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Mamá dejó caer el plato. <gasp> Y el abuelo susurró un nombre que nunca se había dicho en esta casa.' },
   ],
   'season-068-gilded-detour': [
-    { mood: 'announce', text: 'Palacio de Lluvia. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "Bajo el Mismo Paraguas. <short pause> Episodio 1." },
     { mood: 'warm', text: 'En el distrito de cristal, la lluvia siempre llega a las seis. Justo cuando el tren de la tarde se retrasa otra vez.' },
     { mood: 'playful', text: 'Ahí la conocí, en el andén, compartiendo un paraguas roto y quejándonos del horario.' },
     { mood: 'tender', text: 'Desde entonces, cada tarde nos hacemos una promesa pequeña. Un café, un libro prestado, una canción nueva.' },
@@ -66,7 +66,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'hopeful', text: 'Le prometí esperarla en este andén una última vez. <short pause> Y el tren, por primera vez, llegó temprano.' },
   ],
   'season-069-ashline': [
-    { mood: 'announce', text: 'Flor Estática. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "La Foto en el Sobre. <short pause> Episodio 1." },
     { mood: 'tense', text: 'Era un encargo rutinario. Entregar un sobre en el mercado nocturno y desaparecer antes de las once.' },
     { mood: 'urgent', text: 'Pero tres motos me cerraron el paso entre los puestos de comida. ¡Querían el sobre, y lo querían ya!' },
     { mood: 'excited', text: 'Salté sobre una mesa de frutas y corrí entre linternas y humo. Toda la ciudad escuchaba el estruendo.' },
@@ -74,7 +74,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'ominous', text: 'Y detrás, una sola frase escrita a mano: el encargo eras tú.' },
   ],
   'season-070-low-orbit-wedding': [
-    { mood: 'announce', text: 'Santa del Mercado. <short pause> Episodio 1.' },
+    { mood: 'announce', text: "El Mapa de Ceniza. <short pause> Episodio 1." },
     { mood: 'mysterious', text: 'Bajo la estación del río duerme un hechizo más viejo que la ciudad. Anoche, por fin, despertó.' },
     { mood: 'tense', text: 'Las vías empezaron a brillar con letras doradas. Los relojes del andén corrieron hacia atrás.' },
     { mood: 'urgent', text: 'La santa del mercado me entregó lo único que puede detenerlo: un mapa escrito en ceniza.' },
@@ -82,7 +82,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'Ahora estoy frente al túnel, y el mapa empieza a deshacerse. Y yo no puedo dejar de llorar.' },
   ],
   'season-071-the-borrowed-storm': [
-    { mood: 'announce', text: '긴 우회로. <short pause> 1화.' },
+    { mood: 'announce', text: "그는 처음부터 알고 있었다. <short pause> 1화." },
     { mood: 'tense', text: '고등법원 복도에서 또 그를 마주쳤다. 오늘도 우리는 서로 반대편 변호인이다.' },
     { mood: 'playful', text: '그는 늘 커피 두 잔을 들고 온다. 하나는 언제나 내 취향이다.' },
     { mood: 'tender', text: '재판이 끝난 밤, 그가 조용히 물었다. 우리가 정말 여기서 처음 만난 거냐고.' },
@@ -90,7 +90,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '그런데 오늘 그의 서류철에서 그 날짜를 봤다. <gasp> 그는 처음부터 알고 있었다.' },
   ],
   'season-072-crimson-timetable': [
-    { mood: 'announce', text: '상아 스위치. <short pause> 1화.' },
+    { mood: 'announce', text: "재벌 후계자와 갇힌 밤. <short pause> 1화." },
     { mood: 'mysterious', text: '국경 마을의 낡은 사무실. 그곳에서 조용한 거래 하나가 오가기로 했다.' },
     { mood: 'tense', text: '그런데 문이 밖에서 잠겼다. 안에 남은 건 나와, 이름만 들어 본 재벌 후계자였다.' },
     { mood: 'playful', text: '그는 넥타이를 풀며 투덜거렸다. 휴대폰도 안 터지는 곳은 처음이라고.' },
@@ -98,7 +98,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '새벽, 문 밑으로 쪽지 한 장이 들어왔다. <short pause> 둘 중 한 명만 나갈 수 있다고.' },
   ],
   'season-073-open-channel': [
-    { mood: 'announce', text: '파기 통보 결혼식. <short pause> 1화.' },
+    { mood: 'announce', text: "일곱 개의 이름. <short pause> 1화." },
     { mood: 'somber', text: '칠 년 전, 나는 결혼식 날 모든 것을 잃었다. 신랑도, 가족의 이름도.' },
     { mood: 'ominous', text: '오늘 나는 기록 보관소로 돌아왔다. 손에는 이름 일곱 개가 적힌 목록이 있다.' },
     { mood: 'tense', text: '첫 번째 이름에는 이미 줄을 그었다. 그는 내 얼굴을 알아보지도 못했다.' },
@@ -106,7 +106,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '그런데 보관소 문서 속에서 내 이름을 찾았다. 누군가 나에게도 셈을 하려 한다.' },
   ],
   'season-074-fable-district': [
-    { mood: 'announce', text: '암호 정원. <short pause> 1화.' },
+    { mood: 'announce', text: "깜빡이는 불빛에 대답하지 마. <short pause> 1화." },
     { mood: 'mysterious', text: '하층 지구의 가로등은 자정이 지나도 꺼지지 않는다. 아무도 이유를 묻지 않는다.' },
     { mood: 'tense', text: '어젯밤, 창밖의 불빛이 세 번 깜빡였다. 그리고 멀리서 무언가가 세 번 두드렸다.' },
     { mood: 'whisper', text: '나는 숨을 죽이고 손전등을 켰다. 한 번, 두 번.' },
@@ -114,7 +114,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '그리고 오늘 밤, 내 방 전등이 저절로 깜빡이기 시작했다. 이번엔 내가 보낸 신호가 아니다.' },
   ],
   'season-075-night-shift-saints': [
-    { mood: 'announce', text: '남쪽 부두의 유령. <short pause> 1화.' },
+    { mood: 'announce', text: "혼자 나오라는 문자. <short pause> 1화." },
     { mood: 'tense', text: '남쪽 부두에서 파일 하나가 사라졌다. 그날 밤 그곳에 있던 사람은 나뿐이었다.' },
     { mood: 'urgent', text: '다음 날 경찰이 찾아왔다. 오후에는 낯선 차가 집 앞에 멈춰 섰다.' },
     { mood: 'mysterious', text: '나는 아무것도 보지 못했다고 말했다. 하지만 휴대폰에 모르는 사진이 있었다.' },
@@ -122,7 +122,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'whisper', text: '방금 그 형사에게서 문자가 왔다. <short pause> 혼자 나오라고.' },
   ],
   'season-076-the-last-understudy': [
-    { mood: 'announce', text: '황금 수갑. <short pause> 1화.' },
+    { mood: 'announce', text: "신랑과 수갑이 채워졌다. <short pause> 1화." },
     { mood: 'playful', text: '옛 지구 골목에서 나는 인생 최악의 결정을 내렸다. 장난감 가게에서 금색 수갑을 샀다.' },
     { mood: 'excited', text: '친구 결혼식 깜짝 이벤트였다! 문제는 신랑과 내 손목을 같이 채워 버렸다는 거다.' },
     { mood: 'playful', text: '열쇠는 케이크 속으로 떨어졌다. 그 케이크는 이미 하객 백 명이 나눠 먹었다.' },
@@ -130,7 +130,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'excited', text: '그때 한 꼬마가 손을 번쩍 들었다. <chuckle> 입안에서 뭔가 딱딱한 게 씹힌다고!' },
   ],
   'season-077-river-of-keys': [
-    { mood: 'announce', text: '마지막 리허설. <short pause> 1화.' },
+    { mood: 'announce', text: "대본 속 내 글씨. <short pause> 1화." },
     { mood: 'mysterious', text: '북쪽 노선 끝의 작은 극장. 마지막 리허설 전날 밤, 연출가가 잠긴 방에서 사라졌다.' },
     { mood: 'tense', text: '방 안에 남은 건 찢어진 대본 한 장뿐이었다. 마지막 대사가 지워져 있었다.' },
     { mood: 'somber', text: '배우 다섯, 스태프 셋. 모두 그를 미워할 이유가 있었다.' },
@@ -138,7 +138,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '그리고 오늘, 무대 바닥에 그 지워진 대사가 다시 적혀 있다.' },
   ],
   'season-078-static-harvest': [
-    { mood: 'announce', text: '대리석 증인. <short pause> 1화.' },
+    { mood: 'announce', text: "내 목소리로 속삭이는 신호. <short pause> 1화." },
     { mood: 'mysterious', text: '유리 지구에서 보낸 신호가 칠 년 늦게 도착했다. 발신지는 이미 사라진 연구소였다.' },
     { mood: 'tense', text: '신호를 들은 사람들은 같은 꿈을 꾸기 시작했다. 하얀 대리석 방과 멈춘 시계.' },
     { mood: 'urgent', text: '어제 동료가 신호를 들었다. 오늘 그는 아직 일어나지 않은 사고를 정확히 말했다.' },
@@ -146,7 +146,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'ominous', text: '그런데 지금 내 귓가에서, 그 신호가 내 목소리로 속삭이고 있다.' },
   ],
   'season-079-glasshouse-siege': [
-    { mood: 'announce', text: '漂流コード。 <short pause> 第1話。' },
+    { mood: 'announce', text: "敵国の皇子に恋をした。 <short pause> 第1話。" },
     { mood: 'mysterious', text: '提灯の灯る夜市で、私は見知らぬ男と杯を交わした。それが敵国の皇子だとも知らずに。' },
     { mood: 'tense', text: '翌朝、城に密書が届いた。夜市で結ばれた同盟は、王朝への反逆だと。' },
     { mood: 'tender', text: 'それでも彼は、また夜市に現れた。この戦を終わらせたいと、静かに言った。' },
@@ -154,7 +154,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '季節が終わる前に、答えを出さなければ。<short pause> 城門には、もう兵が集まっている。' },
   ],
   'season-080-winter-frequency': [
-    { mood: 'announce', text: 'ハニー・ホリデー。 <short pause> 第1話。' },
+    { mood: 'announce', text: "二十年前の切符。 <short pause> 第1話。" },
     { mood: 'warm', text: '川の駅のそばで、私たち家族は小さな食堂を営んできた。毎朝、父が一番に灯りをつける。' },
     { mood: 'mysterious', text: 'ある日、古い切符が一枚届いた。二十年前の日付と、知らない女性の名前。' },
     { mood: 'tense', text: '父はそれを見た瞬間、顔色を変えた。母は何も聞かず、皿を洗い続けた。' },
@@ -162,7 +162,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '今夜、その女性が店の扉を開けた。そして、私の名前を呼んだ。' },
   ],
   'season-081-the-soft-alarm': [
-    { mood: 'announce', text: '折れた羅針盤クラブ。 <short pause> 第1話。' },
+    { mood: 'announce', text: "私たちの名が刻まれた島。 <short pause> 第1話。" },
     { mood: 'mysterious', text: '高等法院の書庫で、書きかけの地図を見つけた。そこには、存在しないはずの島が描かれていた。' },
     { mood: 'excited', text: '私たちは仲間を集めた。壊れた羅針盤を持つ、四人だけのクラブだ！' },
     { mood: 'hopeful', text: '地図の続きは、旅の途中で描けばいい。そう信じて、船を出した。' },
@@ -170,7 +170,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '霧が晴れたとき、島が見えた。<gasp> 浜辺の石碑には、私たちの名前が刻まれていた。' },
   ],
   'season-082-brightwater-pact': [
-    { mood: 'announce', text: 'ガラスのアリバイ。 <short pause> 第1話。' },
+    { mood: 'announce', text: "空の金庫と私の名前。 <short pause> 第1話。" },
     { mood: 'tense', text: '国境の町での仕事は、きれいに終わるはずだった。金庫を開け、夜明け前に消えるだけ。' },
     { mood: 'urgent', text: 'だが金庫は空だった。代わりに、私の名前が書かれた封筒が置かれていた。' },
     { mood: 'ominous', text: 'その夜から、昔の借りが次々と返ってきた。助けた者も、裏切った者も、全員が私を探している。' },
@@ -178,7 +178,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: 'その彼女が今、警察署の窓の向こうで、<short pause> 静かに首を横に振った。' },
   ],
   'season-083-hollow-broadcast': [
-    { mood: 'announce', text: '雷の果樹園。 <short pause> 第1話。' },
+    { mood: 'announce', text: "死者からの書き置き。 <short pause> 第1話。" },
     { mood: 'mysterious', text: '雷の夜から、記録庫に書き置きが現れるようになった。差出人は、とうに亡くなった人々だ。' },
     { mood: 'tense', text: 'ある紙は謝罪を、ある紙は警告を記していた。この町に、嘘をついている者がいると。' },
     { mood: 'whisper', text: '今朝、私の机にも一枚あった。<breath> 亡き兄の字だった。' },
@@ -186,7 +186,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'ominous', text: 'けれど同じ朝、父のもとにも書き置きが届いた。私を信じるな、と。' },
   ],
   'season-084-secondhand-stars': [
-    { mood: 'announce', text: 'ビロードの強奪。 <short pause> 第1話。' },
+    { mood: 'announce', text: "三階の足音。 <short pause> 第1話。" },
     { mood: 'warm', text: '下層区の古い家に、三世代が肩を寄せて暮らしている。祖母の煮物の匂いが、毎晩家じゅうに広がる。' },
     { mood: 'playful', text: '弟はテレビを独り占めし、母は電気代に文句を言う。どこにでもある、にぎやかな家族だ。' },
     { mood: 'mysterious', text: 'でも、誰も三階には上がらない。祖母が鍵を握ったまま、決して離さないから。' },
@@ -194,7 +194,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'dramatic', text: '祖母は箸を置き、震える声で言った。<short pause> もう隠しておけない、と。' },
   ],
   'season-085-iron-veil': [
-    { mood: 'announce', text: '月明かりの監査。 <short pause> 第1話。' },
+    { mood: 'announce', text: "五分遅れの恋。 <short pause> 第1話。" },
     { mood: 'warm', text: '港町に引っ越して一か月。朝の電車は、今日も五分遅れている。' },
     { mood: 'playful', text: 'ホームで毎朝会う彼女は、遅延のたびに小さく肩をすくめる。それが、なぜか少し楽しみだった。' },
     { mood: 'tender', text: 'ある朝、彼女が缶コーヒーを差し出した。明日はあなたの番ね、と笑って。' },
@@ -202,7 +202,7 @@ export const SPANISH_KOREAN_JAPANESE_NARRATIONS: Record<string, NarrationBeat[]>
     { mood: 'whisper', text: 'けれど今朝、ホームに彼女の姿はなかった。<short pause> ベンチには、封をした手紙だけが残っていた。' },
   ],
   'season-086-the-quiet-heist': [
-    { mood: 'announce', text: '緋色の周波数。 <short pause> 第1話。' },
+    { mood: 'announce', text: "箱が私の名を呼ぶ。 <short pause> 第1話。" },
     { mood: 'tense', text: '旧市街での仕事は、ありふれた配達のはずだった。小さな箱を一つ、川向こうへ届けるだけ。' },
     { mood: 'urgent', text: '角を曲がった瞬間、黒いバイクが三台、背後に迫った。狙いは、この箱だ！' },
     { mood: 'excited', text: '屋台を飛び越え、石段を駆け下りる。サイレンが鳴り、街じゅうが目を覚ました。' },

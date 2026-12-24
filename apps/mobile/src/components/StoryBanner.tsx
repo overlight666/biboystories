@@ -1,4 +1,7 @@
+import { Image } from 'expo-image';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+
+import { useStoryBannerUrl } from '@/context/BannersContext';
 
 import type { Story } from '@/data/stories';
 
@@ -30,12 +33,33 @@ const GENRE_PALETTES: Record<string, Palette> = {
 type StoryBannerProps = {
   story: Story;
   compact?: boolean;
+  /** Overlay the genre and title on the full-size banner image. */
+  showTitle?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-/** Generated key art for a story; the catalog ships no banner images. */
-export function StoryBanner({ story, compact = false, style }: StoryBannerProps) {
+/** Story key art: the server-drawn banner when one exists, otherwise genre-colored placeholder art. */
+export function StoryBanner({ story, compact = false, showTitle = true, style }: StoryBannerProps) {
   const palette = GENRE_PALETTES[story.genre] ?? DEFAULT_PALETTE;
+  const bannerUrl = useStoryBannerUrl(story.id);
+
+  if (bannerUrl) {
+    return (
+      <View style={[styles.base, { backgroundColor: palette.base }, style]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Image source={bannerUrl} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} cachePolicy="disk" />
+        {!compact && showTitle ? (
+          <View style={styles.caption}>
+            <View style={[styles.scrim, styles.scrimSoft]} />
+            <View style={[styles.scrim, styles.scrimHard]} />
+            <Text style={[styles.captionGenre, { color: palette.glow }]}>{story.genre.toUpperCase()}</Text>
+            <Text style={styles.captionTitle} numberOfLines={2}>
+              {story.title}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.base, { backgroundColor: palette.base }, style]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -105,6 +129,45 @@ const styles = StyleSheet.create({
     lineHeight: 50,
     fontWeight: '900',
     textAlign: 'center',
+  },
+  caption: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 14,
+    paddingTop: 28,
+    paddingBottom: 12,
+    gap: 2,
+  },
+  scrim: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#000',
+  },
+  scrimSoft: {
+    top: 0,
+    opacity: 0.35,
+  },
+  scrimHard: {
+    top: '45%',
+    opacity: 0.35,
+  },
+  captionGenre: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 2,
+  },
+  captionTitle: {
+    color: '#F4F1EA',
+    fontSize: 20,
+    lineHeight: 24,
+    fontWeight: '900',
+    textShadowColor: 'rgba(0, 0, 0, 0.8)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 6,
   },
   monogram: {
     fontSize: 24,

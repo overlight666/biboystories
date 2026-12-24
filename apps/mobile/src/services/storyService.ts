@@ -34,6 +34,7 @@ export async function fetchRemoteStories(): Promise<Story[] | null> {
         language?: unknown;
         synopsis?: unknown;
         episode_count?: unknown;
+        created_at?: unknown;
       }[];
     };
     const stories: Story[] = [];
@@ -55,6 +56,7 @@ export async function fetchRemoteStories(): Promise<Story[] | null> {
           episodeCount: item.episode_count,
           format: 'audio_text',
           featuredForVideo: false,
+          addedOn: typeof item.created_at === 'string' ? item.created_at.slice(0, 10) : undefined,
         });
       }
     }

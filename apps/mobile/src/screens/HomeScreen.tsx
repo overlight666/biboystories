@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/components/AdBanner';
 import { ButtonLabel } from '@/components/ButtonLabel';
+import { HomeSections } from '@/components/HomeSections';
 import { StoryBanner } from '@/components/StoryBanner';
 import { VideoComingSoonBanner } from '@/components/VideoComingSoonBanner';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
@@ -144,7 +145,7 @@ export function HomeScreen() {
         ListHeaderComponent={
           <View style={styles.header}>
             <View style={styles.titleBlock}>
-              <Text style={styles.kicker}>biboystories</Text>
+              <Text style={styles.kicker}>BIBOY STORIES</Text>
               <Text style={styles.headline}>Voiced stories, ready now</Text>
             </View>
             <VideoComingSoonBanner />
@@ -152,9 +153,13 @@ export function HomeScreen() {
               <FilterRow label="Language" options={languageOptions} selected={language} onSelect={setLanguageChoice} />
               <FilterRow label="Genre" options={genreOptions} selected={genre} onSelect={setGenreChoice} />
             </View>
-            <Text style={styles.count}>
-              {stories.length} {stories.length === 1 ? 'story' : 'stories'}
-            </Text>
+            {genre === ALL ? <HomeSections stories={languageStories} /> : null}
+            <View style={styles.allHeader}>
+              <Text style={styles.allTitle}>{genre === ALL ? 'All stories' : genre}</Text>
+              <Text style={styles.count}>
+                {stories.length} {stories.length === 1 ? 'story' : 'stories'}
+              </Text>
+            </View>
           </View>
         }
         ListEmptyComponent={
@@ -243,6 +248,17 @@ const styles = StyleSheet.create({
   chipLabelActive: {
     color: colors.accent,
   },
+  allHeader: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  allTitle: {
+    color: colors.text,
+    fontSize: 20,
+    fontWeight: '800',
+  },
   count: {
     color: colors.textMuted,
     fontSize: 13,
@@ -268,7 +284,7 @@ const styles = StyleSheet.create({
   },
   thumb: {
     width: 72,
-    height: 96,
+    height: 108,
     borderRadius: radii.md,
   },
   cardInfo: {

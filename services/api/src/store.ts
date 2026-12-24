@@ -336,6 +336,92 @@ export async function episodeCounts(): Promise<Map<string, number>> {
   return new Map(result.rows.map((row) => [row.story_id, row.count]));
 }
 
+// ---- Banners ----------------------------------------------------------------
+
+export type BannerSummary = { story_id: string; version: number };
+
+export async function listBanners(): Promise<BannerSummary[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<BannerSummary>(
+    'SELECT story_id, FLOOR(EXTRACT(EPOCH FROM created_at))::bigint::int AS version FROM story_banners ORDER BY story_id',
+  );
+  return result.rows;
+}
+
+export async function getBannerImage(storyId: string): Promise<{ image: Buffer; mime_type: string } | null> {
+  const db = getPool();
+  if (!db) {
+    return null;
+  }
+  const result = await db.query<{ image: Buffer; mime_type: string }>(
+    'SELECT image, mime_type FROM story_banners WHERE story_id = $1',
+    [storyId],
+  );
+  return result.rows[0] ?? null;
+}
+
+export async function saveBanner(storyId: string, image: Buffer, mimeType: string, model: string): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `INSERT INTO story_banners (story_id, image, mime_type, model) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (story_id) DO UPDATE SET image = EXCLUDED.image, mime_type = EXCLUDED.mime_type,
+       model = EXCLUDED.model, created_at = NOW()`,
+    [storyId, image, mimeType, model],
+  );
+}
+
+/** Banners created on today's calendar day in `timeZone`. */
+export async function bannersCreatedToday(timeZone: string): Promise<number> {
+  const db = getPool();
+  if (!db) {
+    return 0;
+  }
+  const result = await db.query<{ count: number }>(
+    `SELECT COUNT(*)::int AS count FROM story_banners
+      WHERE (created_at AT TIME ZONE $1)::date = (NOW() AT TIME ZONE $1)::date`,
+    [timeZone],
+  );
+  return result.rows[0]?.count ?? 0;
+}
+
+// ---- Plays ------------------------------------------------------------------
+
+export async function recordPlay(storyId: string, episode: number, deviceId: string | null): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query('INSERT INTO story_plays (story_id, episode_number, device_id) VALUES ($1, $2, $3)', [
+    storyId,
+    episode,
+    deviceId,
+  ]);
+}
+
+/** Stories ranked by distinct listeners over the last `days` days. */
+export async function hotStories(days: number, limit: number): Promise<{ story_id: string; listeners: number }[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<{ story_id: string; listeners: number }>(
+    `SELECT story_id, COUNT(DISTINCT COALESCE(device_id, id::text))::int AS listeners
+       FROM story_plays
+      WHERE played_at > NOW() - make_interval(days => $1)
+      GROUP BY story_id
+      ORDER BY listeners DESC, MAX(played_at) DESC
+      LIMIT $2`,
+    [days, limit],
+  );
+  return result.rows;
+}
+
 // ---- Generated stories and scheduler state ----------------------------------
 
 export type GeneratedStoryRow = {
@@ -406,7 +492,7 @@ export async function setSchedulerState(job: string, lastRunOn: string, storyId:
   );
 }
 
-/** Stories whose demand is ahead of their generated episodes, oldest request first. */
+/** Stories whose demand is ahead of their generated episodes: listener requests first, then oldest request. */
 export async function storiesNeedingEpisodes(): Promise<{ story_id: string; next_episode: number; wanted_through: number }[]> {
   const db = getPool();
   if (!db) {
@@ -418,7 +504,8 @@ export async function storiesNeedingEpisodes(): Promise<{ story_id: string; next
        LEFT JOIN story_episodes e ON e.story_id = d.story_id
       GROUP BY d.story_id, d.wanted_through, d.requested_at
      HAVING COALESCE(MAX(e.episode_number), 1) < d.wanted_through
-      ORDER BY d.requested_at`,
+      -- Listener requests (a few episodes ahead) come before background completion of whole stories.
+      ORDER BY (d.wanted_through - COALESCE(MAX(e.episode_number), 1) > 3), d.requested_at`,
   );
   return result.rows;
 }

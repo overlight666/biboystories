@@ -95,7 +95,7 @@
   "stories": [
     {
       "id": "season-heir-contract",
-      "title": "The Heir's Contract",
+      "title": "One Ring, No Feelings",
       "genre": "Billionaire Romance",
       "language": "English",
       "synopsis": "A contract marriage turns into a slow-burn fight for the family company. Listen to the voiced season now.",
@@ -109,11 +109,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "367419625b0fdf78",
+        "hash": "2eed489e10c15b7c",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Heir's Contract. <short pause> Episode 1."
+            "text": "One Ring, No Feelings. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -140,7 +140,7 @@
     },
     {
       "id": "season-glass-crown",
-      "title": "Glass Crown",
+      "title": "He Doesn't Remember Me",
       "genre": "Revenge",
       "language": "English",
       "synopsis": "She returns to the city that ruined her, one episode at a time. Audio and text are available today.",
@@ -154,11 +154,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "ca53a13183353636",
+        "hash": "52758f27fbaeace9",
         "beats": [
           {
             "mood": "announce",
-            "text": "Glass Crown. <short pause> Episode 1."
+            "text": "He Doesn't Remember Me. <short pause> Episode 1."
           },
           {
             "mood": "somber",
@@ -185,7 +185,7 @@
     },
     {
       "id": "season-night-ledger",
-      "title": "The Night Ledger",
+      "title": "The Ledger Knows Your Name",
       "genre": "Horror/Thriller",
       "language": "English",
       "synopsis": "Every unpaid debt has a witness. Follow the voiced thriller while video versions are in production.",
@@ -199,11 +199,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "039733bc341cae71",
+        "hash": "3821ea7a404e3020",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Night Ledger. <short pause> Episode 1."
+            "text": "The Ledger Knows Your Name. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -230,7 +230,7 @@
     },
     {
       "id": "season-ember-court",
-      "title": "Ember Court",
+      "title": "The Star That Steals Memories",
       "genre": "Fantasy",
       "language": "English",
       "synopsis": "A court mage bargains with a dying star. Enjoy the current audio season while video stays in production.",
@@ -244,11 +244,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "9f357d46b213518d",
+        "hash": "14834267d47618f2",
         "beats": [
           {
             "mood": "announce",
-            "text": "Ember Court. <short pause> Episode 1."
+            "text": "The Star That Steals Memories. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -275,7 +275,7 @@
     },
     {
       "id": "season-001-iron-harbor",
-      "title": "Bakal na Daungan",
+      "title": "Isang Kahon, Tatlong Motor",
       "genre": "Action",
       "language": "Tagalog",
       "synopsis": "Ang habulan sa daungan ay ginagawang laban ang isang simpleng trabaho, at naririnig ito ng buong lungsod.",
@@ -289,11 +289,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "2cc8cef807539e42",
+        "hash": "0c66be0c999caf7a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Bakal na Daungan. <short pause> Kabanata 1."
+            "text": "Isang Kahon, Tatlong Motor. <short pause> Kabanata 1."
           },
           {
             "mood": "tense",
@@ -320,7 +320,7 @@
     },
     {
       "id": "season-002-ashen-gate",
-      "title": "Pinto ng Abo",
+      "title": "Boses ni Inay sa Lagusan",
       "genre": "Fantasy",
       "language": "Tagalog",
       "synopsis": "May lumang sumpa na gumising sa ilalim ng lumang distrito, at ang natitirang mapa ay nakasulat sa abo.",
@@ -334,11 +334,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "88c9cb063439526b",
+        "hash": "deae0922d90bc1b1",
         "beats": [
           {
             "mood": "announce",
-            "text": "Pinto ng Abo. <short pause> Kabanata 1."
+            "text": "Boses ni Inay sa Lagusan. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -365,7 +365,7 @@
     },
     {
       "id": "season-003-velvet-tide",
-      "title": "Alon na Pelus",
+      "title": "Ang Karibal Kong Sinungaling",
       "genre": "Romance",
       "language": "Tagalog",
       "synopsis": "Dalawang magkaribal ang laging nagtatagpo sa hilagang linya hanggang mabasag ang kasinungalingan sa pagitan nila.",
@@ -379,11 +379,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "718786a7f818ea01",
+        "hash": "9b8a41fed9917937",
         "beats": [
           {
             "mood": "announce",
-            "text": "Alon na Pelus. <short pause> Kabanata 1."
+            "text": "Ang Karibal Kong Sinungaling. <short pause> Kabanata 1."
           },
           {
             "mood": "playful",
@@ -410,7 +410,7 @@
     },
     {
       "id": "season-004-crown-of-cinders",
-      "title": "Korona ng Uling",
+      "title": "Nakakulong Kasama ang Bilyonaryo",
       "genre": "Billionaire Romance",
       "language": "Tagalog",
       "synopsis": "Isang tahimik na kasunduan sa distrito ng salamin ang naglagay sa dalawang magkaibang mundo sa iisang naka-lock na opisina.",
@@ -424,11 +424,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "8ed18532a85fc8a8",
+        "hash": "1e34b01835cbe3b5",
         "beats": [
           {
             "mood": "announce",
-            "text": "Korona ng Uling. <short pause> Kabanata 1."
+            "text": "Nakakulong Kasama ang Bilyonaryo. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -455,7 +455,7 @@
     },
     {
       "id": "season-005-midnight-courier",
-      "title": "Mensahero ng Hatinggabi",
+      "title": "Pitong Pangalan, Isang Paghihiganti",
       "genre": "Revenge",
       "language": "Tagalog",
       "synopsis": "May bumalik sa palengke ng gabi na may listahan ng mga pangalan at isang season para singilin ang mga ito.",
@@ -469,11 +469,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "381b191da41114a6",
+        "hash": "1d0beda0f6cdcb9b",
         "beats": [
           {
             "mood": "announce",
-            "text": "Mensahero ng Hatinggabi. <short pause> Kabanata 1."
+            "text": "Pitong Pangalan, Isang Paghihiganti. <short pause> Kabanata 1."
           },
           {
             "mood": "ominous",
@@ -500,7 +500,7 @@
     },
     {
       "id": "season-006-salt-and-cipher",
-      "title": "Asin at Liwanag",
+      "title": "Huwag Sagutin ang Ilaw",
       "genre": "Horror",
       "language": "Tagalog",
       "synopsis": "Nananatiling bukas ang ilaw sa istasyon ng ilog pagkalipas ng hatinggabi, at may sumasagot kapag kumukurap ang mga ito.",
@@ -514,11 +514,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "8eae6a40c60218c8",
+        "hash": "acd6f225001e2008",
         "beats": [
           {
             "mood": "announce",
-            "text": "Asin at Liwanag. <short pause> Kabanata 1."
+            "text": "Huwag Sagutin ang Ilaw. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -545,7 +545,7 @@
     },
     {
       "id": "season-007-the-last-broadcast",
-      "title": "Huling Ulat",
+      "title": "Nasa Bag Ko ang Ebidensya",
       "genre": "Thriller",
       "language": "Tagalog",
       "synopsis": "Isang nawawalang file mula sa mataas na hukuman ang humila sa isang ordinaryong saksi papasok sa papaliit na lambat.",
@@ -559,11 +559,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "f9e40e6396a801e4",
+        "hash": "3965427bedc53b46",
         "beats": [
           {
             "mood": "announce",
-            "text": "Huling Ulat. <short pause> Kabanata 1."
+            "text": "Nasa Bag Ko ang Ebidensya. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -590,7 +590,7 @@
     },
     {
       "id": "season-008-paper-moons",
-      "title": "Buwan na Papel",
+      "title": "Ang Pistang Walang Nakakaalam",
       "genre": "Comedy",
       "language": "Tagalog",
       "synopsis": "Isang maling desisyon sa bayan sa hangganan ang naging linggo na walang makapagpaliwanag nang hindi napapangiti.",
@@ -604,11 +604,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "10be3d68c6980c27",
+        "hash": "1147640cee51e871",
         "beats": [
           {
             "mood": "announce",
-            "text": "Buwan na Papel. <short pause> Kabanata 1."
+            "text": "Ang Pistang Walang Nakakaalam. <short pause> Kabanata 1."
           },
           {
             "mood": "playful",
@@ -635,7 +635,7 @@
     },
     {
       "id": "season-009-red-lantern-run",
-      "title": "Takbo ng Pulang Parol",
+      "title": "Ang Parol sa Saradong Silid",
       "genre": "Mystery",
       "language": "Tagalog",
       "synopsis": "Isang naka-lock na silid sa archive ang nag-iwan ng isang palatandaan at napakaraming taong may dahilan para itago ito.",
@@ -649,11 +649,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "d71cb1b50fb4d650",
+        "hash": "b9f67b3ea809cb9a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Takbo ng Pulang Parol. <short pause> Kabanata 1."
+            "text": "Ang Parol sa Saradong Silid. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -680,7 +680,7 @@
     },
     {
       "id": "season-010-quiet-knives",
-      "title": "Tahimik na Talim",
+      "title": "Ang Senyas na Hindi Dapat Marinig",
       "genre": "Sci-Fi",
       "language": "Tagalog",
       "synopsis": "May senyas mula sa mababang distrito na dumating nang huli ng maraming taon at nagsimulang baguhin ang mga taong nakarinig nito.",
@@ -694,11 +694,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "2272d378b6ecd911",
+        "hash": "2614c4dea8179594",
         "beats": [
           {
             "mood": "announce",
-            "text": "Tahimik na Talim. <short pause> Kabanata 1."
+            "text": "Ang Senyas na Hindi Dapat Marinig. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -729,7 +729,7 @@
     },
     {
       "id": "season-011-glass-orchard",
-      "title": "Hardin ng Salamin",
+      "title": "Anak ng Gobernador, Anak ng Rebelde",
       "genre": "Historical",
       "language": "Tagalog",
       "synopsis": "Sa daungan, maaaring baguhin ng isang ipinagbabawal na alyansa ang isang dinastiya bago matapos ang season.",
@@ -743,11 +743,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "335331e4e491c35f",
+        "hash": "69f5441070c0b785",
         "beats": [
           {
             "mood": "announce",
-            "text": "Hardin ng Salamin. <short pause> Kabanata 1."
+            "text": "Anak ng Gobernador, Anak ng Rebelde. <short pause> Kabanata 1."
           },
           {
             "mood": "dramatic",
@@ -774,7 +774,7 @@
     },
     {
       "id": "season-012-northbound-vow",
-      "title": "Panata sa Hilaga",
+      "title": "Sulat Mula sa Patay",
       "genre": "Drama",
       "language": "Tagalog",
       "synopsis": "Kailangang pumili ng isang pamilya sa lumang distrito sa pagitan ng katotohanan at ng buhay na itinayo nila sa katahimikan.",
@@ -788,11 +788,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "22ee757157d533c8",
+        "hash": "6cce76ad452a9af0",
         "beats": [
           {
             "mood": "announce",
-            "text": "Panata sa Hilaga. <short pause> Kabanata 1."
+            "text": "Sulat Mula sa Patay. <short pause> Kabanata 1."
           },
           {
             "mood": "warm",
@@ -819,7 +819,7 @@
     },
     {
       "id": "season-013-copper-saints",
-      "title": "Mga Santong Tanso",
+      "title": "Ang Lambak na Wala sa Mapa",
       "genre": "Adventure",
       "language": "Tagalog",
       "synopsis": "Isang hindi tapos na mapa ang nagdala sa isang grupo palabas ng hilagang linya papunta sa lupaing hindi dapat umiral.",
@@ -833,11 +833,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "7672d9263f067582",
+        "hash": "c5d079c0a1e1c59e",
         "beats": [
           {
             "mood": "announce",
-            "text": "Mga Santong Tanso. <short pause> Kabanata 1."
+            "text": "Ang Lambak na Wala sa Mapa. <short pause> Kabanata 1."
           },
           {
             "mood": "excited",
@@ -864,7 +864,7 @@
     },
     {
       "id": "season-014-after-the-floodlights",
-      "title": "Pagkatapos ng Ilaw",
+      "title": "May Traydor sa Grupo",
       "genre": "Crime",
       "language": "Tagalog",
       "synopsis": "Isang malinis na trabaho sa distrito ng salamin ang nabigo, at sabay-sabay na naningil ang bawat utang na loob.",
@@ -878,11 +878,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "6df2bd933e050fdd",
+        "hash": "e77b2de7c2642ebc",
         "beats": [
           {
             "mood": "announce",
-            "text": "Pagkatapos ng Ilaw. <short pause> Kabanata 1."
+            "text": "May Traydor sa Grupo. <short pause> Kabanata 1."
           },
           {
             "mood": "tense",
@@ -909,7 +909,7 @@
     },
     {
       "id": "season-015-hollow-season",
-      "title": "Hungkag na Panahon",
+      "title": "Mga Sulat ng Yumao",
       "genre": "Supernatural",
       "language": "Tagalog",
       "synopsis": "Nagsimulang mag-iwan ng sulat ang mga yumao sa palengke ng gabi, at kailangang magpasya ang mga buhay kung sino ang paniniwalaan.",
@@ -923,11 +923,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "bfda746e75d10bed",
+        "hash": "e02ddc6fbbf9d67b",
         "beats": [
           {
             "mood": "announce",
-            "text": "Hungkag na Panahon. <short pause> Kabanata 1."
+            "text": "Mga Sulat ng Yumao. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -954,7 +954,7 @@
     },
     {
       "id": "season-016-bright-ruin",
-      "title": "Maliwanag na Guho",
+      "title": "Ang Silid na Bawal Pasukin",
       "genre": "Family",
       "language": "Tagalog",
       "synopsis": "Tatlong henerasyon sa istasyon ng ilog ang nagbabahagi ng iisang bahay at isang lihim na ayaw manatili sa itaas.",
@@ -968,11 +968,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "c331347c3bb5e0ef",
+        "hash": "f0ef90dd886e801b",
         "beats": [
           {
             "mood": "announce",
-            "text": "Maliwanag na Guho. <short pause> Kabanata 1."
+            "text": "Ang Silid na Bawal Pasukin. <short pause> Kabanata 1."
           },
           {
             "mood": "warm",
@@ -999,7 +999,7 @@
     },
     {
       "id": "season-017-the-second-key",
-      "title": "Pangalawang Susi",
+      "title": "Susi sa Huling Tren",
       "genre": "Slice of Life",
       "language": "Tagalog",
       "synopsis": "Ang ordinaryong araw sa mataas na hukuman ay naging season ng maliliit na pangako, huling tren, at pangalawang pagkakataon.",
@@ -1013,11 +1013,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "a71d0b809958f668",
+        "hash": "2de2ebf8f4c561e7",
         "beats": [
           {
             "mood": "announce",
-            "text": "Pangalawang Susi. <short pause> Kabanata 1."
+            "text": "Susi sa Huling Tren. <short pause> Kabanata 1."
           },
           {
             "mood": "warm",
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "season-018-marigold-protocol",
-      "title": "Protokol na Marigold",
+      "title": "Larawan Ko ang Nasa Sobre",
       "genre": "Action",
       "language": "Tagalog",
       "synopsis": "Sinundan ng isang tagapaghatid ang maling sobre hanggang sa bayan sa hangganan, at doon nagsimula ang habulan.",
@@ -1058,11 +1058,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "e142ad4ddeb676f0",
+        "hash": "101a67ecea8a3c20",
         "beats": [
           {
             "mood": "announce",
-            "text": "Protokol na Marigold. <short pause> Kabanata 1."
+            "text": "Larawan Ko ang Nasa Sobre. <short pause> Kabanata 1."
           },
           {
             "mood": "tense",
@@ -1089,7 +1089,7 @@
     },
     {
       "id": "season-019-dustyard-kings",
-      "title": "Mga Hari ng Alikabok",
+      "title": "Huwag Buksan ang Itim na Pinto",
       "genre": "Fantasy",
       "language": "Tagalog",
       "synopsis": "Sa ilalim ng archive, may pintuang hindi dapat buksan, at ang tanging gabay ay abo sa sahig.",
@@ -1103,11 +1103,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "cee32472dd329e7c",
+        "hash": "e7188b95e1088570",
         "beats": [
           {
             "mood": "announce",
-            "text": "Mga Hari ng Alikabok. <short pause> Kabanata 1."
+            "text": "Huwag Buksan ang Itim na Pinto. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "season-020-silver-static",
-      "title": "Pilak na Ingay",
+      "title": "Hindi Aksidente ang Pagkikita Natin",
       "genre": "Romance",
       "language": "Tagalog",
       "synopsis": "Paulit-ulit silang nagkakasalubong sa mababang distrito hanggang hindi na nila kayang itago ang tunay na dahilan.",
@@ -1148,11 +1148,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "71399e9784b55003",
+        "hash": "d344fed62033f342",
         "beats": [
           {
             "mood": "announce",
-            "text": "Pilak na Ingay. <short pause> Kabanata 1."
+            "text": "Hindi Aksidente ang Pagkikita Natin. <short pause> Kabanata 1."
           },
           {
             "mood": "warm",
@@ -1179,7 +1179,7 @@
     },
     {
       "id": "season-021-house-of-low-tide",
-      "title": "Bahay ng Kati",
+      "title": "Ikaw ang Kontrata",
       "genre": "Billionaire Romance",
       "language": "Tagalog",
       "synopsis": "Isang lihim na alok sa daungan ang nagkulong sa tagapagmana at sa babaeng ayaw niyang maging kasosyo.",
@@ -1193,11 +1193,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "f128f2cc8d6a6d92",
+        "hash": "83895b0da8de9164",
         "beats": [
           {
             "mood": "announce",
-            "text": "Bahay ng Kati. <short pause> Kabanata 1."
+            "text": "Ikaw ang Kontrata. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "season-022-neon-pilgrim",
-      "title": "Peregrinong Neon",
+      "title": "Bumalik ang Iniwan Nilang Patay",
       "genre": "Revenge",
       "language": "Tagalog",
       "synopsis": "Bumalik siya sa lumang distrito dala ang mga pangalang dapat managot, isa-isa, bago matapos ang gabi.",
@@ -1238,11 +1238,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "deba76549b0bff0c",
+        "hash": "8f5bc373ca21552c",
         "beats": [
           {
             "mood": "announce",
-            "text": "Peregrinong Neon. <short pause> Kabanata 1."
+            "text": "Bumalik ang Iniwan Nilang Patay. <short pause> Kabanata 1."
           },
           {
             "mood": "ominous",
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "season-023-the-borrowed-name",
-      "title": "Hiniram na Pangalan",
+      "title": "Tumatawag ang Nawawala Kong Kapatid",
       "genre": "Horror",
       "language": "Tagalog",
       "synopsis": "May tumatawag mula sa hilagang linya gamit ang pangalan ng taong matagal nang nawala.",
@@ -1283,11 +1283,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "1f9aedf809000cc1",
+        "hash": "0847ea1a92cba2f3",
         "beats": [
           {
             "mood": "announce",
-            "text": "Hiniram na Pangalan. <short pause> Kabanata 1."
+            "text": "Tumatawag ang Nawawala Kong Kapatid. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "season-024-winter-dividend",
-      "title": "Kita ng Taglamig",
+      "title": "Text Mula sa Patay na Boss",
       "genre": "Thriller",
       "language": "Tagalog",
       "synopsis": "Isang nawawalang kontrata sa distrito ng salamin ang naglagay sa isang saksi sa gitna ng pagsasara ng lambat.",
@@ -1328,11 +1328,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "22d7f2c695253eb9",
+        "hash": "aa7393b23e72ca31",
         "beats": [
           {
             "mood": "announce",
-            "text": "Kita ng Taglamig. <short pause> Kabanata 1."
+            "text": "Text Mula sa Patay na Boss. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1359,7 +1359,7 @@
     },
     {
       "id": "season-025-black-orchid-line",
-      "title": "Linya ng Itim na Orkid",
+      "title": "Chef Kuno si Dodong",
       "genre": "Comedy",
       "language": "Tagalog",
       "synopsis": "Isang maling biyahe sa palengke ng gabi ang naging linggo ng palitan ng pagkakakilanlan at tawanan.",
@@ -1373,11 +1373,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "b03aaf36ca322ab2",
+        "hash": "78b8f355cfd2cee2",
         "beats": [
           {
             "mood": "announce",
-            "text": "Linya ng Itim na Orkid. <short pause> Kabanata 1."
+            "text": "Chef Kuno si Dodong. <short pause> Kabanata 1."
           },
           {
             "mood": "playful",
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "season-026-fault-lines",
-      "title": "Mga Lamar",
+      "title": "Lahat Sila Nagsisinungaling",
       "genre": "Mystery",
       "language": "Tagalog",
       "synopsis": "May naka-lock na silid sa istasyon ng ilog, at bawat kapitbahay ay may iba't ibang bersyon ng nangyari.",
@@ -1418,11 +1418,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "fd64e2890e2593aa",
+        "hash": "4e943d13631a89d5",
         "beats": [
           {
             "mood": "announce",
-            "text": "Mga Lamar. <short pause> Kabanata 1."
+            "text": "Lahat Sila Nagsisinungaling. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1449,7 +1449,7 @@
     },
     {
       "id": "season-027-skybridge-pact",
-      "title": "Kasunduan sa Tulay",
+      "title": "Mensahe Mula Bukas",
       "genre": "Sci-Fi",
       "language": "Tagalog",
       "synopsis": "Dumating ang mensahe mula sa mataas na hukuman nang huli na, at binabago nito ang mga taong nakikinig.",
@@ -1463,11 +1463,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "e8de07176619d977",
+        "hash": "f138c10756ed9bc2",
         "beats": [
           {
             "mood": "announce",
-            "text": "Kasunduan sa Tulay. <short pause> Kabanata 1."
+            "text": "Mensahe Mula Bukas. <short pause> Kabanata 1."
           },
           {
             "mood": "mysterious",
@@ -1494,7 +1494,7 @@
     },
     {
       "id": "season-028-the-kindly-stranger",
-      "title": "Mabait na Estranghero",
+      "title": "Lihim na Pag-ibig, Angkang Magkaaway",
       "genre": "Historical",
       "language": "Tagalog",
       "synopsis": "Sa bayan sa hangganan, ang isang ipinagbabawal na alyansa ay maaaring magpabagsak ng isang angkan.",
@@ -1508,11 +1508,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "c5ee74ff7eb1ee53",
+        "hash": "73d88ccc3c1bd93c",
         "beats": [
           {
             "mood": "announce",
-            "text": "Mabait na Estranghero. <short pause> Kabanata 1."
+            "text": "Lihim na Pag-ibig, Angkang Magkaaway. <short pause> Kabanata 1."
           },
           {
             "mood": "somber",
@@ -1539,7 +1539,7 @@
     },
     {
       "id": "season-029-ember-dividend",
-      "title": "Ember Dividend",
+      "title": "The Fire Was No Accident",
       "genre": "Drama",
       "language": "English",
       "synopsis": "A quiet family in the archive must choose between the truth and the life they built on silence.",
@@ -1553,11 +1553,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "6476a0204c3aa2ef",
+        "hash": "e743ec2d53ee7759",
         "beats": [
           {
             "mood": "announce",
-            "text": "Ember Dividend. <short pause> Episode 1."
+            "text": "The Fire Was No Accident. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -1584,7 +1584,7 @@
     },
     {
       "id": "season-030-cold-room-theory",
-      "title": "Cold Room Theory",
+      "title": "The Map That Draws Itself",
       "genre": "Adventure",
       "language": "English",
       "synopsis": "A half-finished map leads a crew out of the lower wards and into country that should not exist.",
@@ -1598,11 +1598,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "8b91ac9f36fe5bb3",
+        "hash": "0ae9fd1483e19ecc",
         "beats": [
           {
             "mood": "announce",
-            "text": "Cold Room Theory. <short pause> Episode 1."
+            "text": "The Map That Draws Itself. <short pause> Episode 1."
           },
           {
             "mood": "excited",
@@ -1629,7 +1629,7 @@
     },
     {
       "id": "season-031-laugh-track-city",
-      "title": "Laugh Track City",
+      "title": "Pay Up Before Sunrise",
       "genre": "Crime",
       "language": "English",
       "synopsis": "A clean job in the harbor goes wrong, and every favor owed comes due before sunrise.",
@@ -1643,11 +1643,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "f6f785402681b816",
+        "hash": "252b6a29b0646d20",
         "beats": [
           {
             "mood": "announce",
-            "text": "Laugh Track City. <short pause> Episode 1."
+            "text": "Pay Up Before Sunrise. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -1674,7 +1674,7 @@
     },
     {
       "id": "season-032-the-unsent-letter",
-      "title": "The Unsent Letter",
+      "title": "Letters From the Dead",
       "genre": "Supernatural",
       "language": "English",
       "synopsis": "The dead of the old quarter start leaving notes, and the living have to decide who to believe.",
@@ -1688,11 +1688,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "6af66312c249ce5c",
+        "hash": "870bd1c8bfb6e424",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Unsent Letter. <short pause> Episode 1."
+            "text": "Letters From the Dead. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -1719,7 +1719,7 @@
     },
     {
       "id": "season-033-rogue-cartographer",
-      "title": "Rogue Cartographer",
+      "title": "The Lady in the Attic",
       "genre": "Family",
       "language": "English",
       "synopsis": "Three generations on the north line share one house and a secret that will not stay upstairs.",
@@ -1733,11 +1733,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "2916afa1dfc16f65",
+        "hash": "00331b4b6b30954f",
         "beats": [
           {
             "mood": "announce",
-            "text": "Rogue Cartographer. <short pause> Episode 1."
+            "text": "The Lady in the Attic. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -1764,7 +1764,7 @@
     },
     {
       "id": "season-034-palace-of-rain",
-      "title": "Palace of Rain",
+      "title": "Under One Umbrella",
       "genre": "Slice of Life",
       "language": "English",
       "synopsis": "Ordinary days in the glass district become a season of small promises, late trains, and second chances.",
@@ -1778,11 +1778,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "20355029ad2a24b3",
+        "hash": "a0fe01149b7135b8",
         "beats": [
           {
             "mood": "announce",
-            "text": "Palace of Rain. <short pause> Episode 1."
+            "text": "Under One Umbrella. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -1809,7 +1809,7 @@
     },
     {
       "id": "season-035-static-bloom",
-      "title": "Static Bloom",
+      "title": "The Package That Hums",
       "genre": "Action",
       "language": "English",
       "synopsis": "A night-market chase turns a courier run into a fight the whole city can hear.",
@@ -1823,11 +1823,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "4a7147a87169aefb",
+        "hash": "364e7139afaec7e9",
         "beats": [
           {
             "mood": "announce",
-            "text": "Static Bloom. <short pause> Episode 1."
+            "text": "The Package That Hums. <short pause> Episode 1."
           },
           {
             "mood": "excited",
@@ -1854,7 +1854,7 @@
     },
     {
       "id": "season-036-night-market-saint",
-      "title": "Night Market Saint",
+      "title": "Before the River Rises",
       "genre": "Fantasy",
       "language": "English",
       "synopsis": "An old spell wakes under the river station, and the only map left is written in salt.",
@@ -1868,11 +1868,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "f17e8a88900ba8d2",
+        "hash": "5cd55eda480534a7",
         "beats": [
           {
             "mood": "announce",
-            "text": "Night Market Saint. <short pause> Episode 1."
+            "text": "Before the River Rises. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -1899,7 +1899,7 @@
     },
     {
       "id": "season-037-the-long-detour",
-      "title": "The Long Detour",
+      "title": "Objection, Sweetheart",
       "genre": "Romance",
       "language": "English",
       "synopsis": "Two rivals keep crossing paths at the high court until the lie between them starts to crack.",
@@ -1913,11 +1913,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "0f70f21e1fd6660a",
+        "hash": "79fcb111dde865ee",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Long Detour. <short pause> Episode 1."
+            "text": "Objection, Sweetheart. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -1944,7 +1944,7 @@
     },
     {
       "id": "season-038-ivory-switch",
-      "title": "Ivory Switch",
+      "title": "Locked In With the Heir",
       "genre": "Billionaire Romance",
       "language": "English",
       "synopsis": "A locked office in the border town puts an heir and a clerk on opposite sides of one deal.",
@@ -1958,11 +1958,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "1781a6365b80a3fd",
+        "hash": "6378b1dca59d7e3a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Ivory Switch. <short pause> Episode 1."
+            "text": "Locked In With the Heir. <short pause> Episode 1."
           },
           {
             "mood": "tense",
@@ -1989,7 +1989,7 @@
     },
     {
       "id": "season-039-burn-notice-wedding",
-      "title": "Burn Notice Wedding",
+      "title": "The Bride Who Came Back",
       "genre": "Revenge",
       "language": "English",
       "synopsis": "Someone returns to the archive with a list of names and one season to settle them.",
@@ -2003,11 +2003,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "e548210d00fa20e9",
+        "hash": "93fab8301e3a4723",
         "beats": [
           {
             "mood": "announce",
-            "text": "Burn Notice Wedding. <short pause> Episode 1."
+            "text": "The Bride Who Came Back. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2034,7 +2034,7 @@
     },
     {
       "id": "season-040-cipher-garden",
-      "title": "Cipher Garden",
+      "title": "Don't Answer the Streetlights",
       "genre": "Horror",
       "language": "English",
       "synopsis": "The lights in the lower wards stay on after midnight, and something answers when they flicker.",
@@ -2048,11 +2048,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "38aa064f5370e6ee",
+        "hash": "364607329154dd0a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Cipher Garden. <short pause> Episode 1."
+            "text": "Don't Answer the Streetlights. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2079,7 +2079,7 @@
     },
     {
       "id": "season-041-south-pier-ghosts",
-      "title": "South Pier Ghosts",
+      "title": "Framed by Morning",
       "genre": "Thriller",
       "language": "English",
       "synopsis": "A missing file from the harbor pulls an ordinary witness into a closing net.",
@@ -2093,11 +2093,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "ce8841ae312d0942",
+        "hash": "e3de165df1181925",
         "beats": [
           {
             "mood": "announce",
-            "text": "South Pier Ghosts. <short pause> Episode 1."
+            "text": "Framed by Morning. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2124,7 +2124,7 @@
     },
     {
       "id": "season-042-golden-handcuffs",
-      "title": "Golden Handcuffs",
+      "title": "Cuffed to the Parade",
       "genre": "Comedy",
       "language": "English",
       "synopsis": "One bad decision in the old quarter snowballs into a week nobody can explain with a straight face.",
@@ -2138,11 +2138,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "3f39952453e7642c",
+        "hash": "45c096653463c1d9",
         "beats": [
           {
             "mood": "announce",
-            "text": "Golden Handcuffs. <short pause> Episode 1."
+            "text": "Cuffed to the Parade. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -2169,7 +2169,7 @@
     },
     {
       "id": "season-043-the-last-rehearsal",
-      "title": "The Last Rehearsal",
+      "title": "Someone Won't See Opening Night",
       "genre": "Mystery",
       "language": "English",
       "synopsis": "A locked room on the north line leaves one clue and too many people with a reason to hide it.",
@@ -2183,11 +2183,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "a77dc17f82d00f64",
+        "hash": "2b4da9608072c0ce",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Last Rehearsal. <short pause> Episode 1."
+            "text": "Someone Won't See Opening Night. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2214,7 +2214,7 @@
     },
     {
       "id": "season-044-marble-witness",
-      "title": "Marble Witness",
+      "title": "Stop Listening",
       "genre": "Sci-Fi",
       "language": "English",
       "synopsis": "A signal from the glass district arrives years late and starts rewriting the people who hear it.",
@@ -2228,11 +2228,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "f8713da501d0ed2b",
+        "hash": "f6ef01bad8427944",
         "beats": [
           {
             "mood": "announce",
-            "text": "Marble Witness. <short pause> Episode 1."
+            "text": "Stop Listening. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2259,7 +2259,7 @@
     },
     {
       "id": "season-045-drift-code",
-      "title": "Drift Code",
+      "title": "The Forbidden Fan",
       "genre": "Historical",
       "language": "English",
       "synopsis": "In the night market, a forbidden alliance could change a dynasty before the season ends.",
@@ -2273,11 +2273,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "2b13fa3107d71f77",
+        "hash": "4597ea98e02d25ba",
         "beats": [
           {
             "mood": "announce",
-            "text": "Drift Code. <short pause> Episode 1."
+            "text": "The Forbidden Fan. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2304,7 +2304,7 @@
     },
     {
       "id": "season-046-honeytrap-holiday",
-      "title": "Honeytrap Holiday",
+      "title": "What Sami Drew",
       "genre": "Drama",
       "language": "English",
       "synopsis": "A family at the river station has to protect a child who remembers a night nobody else will name.",
@@ -2318,11 +2318,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "9a7d81ca4472e110",
+        "hash": "4d2ef22c302bae65",
         "beats": [
           {
             "mood": "announce",
-            "text": "Honeytrap Holiday. <short pause> Episode 1."
+            "text": "What Sami Drew. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -2349,7 +2349,7 @@
     },
     {
       "id": "season-047-broken-compass-club",
-      "title": "Broken Compass Club",
+      "title": "The Road That Disappeared",
       "genre": "Adventure",
       "language": "English",
       "synopsis": "A broken compass sends three friends past the last road and into a valley the maps refuse.",
@@ -2363,11 +2363,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "ed1f2486355da50c",
+        "hash": "14ddb3c4be31b7db",
         "beats": [
           {
             "mood": "announce",
-            "text": "Broken Compass Club. <short pause> Episode 1."
+            "text": "The Road That Disappeared. <short pause> Episode 1."
           },
           {
             "mood": "excited",
@@ -2394,7 +2394,7 @@
     },
     {
       "id": "season-048-the-glass-alibi",
-      "title": "The Glass Alibi",
+      "title": "Shattered Alibi",
       "genre": "Crime",
       "language": "English",
       "synopsis": "Every favor in the border town comes due after a clean job goes wrong.",
@@ -2408,11 +2408,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "a63dec1ad1906859",
+        "hash": "118d27ea8ad8fa2d",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Glass Alibi. <short pause> Episode 1."
+            "text": "Shattered Alibi. <short pause> Episode 1."
           },
           {
             "mood": "tense",
@@ -2439,7 +2439,7 @@
     },
     {
       "id": "season-049-thunder-orchard",
-      "title": "Thunder Orchard",
+      "title": "Notes From Mom",
       "genre": "Supernatural",
       "language": "English",
       "synopsis": "The dead of the archive start leaving notes in handwriting the living still recognize.",
@@ -2453,11 +2453,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "cc0d5f2b235a3270",
+        "hash": "56aa10a63d73a982",
         "beats": [
           {
             "mood": "announce",
-            "text": "Thunder Orchard. <short pause> Episode 1."
+            "text": "Notes From Mom. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2484,7 +2484,7 @@
     },
     {
       "id": "season-050-velvet-heist",
-      "title": "Velvet Heist",
+      "title": "The Letter That Won't Stay Put",
       "genre": "Family",
       "language": "English",
       "synopsis": "Three generations in the lower wards share one kitchen and a letter that keeps moving rooms.",
@@ -2498,11 +2498,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "1cd45a110534a38f",
+        "hash": "b90e546321c53657",
         "beats": [
           {
             "mood": "announce",
-            "text": "Velvet Heist. <short pause> Episode 1."
+            "text": "The Letter That Won't Stay Put. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -2529,7 +2529,7 @@
     },
     {
       "id": "season-051-moonlit-audit",
-      "title": "Moonlit Audit",
+      "title": "Same Platform, Same Time",
       "genre": "Slice of Life",
       "language": "English",
       "synopsis": "Late trains, borrowed umbrellas, and a promise made on the harbor platform fill an ordinary season.",
@@ -2543,11 +2543,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "9a7e68c54138661c",
+        "hash": "f483a7ed6d49a10e",
         "beats": [
           {
             "mood": "announce",
-            "text": "Moonlit Audit. <short pause> Episode 1."
+            "text": "Same Platform, Same Time. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -2574,7 +2574,7 @@
     },
     {
       "id": "season-052-scarlet-frequency",
-      "title": "Scarlet Frequency",
+      "title": "You Are the Alarm",
       "genre": "Action",
       "language": "English",
       "synopsis": "A rooftop chase across the old quarter turns a routine pickup into a citywide alarm.",
@@ -2588,11 +2588,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "86018dbe555cad29",
+        "hash": "3cbacf9f9f8ba88d",
         "beats": [
           {
             "mood": "announce",
-            "text": "Scarlet Frequency. <short pause> Episode 1."
+            "text": "You Are the Alarm. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -2619,7 +2619,7 @@
     },
     {
       "id": "season-053-the-empty-platform",
-      "title": "The Empty Platform",
+      "title": "The Last Train Below",
       "genre": "Fantasy",
       "language": "English",
       "synopsis": "An old oath wakes under the north line, and the last honest map is written in ash.",
@@ -2633,11 +2633,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "b0d3655924bc177c",
+        "hash": "4c8b016afabd9297",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Empty Platform. <short pause> Episode 1."
+            "text": "The Last Train Below. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2664,7 +2664,7 @@
     },
     {
       "id": "season-054-wild-card-manor",
-      "title": "Wild Card Manor",
+      "title": "Someone Broke Us Up",
       "genre": "Romance",
       "language": "English",
       "synopsis": "Two former partners meet again in the harbor and discover the breakup was arranged.",
@@ -2678,11 +2678,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "80bc9cf1fa4a1a33",
+        "hash": "2adaa3c9ec602c2a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Wild Card Manor. <short pause> Episode 1."
+            "text": "Someone Broke Us Up. <short pause> Episode 1."
           },
           {
             "mood": "somber",
@@ -2709,7 +2709,7 @@
     },
     {
       "id": "season-055-blue-hour-case",
-      "title": "Blue Hour Case",
+      "title": "The Billionaire and the Dumpling Girl",
       "genre": "Billionaire Romance",
       "language": "English",
       "synopsis": "A quiet deal in the night market traps two people from different worlds in the same locked suite.",
@@ -2723,11 +2723,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "0abb1ed48e2da879",
+        "hash": "b4587c1f7467ca21",
         "beats": [
           {
             "mood": "announce",
-            "text": "Blue Hour Case. <short pause> Episode 1."
+            "text": "The Billionaire and the Dumpling Girl. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2754,7 +2754,7 @@
     },
     {
       "id": "season-056-iron-orchid",
-      "title": "Iron Orchid",
+      "title": "No Forgiveness",
       "genre": "Revenge",
       "language": "English",
       "synopsis": "Someone returns to the river station with names, dates, and no interest in forgiveness.",
@@ -2768,11 +2768,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "80535983b85242f7",
+        "hash": "53b612527d49e3ae",
         "beats": [
           {
             "mood": "announce",
-            "text": "Iron Orchid. <short pause> Episode 1."
+            "text": "No Forgiveness. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2799,7 +2799,7 @@
     },
     {
       "id": "season-057-afterimage",
-      "title": "Afterimage",
+      "title": "Two on the Monitor",
       "genre": "Horror",
       "language": "English",
       "synopsis": "The lights in the high court stay on after midnight, and the night clerk is no longer alone.",
@@ -2813,11 +2813,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "8319908c69559b04",
+        "hash": "a7d00cf60c2c36eb",
         "beats": [
           {
             "mood": "announce",
-            "text": "Afterimage. <short pause> Episode 1."
+            "text": "Two on the Monitor. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2844,7 +2844,7 @@
     },
     {
       "id": "season-058-the-quiet-coup",
-      "title": "The Quiet Coup",
+      "title": "The Tape They Want Forgotten",
       "genre": "Thriller",
       "language": "English",
       "synopsis": "A missing recording from the border town pulls a witness into a net that is already closing.",
@@ -2858,11 +2858,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "bfcf273bf7aced9d",
+        "hash": "ee3032c4d27b245e",
         "beats": [
           {
             "mood": "announce",
-            "text": "The Quiet Coup. <short pause> Episode 1."
+            "text": "The Tape They Want Forgotten. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2889,7 +2889,7 @@
     },
     {
       "id": "season-059-lantern-debt",
-      "title": "Lantern Debt",
+      "title": "One Wrong Invitation",
       "genre": "Comedy",
       "language": "English",
       "synopsis": "One wrong invitation in the archive becomes a week of swapped rooms and public embarrassment.",
@@ -2903,11 +2903,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "c1a9b15f5af815ae",
+        "hash": "68a943ac38b31ba8",
         "beats": [
           {
             "mood": "announce",
-            "text": "Lantern Debt. <short pause> Episode 1."
+            "text": "One Wrong Invitation. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -2934,7 +2934,7 @@
     },
     {
       "id": "season-060-signal-hill",
-      "title": "Signal Hill",
+      "title": "The Reel That Shows Tomorrow",
       "genre": "Mystery",
       "language": "English",
       "synopsis": "A locked studio in the lower wards leaves one reel and too many people who want it gone.",
@@ -2948,11 +2948,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "da33e1100fa47f93",
+        "hash": "e4d238652b6fd3e3",
         "beats": [
           {
             "mood": "announce",
-            "text": "Signal Hill. <short pause> Episode 1."
+            "text": "The Reel That Shows Tomorrow. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -2979,7 +2979,7 @@
     },
     {
       "id": "season-061-paper-crown-riot",
-      "title": "Pacto del Puente",
+      "title": "No Escuches la Señal",
       "genre": "Sci-Fi",
       "language": "Spanish",
       "synopsis": "Una señal de la corte alta llega con años de retraso y empieza a cambiar a quienes la escuchan.",
@@ -2993,11 +2993,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "9570ff57865578d4",
+        "hash": "96e0201bac75a794",
         "beats": [
           {
             "mood": "announce",
-            "text": "Pacto del Puente. <short pause> Episodio 1."
+            "text": "No Escuches la Señal. <short pause> Episodio 1."
           },
           {
             "mood": "mysterious",
@@ -3024,7 +3024,7 @@
     },
     {
       "id": "season-062-the-slow-exit",
-      "title": "El Extraño Amable",
+      "title": "El Enemigo que Amé",
       "genre": "Historical",
       "language": "Spanish",
       "synopsis": "En el pueblo fronterizo, una alianza prohibida podría cambiar una dinastía antes de que termine la temporada.",
@@ -3038,11 +3038,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "e22754c0d576b76c",
+        "hash": "33a8c21c56634e49",
         "beats": [
           {
             "mood": "announce",
-            "text": "El Extraño Amable. <short pause> Episodio 1."
+            "text": "El Enemigo que Amé. <short pause> Episodio 1."
           },
           {
             "mood": "somber",
@@ -3069,7 +3069,7 @@
     },
     {
       "id": "season-063-copper-horizon",
-      "title": "Dividendo de Brasas",
+      "title": "El Incendio No Fue un Accidente",
       "genre": "Drama",
       "language": "Spanish",
       "synopsis": "Una familia del archivo debe elegir entre la verdad y la vida que construyó sobre el silencio.",
@@ -3083,11 +3083,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "355827b3bfb93f12",
+        "hash": "9128e7ab76d7d6bd",
         "beats": [
           {
             "mood": "announce",
-            "text": "Dividendo de Brasas. <short pause> Episodio 1."
+            "text": "El Incendio No Fue un Accidente. <short pause> Episodio 1."
           },
           {
             "mood": "somber",
@@ -3114,7 +3114,7 @@
     },
     {
       "id": "season-064-midnight-transcript",
-      "title": "Teoría del Cuarto Frío",
+      "title": "La Tierra que No Existe",
       "genre": "Adventure",
       "language": "Spanish",
       "synopsis": "Un mapa a medias saca a una tripulación de los barrios bajos hacia una tierra que no debería existir.",
@@ -3128,11 +3128,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "51e009938f3f7968",
+        "hash": "a1bfee6da11faba5",
         "beats": [
           {
             "mood": "announce",
-            "text": "Teoría del Cuarto Frío. <short pause> Episodio 1."
+            "text": "La Tierra que No Existe. <short pause> Episodio 1."
           },
           {
             "mood": "mysterious",
@@ -3159,7 +3159,7 @@
     },
     {
       "id": "season-065-saltwater-crown",
-      "title": "Ciudad de Risas",
+      "title": "Hasta Medianoche para Pagar",
       "genre": "Crime",
       "language": "Spanish",
       "synopsis": "Un trabajo limpio en el puerto sale mal, y cada favor pendiente se cobra a la vez.",
@@ -3173,11 +3173,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "713bb0a7e28cad6c",
+        "hash": "9718c933bcbcea6a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Ciudad de Risas. <short pause> Episodio 1."
+            "text": "Hasta Medianoche para Pagar. <short pause> Episodio 1."
           },
           {
             "mood": "tense",
@@ -3204,7 +3204,7 @@
     },
     {
       "id": "season-066-hidden-track",
-      "title": "La Carta no Enviada",
+      "title": "Cartas de los Muertos",
       "genre": "Supernatural",
       "language": "Spanish",
       "synopsis": "Los muertos del barrio viejo empiezan a dejar notas, y los vivos deben decidir a quién creer.",
@@ -3218,11 +3218,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "1c377dd1ef614ccc",
+        "hash": "871540f2cfd3dee9",
         "beats": [
           {
             "mood": "announce",
-            "text": "La Carta no Enviada. <short pause> Episodio 1."
+            "text": "Cartas de los Muertos. <short pause> Episodio 1."
           },
           {
             "mood": "mysterious",
@@ -3249,7 +3249,7 @@
     },
     {
       "id": "season-067-the-ninth-witness",
-      "title": "Cartógrafo Rebelde",
+      "title": "Pasos en el Ático",
       "genre": "Family",
       "language": "Spanish",
       "synopsis": "Tres generaciones de la línea norte comparten una casa y un secreto que no se queda arriba.",
@@ -3263,11 +3263,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "e29fccc15704c865",
+        "hash": "962fb8df445c98b3",
         "beats": [
           {
             "mood": "announce",
-            "text": "Cartógrafo Rebelde. <short pause> Episodio 1."
+            "text": "Pasos en el Ático. <short pause> Episodio 1."
           },
           {
             "mood": "warm",
@@ -3294,7 +3294,7 @@
     },
     {
       "id": "season-068-gilded-detour",
-      "title": "Palacio de Lluvia",
+      "title": "Bajo el Mismo Paraguas",
       "genre": "Slice of Life",
       "language": "Spanish",
       "synopsis": "Los días comunes del distrito de cristal se vuelven una temporada de promesas pequeñas y trenes tardíos.",
@@ -3308,11 +3308,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "2044c23272557eb8",
+        "hash": "31b70977bb85d00d",
         "beats": [
           {
             "mood": "announce",
-            "text": "Palacio de Lluvia. <short pause> Episodio 1."
+            "text": "Bajo el Mismo Paraguas. <short pause> Episodio 1."
           },
           {
             "mood": "warm",
@@ -3339,7 +3339,7 @@
     },
     {
       "id": "season-069-ashline",
-      "title": "Flor Estática",
+      "title": "La Foto en el Sobre",
       "genre": "Action",
       "language": "Spanish",
       "synopsis": "Una persecución por el mercado nocturno convierte un encargo rutinario en una pelea que oye toda la ciudad.",
@@ -3353,11 +3353,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "e18c90576a6b9da8",
+        "hash": "17f5495de3cf039a",
         "beats": [
           {
             "mood": "announce",
-            "text": "Flor Estática. <short pause> Episodio 1."
+            "text": "La Foto en el Sobre. <short pause> Episodio 1."
           },
           {
             "mood": "tense",
@@ -3384,7 +3384,7 @@
     },
     {
       "id": "season-070-low-orbit-wedding",
-      "title": "Santa del Mercado",
+      "title": "El Mapa de Ceniza",
       "genre": "Fantasy",
       "language": "Spanish",
       "synopsis": "Un hechizo antiguo despierta bajo la estación del río, y el único mapa que queda está escrito en ceniza.",
@@ -3398,11 +3398,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "43b9782d3f6faa31",
+        "hash": "58cc02c09d155572",
         "beats": [
           {
             "mood": "announce",
-            "text": "Santa del Mercado. <short pause> Episodio 1."
+            "text": "El Mapa de Ceniza. <short pause> Episodio 1."
           },
           {
             "mood": "mysterious",
@@ -3429,7 +3429,7 @@
     },
     {
       "id": "season-071-the-borrowed-storm",
-      "title": "긴 우회로",
+      "title": "그는 처음부터 알고 있었다",
       "genre": "Romance",
       "language": "Korean",
       "synopsis": "두 라이벌이 고등법원에서 계속 마주치다 둘 사이의 거짓말이 금이 가기 시작한다.",
@@ -3443,11 +3443,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "3add2949957c2cd9",
+        "hash": "06f0f3852df6e054",
         "beats": [
           {
             "mood": "announce",
-            "text": "긴 우회로. <short pause> 1화."
+            "text": "그는 처음부터 알고 있었다. <short pause> 1화."
           },
           {
             "mood": "tense",
@@ -3474,7 +3474,7 @@
     },
     {
       "id": "season-072-crimson-timetable",
-      "title": "상아 스위치",
+      "title": "재벌 후계자와 갇힌 밤",
       "genre": "Billionaire Romance",
       "language": "Korean",
       "synopsis": "국경 마을의 조용한 거래가 서로 다른 세계의 두 사람을 같은 잠긴 사무실에 가둔다.",
@@ -3488,11 +3488,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "42b3a2dcb7a07a49",
+        "hash": "d7c0722b1eaf6df4",
         "beats": [
           {
             "mood": "announce",
-            "text": "상아 스위치. <short pause> 1화."
+            "text": "재벌 후계자와 갇힌 밤. <short pause> 1화."
           },
           {
             "mood": "mysterious",
@@ -3519,7 +3519,7 @@
     },
     {
       "id": "season-073-open-channel",
-      "title": "파기 통보 결혼식",
+      "title": "일곱 개의 이름",
       "genre": "Revenge",
       "language": "Korean",
       "synopsis": "누군가 이름 목록을 들고 기록 보관소로 돌아와 이번 시즌 안에 셈을 끝내려 한다.",
@@ -3533,11 +3533,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "0bd22439b9b3b33f",
+        "hash": "c9f86002a1494af9",
         "beats": [
           {
             "mood": "announce",
-            "text": "파기 통보 결혼식. <short pause> 1화."
+            "text": "일곱 개의 이름. <short pause> 1화."
           },
           {
             "mood": "somber",
@@ -3564,7 +3564,7 @@
     },
     {
       "id": "season-074-fable-district",
-      "title": "암호 정원",
+      "title": "깜빡이는 불빛에 대답하지 마",
       "genre": "Horror",
       "language": "Korean",
       "synopsis": "하층 지구의 불빛이 자정 이후에도 켜져 있고, 깜빡일 때마다 무언가가 대답한다.",
@@ -3578,11 +3578,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "b1d1df1adf85b7ed",
+        "hash": "8aee75e6041ab8b5",
         "beats": [
           {
             "mood": "announce",
-            "text": "암호 정원. <short pause> 1화."
+            "text": "깜빡이는 불빛에 대답하지 마. <short pause> 1화."
           },
           {
             "mood": "mysterious",
@@ -3609,7 +3609,7 @@
     },
     {
       "id": "season-075-night-shift-saints",
-      "title": "남쪽 부두의 유령",
+      "title": "혼자 나오라는 문자",
       "genre": "Thriller",
       "language": "Korean",
       "synopsis": "항구에서 사라진 파일이 평범한 증인을 점점 좁혀 오는 그물 안으로 끌어들인다.",
@@ -3623,11 +3623,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "6ff2374470577555",
+        "hash": "bf07890a3e37d680",
         "beats": [
           {
             "mood": "announce",
-            "text": "남쪽 부두의 유령. <short pause> 1화."
+            "text": "혼자 나오라는 문자. <short pause> 1화."
           },
           {
             "mood": "tense",
@@ -3654,7 +3654,7 @@
     },
     {
       "id": "season-076-the-last-understudy",
-      "title": "황금 수갑",
+      "title": "신랑과 수갑이 채워졌다",
       "genre": "Comedy",
       "language": "Korean",
       "synopsis": "옛 지구의 잘못된 결정 하나가 아무도 웃지 않고는 설명할 수 없는 한 주가 된다.",
@@ -3668,11 +3668,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "f3cbf6dc4996b425",
+        "hash": "02c7c1f1776bd35a",
         "beats": [
           {
             "mood": "announce",
-            "text": "황금 수갑. <short pause> 1화."
+            "text": "신랑과 수갑이 채워졌다. <short pause> 1화."
           },
           {
             "mood": "playful",
@@ -3699,7 +3699,7 @@
     },
     {
       "id": "season-077-river-of-keys",
-      "title": "마지막 리허설",
+      "title": "대본 속 내 글씨",
       "genre": "Mystery",
       "language": "Korean",
       "synopsis": "북쪽 노선의 잠긴 방이 단서 하나와, 그것을 숨길 이유가 있는 너무 많은 사람을 남긴다.",
@@ -3713,11 +3713,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "3cbd5adbf0350018",
+        "hash": "2ac5f096e539ec6d",
         "beats": [
           {
             "mood": "announce",
-            "text": "마지막 리허설. <short pause> 1화."
+            "text": "대본 속 내 글씨. <short pause> 1화."
           },
           {
             "mood": "mysterious",
@@ -3744,7 +3744,7 @@
     },
     {
       "id": "season-078-static-harvest",
-      "title": "대리석 증인",
+      "title": "내 목소리로 속삭이는 신호",
       "genre": "Sci-Fi",
       "language": "Korean",
       "synopsis": "유리 지구에서 온 신호가 몇 년 늦게 도착해 그것을 들은 사람들을 바꾸기 시작한다.",
@@ -3758,11 +3758,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "1a998cac9a6a259d",
+        "hash": "6151e5c00e38aa3b",
         "beats": [
           {
             "mood": "announce",
-            "text": "대리석 증인. <short pause> 1화."
+            "text": "내 목소리로 속삭이는 신호. <short pause> 1화."
           },
           {
             "mood": "mysterious",
@@ -3789,7 +3789,7 @@
     },
     {
       "id": "season-079-glasshouse-siege",
-      "title": "漂流コード",
+      "title": "敵国の皇子に恋をした",
       "genre": "Historical",
       "language": "Japanese",
       "synopsis": "夜市で結ばれた禁じられた同盟が、季節が終わる前に王朝を変えかねない。",
@@ -3803,11 +3803,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "0c22fad00129526c",
+        "hash": "d701da54df4fe589",
         "beats": [
           {
             "mood": "announce",
-            "text": "漂流コード。 <short pause> 第1話。"
+            "text": "敵国の皇子に恋をした。 <short pause> 第1話。"
           },
           {
             "mood": "mysterious",
@@ -3834,7 +3834,7 @@
     },
     {
       "id": "season-080-winter-frequency",
-      "title": "ハニー・ホリデー",
+      "title": "二十年前の切符",
       "genre": "Drama",
       "language": "Japanese",
       "synopsis": "川の駅の家族は、真実と沈黙の上に築いた暮らしのどちらかを選ばなければならない。",
@@ -3848,11 +3848,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "af80367e7a60270e",
+        "hash": "da8feffbbe2422f3",
         "beats": [
           {
             "mood": "announce",
-            "text": "ハニー・ホリデー。 <short pause> 第1話。"
+            "text": "二十年前の切符。 <short pause> 第1話。"
           },
           {
             "mood": "warm",
@@ -3879,7 +3879,7 @@
     },
     {
       "id": "season-081-the-soft-alarm",
-      "title": "折れた羅針盤クラブ",
+      "title": "私たちの名が刻まれた島",
       "genre": "Adventure",
       "language": "Japanese",
       "synopsis": "書きかけの地図が一行を高等法院の外へ連れ出し、存在しないはずの土地へ導く。",
@@ -3893,11 +3893,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "733a44827cf59ed6",
+        "hash": "776d67a0a76d66c6",
         "beats": [
           {
             "mood": "announce",
-            "text": "折れた羅針盤クラブ。 <short pause> 第1話。"
+            "text": "私たちの名が刻まれた島。 <short pause> 第1話。"
           },
           {
             "mood": "mysterious",
@@ -3924,7 +3924,7 @@
     },
     {
       "id": "season-082-brightwater-pact",
-      "title": "ガラスのアリバイ",
+      "title": "空の金庫と私の名前",
       "genre": "Crime",
       "language": "Japanese",
       "synopsis": "国境の町のきれいな仕事が崩れ、借りのある恩が一度に返ってくる。",
@@ -3938,11 +3938,11 @@
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "112b0327bd771357",
+        "hash": "659a5cf2bd8caea9",
         "beats": [
           {
             "mood": "announce",
-            "text": "ガラスのアリバイ。 <short pause> 第1話。"
+            "text": "空の金庫と私の名前。 <short pause> 第1話。"
           },
           {
             "mood": "tense",
@@ -3969,7 +3969,7 @@
     },
     {
       "id": "season-083-hollow-broadcast",
-      "title": "雷の果樹園",
+      "title": "死者からの書き置き",
       "genre": "Supernatural",
       "language": "Japanese",
       "synopsis": "記録庫の死者たちが書き置きを残し始め、生きている者は誰を信じるべきか決めねばならない。",
@@ -3983,11 +3983,11 @@
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "b808d49d33a7aa39",
+        "hash": "6d6c29605c9b38cd",
         "beats": [
           {
             "mood": "announce",
-            "text": "雷の果樹園。 <short pause> 第1話。"
+            "text": "死者からの書き置き。 <short pause> 第1話。"
           },
           {
             "mood": "mysterious",
@@ -4014,7 +4014,7 @@
     },
     {
       "id": "season-084-secondhand-stars",
-      "title": "ビロードの強奪",
+      "title": "三階の足音",
       "genre": "Family",
       "language": "Japanese",
       "synopsis": "下層区の三世代が一つの家を分け合い、上の階に留まらない秘密を抱えている。",
@@ -4028,11 +4028,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "42bb749d7e0ba71e",
+        "hash": "322829ef7f9ab1e1",
         "beats": [
           {
             "mood": "announce",
-            "text": "ビロードの強奪。 <short pause> 第1話。"
+            "text": "三階の足音。 <short pause> 第1話。"
           },
           {
             "mood": "warm",
@@ -4059,7 +4059,7 @@
     },
     {
       "id": "season-085-iron-veil",
-      "title": "月明かりの監査",
+      "title": "五分遅れの恋",
       "genre": "Slice of Life",
       "language": "Japanese",
       "synopsis": "港の何でもない日々が、小さな約束と遅い電車、やり直しの季節になる。",
@@ -4073,11 +4073,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "47e67a140245858f",
+        "hash": "e8864113bc716156",
         "beats": [
           {
             "mood": "announce",
-            "text": "月明かりの監査。 <short pause> 第1話。"
+            "text": "五分遅れの恋。 <short pause> 第1話。"
           },
           {
             "mood": "warm",
@@ -4104,7 +4104,7 @@
     },
     {
       "id": "season-086-the-quiet-heist",
-      "title": "緋色の周波数",
+      "title": "箱が私の名を呼ぶ",
       "genre": "Action",
       "language": "Japanese",
       "synopsis": "旧市街の追跡が、ありふれた仕事を街中に聞こえる争いに変える。",
@@ -4118,11 +4118,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "68bda733bdd92f5d",
+        "hash": "aea6e78b43e8cd55",
         "beats": [
           {
             "mood": "announce",
-            "text": "緋色の周波数。 <short pause> 第1話。"
+            "text": "箱が私の名を呼ぶ。 <short pause> 第1話。"
           },
           {
             "mood": "tense",
@@ -4149,7 +4149,7 @@
     },
     {
       "id": "season-087-marquee-ghosts",
-      "title": "Peron yang Kosong",
+      "title": "Peta dari Abu",
       "genre": "Fantasy",
       "language": "Indonesian",
       "synopsis": "Mantra lama terbangun di bawah jalur utara, dan satu-satunya peta yang tersisa ditulis dengan abu.",
@@ -4163,11 +4163,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "99767dfc64e40d82",
+        "hash": "74cf2e6339cc8c13",
         "beats": [
           {
             "mood": "announce",
-            "text": "Peron yang Kosong. <short pause> Episode 1."
+            "text": "Peta dari Abu. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -4194,7 +4194,7 @@
     },
     {
       "id": "season-088-north-room",
-      "title": "Rumah Kartu Liar",
+      "title": "Aku Dikirim untuk Menjatuhkanmu",
       "genre": "Romance",
       "language": "Indonesian",
       "synopsis": "Dua saingan terus berpapasan di distrik kaca sampai kebohongan di antara mereka mulai retak.",
@@ -4208,11 +4208,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "e7c3a477c27f0101",
+        "hash": "880976b1cd1af904",
         "beats": [
           {
             "mood": "announce",
-            "text": "Rumah Kartu Liar. <short pause> Episode 1."
+            "text": "Aku Dikirim untuk Menjatuhkanmu. <short pause> Episode 1."
           },
           {
             "mood": "warm",
@@ -4239,7 +4239,7 @@
     },
     {
       "id": "season-089-solar-debt",
-      "title": "Kasus Jam Biru",
+      "title": "Kontrak dengan Sang CEO",
       "genre": "Billionaire Romance",
       "language": "Indonesian",
       "synopsis": "Kesepakatan sunyi di pasar malam menempatkan dua orang dari dunia berbeda di kantor yang sama.",
@@ -4253,11 +4253,11 @@
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "ff12b70ee807eab7",
+        "hash": "f707d524577b98cd",
         "beats": [
           {
             "mood": "announce",
-            "text": "Kasus Jam Biru. <short pause> Episode 1."
+            "text": "Kontrak dengan Sang CEO. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -4284,7 +4284,7 @@
     },
     {
       "id": "season-090-the-paper-trail",
-      "title": "Anggrek Besi",
+      "title": "Tujuh Nama untuk Dibalas",
       "genre": "Revenge",
       "language": "Indonesian",
       "synopsis": "Seseorang kembali ke stasiun sungai membawa daftar nama dan satu musim untuk menagihnya.",
@@ -4298,11 +4298,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "6188661175a6e995",
+        "hash": "2ad0e7cffe6838b4",
         "beats": [
           {
             "mood": "announce",
-            "text": "Anggrek Besi. <short pause> Episode 1."
+            "text": "Tujuh Nama untuk Dibalas. <short pause> Episode 1."
           },
           {
             "mood": "somber",
@@ -4329,7 +4329,7 @@
     },
     {
       "id": "season-091-crimson-rehearsal",
-      "title": "Bayangan Sisa",
+      "title": "Kursi Terdakwa yang Kosong",
       "genre": "Horror",
       "language": "Indonesian",
       "synopsis": "Lampu di pengadilan tinggi tetap menyala setelah tengah malam, dan sesuatu menjawab saat lampu itu berkedip.",
@@ -4343,11 +4343,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "a0d84eb798bfdba6",
+        "hash": "666d7692e97a53d4",
         "beats": [
           {
             "mood": "announce",
-            "text": "Bayangan Sisa. <short pause> Episode 1."
+            "text": "Kursi Terdakwa yang Kosong. <short pause> Episode 1."
           },
           {
             "mood": "mysterious",
@@ -4374,7 +4374,7 @@
     },
     {
       "id": "season-092-low-tide-letters",
-      "title": "Kudeta yang Sunyi",
+      "title": "Jangan Percaya Polisi",
       "genre": "Thriller",
       "language": "Indonesian",
       "synopsis": "Berkas yang hilang dari kota perbatasan menarik saksi biasa ke dalam jaring yang semakin rapat.",
@@ -4388,11 +4388,11 @@
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "00347385b7db3411",
+        "hash": "d60634f9a87f97e9",
         "beats": [
           {
             "mood": "announce",
-            "text": "Kudeta yang Sunyi. <short pause> Episode 1."
+            "text": "Jangan Percaya Polisi. <short pause> Episode 1."
           },
           {
             "mood": "tense",
@@ -4419,7 +4419,7 @@
     },
     {
       "id": "season-093-after-the-oath",
-      "title": "Utang Lentera",
+      "title": "Magang Paling Kacau",
       "genre": "Comedy",
       "language": "Indonesian",
       "synopsis": "Satu keputusan buruk di arsip berubah menjadi minggu yang tak bisa dijelaskan tanpa senyum.",
@@ -4433,11 +4433,11 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "acf8a1c3beb58f15",
+        "hash": "5124da8db3797ce4",
         "beats": [
           {
             "mood": "announce",
-            "text": "Utang Lentera. <short pause> Episode 1."
+            "text": "Magang Paling Kacau. <short pause> Episode 1."
           },
           {
             "mood": "playful",
@@ -4464,7 +4464,7 @@
     },
     {
       "id": "season-094-silver-orchard",
-      "title": "信号山",
+      "title": "门缝里的警号",
       "genre": "Mystery",
       "language": "Chinese",
       "synopsis": "下层街区一间锁着的屋子只留下一条线索，而太多人都有理由把它藏起来。",
@@ -4478,11 +4478,11 @@
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "3fa892014f6aa007",
+        "hash": "3adaa39996e7d928",
         "beats": [
           {
             "mood": "announce",
-            "text": "信号山。 <short pause> 第1集。"
+            "text": "门缝里的警号。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4513,7 +4513,7 @@
     },
     {
       "id": "season-095-the-night-index",
-      "title": "纸冠暴动",
+      "title": "镜子里的陌生人",
       "genre": "Sci-Fi",
       "language": "Chinese",
       "synopsis": "来自港口的信号迟到了好几年，开始改写每一个听见它的人。",
@@ -4527,11 +4527,11 @@
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "ed514fe3505c00c8",
+        "hash": "ee2000f3a827b7cd",
         "beats": [
           {
             "mood": "announce",
-            "text": "纸冠暴动。 <short pause> 第1集。"
+            "text": "镜子里的陌生人。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4562,7 +4562,7 @@
     },
     {
       "id": "season-096-gold-circuit",
-      "title": "缓慢的出口",
+      "title": "与我同谋",
       "genre": "Historical",
       "language": "Chinese",
       "synopsis": "旧城区里，一场被禁止的结盟可能在本季结束前改变一个王朝。",
@@ -4576,11 +4576,11 @@
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "3b6aa5c1968d6b2e",
+        "hash": "d1fea2c63a470e82",
         "beats": [
           {
             "mood": "announce",
-            "text": "缓慢的出口。 <short pause> 第1集。"
+            "text": "与我同谋。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4611,7 +4611,7 @@
     },
     {
       "id": "season-097-raincheck-empire",
-      "title": "铜色地平线",
+      "title": "母亲的来信",
       "genre": "Drama",
       "language": "Chinese",
       "synopsis": "北线的一家人必须在真相和他们靠沉默建起的生活之间做出选择。",
@@ -4625,11 +4625,11 @@
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "521c9a63c15c8fc8",
+        "hash": "a260b33379d1ba5f",
         "beats": [
           {
             "mood": "announce",
-            "text": "铜色地平线。 <short pause> 第1集。"
+            "text": "母亲的来信。 <short pause> 第1集。"
           },
           {
             "mood": "warm",
@@ -4660,7 +4660,7 @@
     },
     {
       "id": "season-098-the-hidden-platform",
-      "title": "午夜笔录",
+      "title": "刻着我们名字的城",
       "genre": "Adventure",
       "language": "Chinese",
       "synopsis": "一张未完成的地图把一队人带出玻璃区，走进本不该存在的地方。",
@@ -4674,11 +4674,11 @@
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "353777b3febf4ae5",
+        "hash": "82c85f855df5ea2e",
         "beats": [
           {
             "mood": "announce",
-            "text": "午夜笔录。 <short pause> 第1集。"
+            "text": "刻着我们名字的城。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4709,7 +4709,7 @@
     },
     {
       "id": "season-099-ember-witness",
-      "title": "盐水王冠",
+      "title": "今晚，轮到你还了",
       "genre": "Crime",
       "language": "Chinese",
       "synopsis": "夜市里一桩干净的活计出了差错，所有欠下的人情同时到期。",
@@ -4723,11 +4723,11 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "235ad9c74f11b60c",
+        "hash": "e6c628a2cf271c19",
         "beats": [
           {
             "mood": "announce",
-            "text": "盐水王冠。 <short pause> 第1集。"
+            "text": "今晚，轮到你还了。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4758,7 +4758,7 @@
     },
     {
       "id": "season-100-last-light-radio",
-      "title": "隐藏音轨",
+      "title": "亡者的字条",
       "genre": "Supernatural",
       "language": "Chinese",
       "synopsis": "河站的亡者开始留下字条，活着的人必须决定该相信谁。",
@@ -4772,11 +4772,11 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "34d79b1f35134c5c",
+        "hash": "8236cb2784b96817",
         "beats": [
           {
             "mood": "announce",
-            "text": "隐藏音轨。 <short pause> 第1集。"
+            "text": "亡者的字条。 <short pause> 第1集。"
           },
           {
             "mood": "mysterious",
@@ -4801,6 +4801,926 @@
           {
             "mood": "dramatic",
             "text": "今夜，小月收到了第三张字条。落款，是她自己的名字。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-101-the-hollow-hour",
+      "title": "The Hollow Hour",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "Every clock in Marrow Creek stops at 3:17 a.m. — and every night, someone new is missing by dawn.",
+      "episode_count": 128,
+      "voices": {
+        "edge": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "-12%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "fd501e8b696f676a",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Hollow Hour. <long pause> Episode 1."
+          },
+          {
+            "mood": "ominous",
+            "text": "In Marrow Creek, every clock stops at exactly three seventeen in the morning. Every single one."
+          },
+          {
+            "mood": "somber",
+            "text": "By dawn, someone is always gone. No struggle. No footprints. Just an empty bed, still warm."
+          },
+          {
+            "mood": "whisper",
+            "text": "Deputy Cole has started sleeping with his watch pressed against his ear, listening to it tick."
+          },
+          {
+            "mood": "tense",
+            "text": "Tonight, at three sixteen, the ticking slows. <breath> Then something knocks on his door. Three times."
+          },
+          {
+            "mood": "ominous",
+            "text": "And a voice he buried eleven years ago whispers through the wood... \"Daddy, it's time to come home.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-102-room-below-nine",
+      "title": "Room Below Nine",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "A night clerk takes the hotel elevator to a floor that was sealed forty years ago — and something follows her back up.",
+      "episode_count": 117,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-RyanNeural",
+          "rate": "-10%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "9df1de3241340029",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Room Below Nine. <long pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The Albright Hotel has nine floors. Everyone knows that. The elevator only has nine buttons."
+          },
+          {
+            "mood": "tense",
+            "text": "So when June, the night clerk, feels the car sink past the lobby at two in the morning, she freezes."
+          },
+          {
+            "mood": "whisper",
+            "text": "The doors open onto a hallway of peeling red wallpaper... and one door, marked Room Zero."
+          },
+          {
+            "mood": "ominous",
+            "text": "Behind it, a phone is ringing. The same ring as the front desk. <short pause> It's ringing for her."
+          },
+          {
+            "mood": "urgent",
+            "text": "She runs back and jams the button. <gasp> The doors close — but the elevator's weight limit alarm begins to wail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-103-the-lullaby-tape",
+      "title": "The Lullaby Tape",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "A babysitter finds an old cassette of a lullaby, sung by the child's mother — who died before he was born.",
+      "episode_count": 134,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-SoniaNeural",
+          "rate": "-12%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "b2cac934575efb7b",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Lullaby Tape. <long pause> Episode 1."
+          },
+          {
+            "mood": "tender",
+            "text": "Little Oliver won't sleep unless Nadia plays the old cassette from the drawer. A woman, humming softly."
+          },
+          {
+            "mood": "mysterious",
+            "text": "His father goes pale when he hears it. \"That's my wife,\" he says. \"She died giving birth to him.\""
+          },
+          {
+            "mood": "somber",
+            "text": "So Nadia hides the tape. That night, the house is perfectly, terribly quiet."
+          },
+          {
+            "mood": "whisper",
+            "text": "Until the baby monitor crackles... and the humming starts again. Closer. Inside the nursery."
+          },
+          {
+            "mood": "ominous",
+            "text": "<breath> On the screen, Oliver is sitting up in his crib, smiling at the corner. Smiling at someone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-104-mirror-debt",
+      "title": "Mirror Debt",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "Rent is cheap in the flat with covered mirrors. The landlord has one rule: never uncover them after dark.",
+      "episode_count": 122,
+      "voices": {
+        "edge": {
+          "voice": "en-US-RogerNeural",
+          "rate": "-10%",
+          "pitch": "-9Hz"
+        },
+        "gemini": "Enceladus"
+      },
+      "episode1": {
+        "hash": "15519dd7adb44f60",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Mirror Debt. <long pause> Episode 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "The flat on Greyward Lane is half the usual rent. Every mirror is covered in black cloth."
+          },
+          {
+            "mood": "ominous",
+            "text": "The landlord has one rule: \"Never uncover them after dark. They're still paying off what they owe.\""
+          },
+          {
+            "mood": "tense",
+            "text": "For three weeks, Sam obeys. Then, brushing his teeth at midnight, he hears tapping behind the cloth."
+          },
+          {
+            "mood": "whisper",
+            "text": "Soft. Patient. Then his own voice, from the other side: \"Let me out, and I will let you keep your face.\""
+          },
+          {
+            "mood": "dramatic",
+            "text": "<gasp> The cloth slips an inch. And the reflection behind it isn't copying him anymore."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-105-static-choir",
+      "title": "The Drowned Choir",
+      "genre": "Horror",
+      "language": "English",
+      "synopsis": "A late-night radio host starts receiving calls from a village that drowned beneath the reservoir in 1962.",
+      "episode_count": 141,
+      "voices": {
+        "edge": {
+          "voice": "en-US-AvaNeural",
+          "rate": "-14%",
+          "pitch": "-7Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "0238a1715a9e0740",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Drowned Choir. <long pause> Episode 1."
+          },
+          {
+            "mood": "somber",
+            "text": "In 1962, the valley village of Elden was flooded to build a reservoir. Two hundred homes, gone under the water."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Now Ray hosts the graveyard shift at a tiny radio station on the shore. Nobody calls. Nobody ever calls."
+          },
+          {
+            "mood": "tense",
+            "text": "Until tonight. The line lights up, and through the static, a child asks him to play the church song."
+          },
+          {
+            "mood": "whisper",
+            "text": "Then another call. And another. Dozens of voices, wet and bubbling, all singing the same hymn."
+          },
+          {
+            "mood": "ominous",
+            "text": "<breath> Outside the window, the reservoir is rising. And the old church bell is ringing beneath the water."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-106-ang-huling-lamay",
+      "title": "Ang Huling Lamay",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Sa lamay ni Lolo Isko, may isang bisitang walang nakakakilala — at bawat gabi, may nawawalang isa sa pamilya.",
+      "episode_count": 126,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-12%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "2d8c1874d3e29fa4",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ang Huling Lamay. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Tatlong gabi nang nakaburol si Lolo Isko. Tahimik ang lahat, maliban sa kaluskos ng mga baraha."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa sulok, may isang matandang babaeng nakaitim. Walang nakakakilala sa kanya. Walang nakakita kung paano siya pumasok."
+          },
+          {
+            "mood": "tense",
+            "text": "Kinaumagahan, nawawala si Tita Celia. Ang naiwan lang ay ang tsinelas niya, sa tabi ng kabaong."
+          },
+          {
+            "mood": "whisper",
+            "text": "Sa ikalawang gabi, nandoon ulit ang babae. Nakangiti. Binibilang ang mga bisita gamit ang daliri."
+          },
+          {
+            "mood": "ominous",
+            "text": "<breath> At nang tumapat ang daliri niya kay Ana, bumulong siya: \"Ikaw ang susunod na sasama sa kanya.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-107-kampana-ng-hatinggabi",
+      "title": "Kampana ng Hatinggabi",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Matagal nang walang kampana ang lumang kapilya. Pero tuwing hatinggabi, may tumutunog pa rin.",
+      "episode_count": 119,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-12%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Achernar"
+      },
+      "episode1": {
+        "hash": "188ef482dbbd6134",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Kampana ng Hatinggabi. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Limampung taon nang walang kampana ang lumang kapilya sa San Roque. Ninakaw daw, noong panahon ng digmaan."
+          },
+          {
+            "mood": "ominous",
+            "text": "Pero tuwing hatinggabi, may kumakalembang pa rin. Mabagal. Malalim. Labindalawang beses."
+          },
+          {
+            "mood": "tense",
+            "text": "Nagpasya si Marco na umakyat sa kampanaryo, dala ang flashlight at ang cellphone niyang nagre-record."
+          },
+          {
+            "mood": "whisper",
+            "text": "Sa itaas, walang kampana. Lubid lang na nakabitin... at gumagalaw, kahit walang hangin."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<gasp> Nang tingnan niya ang video, may nakita siyang batang nakasabit sa dulo ng lubid. Nakatingin sa kanya."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-108-ang-manika-ni-lola",
+      "title": "Ang Manika ni Lola",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Isang lumang manika ang naiwan sa aparador ni Lola. Ngayon, gabi-gabi itong lumilipat ng puwesto.",
+      "episode_count": 132,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-14%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "7e6dbc20d6dc77c9",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ang Manika ni Lola. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "tender",
+            "text": "Pagkamatay ni Lola Pacing, ang tanging iniwan niya kay Lira ay isang lumang manika, nakabalot sa puting panyo."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Inilagay ito ni Lira sa aparador. Kinaumagahan, nasa tabi na ito ng kama niya."
+          },
+          {
+            "mood": "tense",
+            "text": "Ibinalik niya. Ikinandado pa ang aparador. Pero gabi-gabi, palapit nang palapit ang manika."
+          },
+          {
+            "mood": "whisper",
+            "text": "Ngayong gabi, nagising siya sa mahinang himig. Ang paboritong kanta ni Lola... galing sa loob ng kumot niya."
+          },
+          {
+            "mood": "ominous",
+            "text": "<breath> Nakahiga ang manika sa unan niya. At ang mga mata nitong salamin ay basa, na parang umiiyak."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-109-tiktik-sa-bubong",
+      "title": "Tiktik sa Bubong",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Sa probinsya ng San Lucio, may naririnig na tiktik sa bubong ng buntis na si Maya — palakas nang palakas.",
+      "episode_count": 138,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-10%",
+          "pitch": "-10Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "20c92da29cf8cfd8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Tiktik sa Bubong. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Pitong buwan nang buntis si Maya nang lumipat sila sa bahay ng biyenan niya sa San Lucio."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sa unang gabi, may narinig siya sa bubong. Tik. Tik. Tik. Mahina, parang malayo."
+          },
+          {
+            "mood": "tense",
+            "text": "\"Kapag mahina ang tunog,\" sabi ng matandang kapitbahay, \"ibig sabihin, nandiyan na siya. Malapit na malapit.\""
+          },
+          {
+            "mood": "whisper",
+            "text": "Ngayong gabi, wala na ang tunog. Tahimik ang buong bahay. Masyadong tahimik."
+          },
+          {
+            "mood": "ominous",
+            "text": "<gasp> Hanggang may maramdaman si Maya na malamig na hininga sa kanyang tiyan. Galing sa ilalim ng kama."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-110-ang-puting-balete",
+      "title": "Ang Puting Balete",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Isang taxi driver ang nagsakay ng babaeng nakaputi sa tapat ng balete. Hindi na siya nakauwi nang pareho.",
+      "episode_count": 124,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-14%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Algieba"
+      },
+      "episode1": {
+        "hash": "e55dd1c7a3f048ea",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ang Puting Balete. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Alas-dos ng madaling-araw. Pauwi na si Mang Ruben nang may pumara sa tapat ng malaking puno ng balete."
+          },
+          {
+            "mood": "tense",
+            "text": "Isang babaeng nakaputi. Mahaba ang buhok, nakayuko. \"Sa sementeryo po,\" mahinang sabi niya."
+          },
+          {
+            "mood": "whisper",
+            "text": "Sa salamin, hindi niya makita ang mukha ng babae. Pero naaamoy niya ang bulaklak ng patay."
+          },
+          {
+            "mood": "ominous",
+            "text": "Pagdating sa sementeryo, wala na ang babae sa likod. Naiwan lang ang bayad: isang lumang barya mula 1953."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<breath> Kinabukasan, sa diyaryo, nakita ni Mang Ruben ang litrato ng babae. Siya pala ang pasaherong namatay sa taxi niya... noong isang taon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-111-the-quiet-witness",
+      "title": "The Quiet Witness",
+      "genre": "Crime",
+      "language": "English",
+      "synopsis": "The only witness to a downtown murder is a nine-year-old girl — and she swears the killer wore her father's police badge.",
+      "episode_count": 126,
+      "voices": {
+        "edge": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-6%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "c796698052d442be",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "The Quiet Witness. <short pause> Episode 1."
+          },
+          {
+            "mood": "somber",
+            "text": "A councilman lies dead in a parking garage downtown. No cameras. No prints. One witness."
+          },
+          {
+            "mood": "tender",
+            "text": "Her name is Lily. She is nine years old, and she has not said a word in three days."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Detective Ana Reyes sits with her for hours, sharing crayons, saying nothing. Waiting."
+          },
+          {
+            "mood": "whisper",
+            "text": "Finally, Lily draws a man in a dark coat. On his chest, a shining silver badge. Number 4417."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<breath> Ana knows that number. It belongs to Lily's father. And he is standing right outside the door."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-112-blackout-job",
+      "title": "Blackout Job",
+      "genre": "Crime",
+      "language": "English",
+      "synopsis": "A crew robs a bank during a citywide blackout, only to find the vault holds evidence, not cash.",
+      "episode_count": 118,
+      "voices": {
+        "edge": {
+          "voice": "en-GB-ThomasNeural",
+          "rate": "-4%",
+          "pitch": "-5Hz"
+        },
+        "gemini": "Gacrux"
+      },
+      "episode1": {
+        "hash": "80cd8066adef8fdf",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Blackout Job. <short pause> Episode 1."
+          },
+          {
+            "mood": "tense",
+            "text": "At nine forty-two p.m., the whole city goes dark. Exactly as Marcus planned it."
+          },
+          {
+            "mood": "urgent",
+            "text": "Four minutes to cross the lobby. Six to crack the vault. Two to vanish into the rain."
+          },
+          {
+            "mood": "excited",
+            "text": "The lock gives way with a soft click. <gasp> The crew grins. The job of a lifetime."
+          },
+          {
+            "mood": "mysterious",
+            "text": "But inside, there is no cash. Just rows of boxes, each one labeled with a judge, a senator, a police chief."
+          },
+          {
+            "mood": "ominous",
+            "text": "Then the emergency lights flicker on. And someone has already rewired the exits to lock from outside."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-113-dead-drop-avenue",
+      "title": "Dead Drop Avenue",
+      "genre": "Crime",
+      "language": "English",
+      "synopsis": "A courier opens the one package she was told never to open: a list of dirty cops, with her brother's name on top.",
+      "episode_count": 133,
+      "voices": {
+        "edge": {
+          "voice": "en-US-MichelleNeural",
+          "rate": "-6%",
+          "pitch": "-4Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "e325c12db59332ae",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Dead Drop Avenue. <short pause> Episode 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Rule one for a courier: never ask what you carry. Tess has followed that rule for six years."
+          },
+          {
+            "mood": "tense",
+            "text": "Tonight the drop goes wrong. The contact never shows, and a black sedan circles the block twice."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Hiding in a laundromat, she breaks rule one. Inside the envelope, a list of names. Every one, a cop on the take."
+          },
+          {
+            "mood": "somber",
+            "text": "<sigh> The first name is written in red ink. Officer Daniel Cruz. Her little brother."
+          },
+          {
+            "mood": "urgent",
+            "text": "Her phone buzzes. A text from Danny: \"Wherever you are, Tess... run. They know you opened it.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-114-ang-ikatlong-bala",
+      "title": "Ang Ikatlong Bala",
+      "genre": "Crime",
+      "language": "Tagalog",
+      "synopsis": "Dalawang putok ang narinig ng buong barangay. Pero tatlong bala ang nakuha sa katawan ng biktima.",
+      "episode_count": 121,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-6%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Orus"
+      },
+      "episode1": {
+        "hash": "28fbd659f5c34ec4",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ang Ikatlong Bala. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Alas-onse ng gabi. Dalawang putok ang gumising sa buong Barangay San Isidro."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Patay ang kagawad sa tapat ng sari-sari store. Walang nakakita. Walang gustong magsalita."
+          },
+          {
+            "mood": "tense",
+            "text": "Pero sa autopsy, nagulat si Inspector Delos Santos. Tatlong bala ang nasa katawan ng biktima."
+          },
+          {
+            "mood": "whisper",
+            "text": "Ang ikatlong bala ay galing sa ibang baril. Isang baril na pag-aari lang ng mga pulis."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<breath> At nang ipa-ballistics niya ito, tumugma ang bala sa sarili niyang service pistol."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-115-lihim-ng-divisoria",
+      "title": "Lihim ng Divisoria",
+      "genre": "Crime",
+      "language": "Tagalog",
+      "synopsis": "Isang tindera sa Divisoria ang nakasaksi ng pagdukot — at ang mga dumukot ay nakasuot ng uniporme ng pulis.",
+      "episode_count": 129,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-6%",
+          "pitch": "-3Hz"
+        },
+        "gemini": "Iapetus"
+      },
+      "episode1": {
+        "hash": "f38d189ba50b47e8",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Lihim ng Divisoria. <short pause> Kabanata 1."
+          },
+          {
+            "mood": "warm",
+            "text": "Dalawampung taon nang nagtitinda si Aling Rosa ng tela sa Divisoria. Kilala niya ang bawat eskinita."
+          },
+          {
+            "mood": "tense",
+            "text": "Isang hapon, may batang babaeng hinila papasok sa isang puting van. Mabilis. Tahimik."
+          },
+          {
+            "mood": "urgent",
+            "text": "Tumakbo si Rosa para tumawag ng pulis. <gasp> Pero natigilan siya."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Ang mga lalaking dumukot sa bata ay nakasuot ng uniporme ng pulis. At nakita nila siya."
+          },
+          {
+            "mood": "ominous",
+            "text": "Kinagabihan, may kumatok sa pinto niya. \"Aling Rosa,\" sabi ng boses, \"may gusto lang po kaming itanong.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-116-baliktad-ang-repleksyon",
+      "title": "Baliktad ang Repleksyon Mo",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Sa Baryo Malinao, walang aso at lahat nagkakandado pagsapit ng alas-sais. Mabait ang kapitan — pero baliktad ang repleksyon sa mga mata niya.",
+      "episode_count": 128,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-12%",
+          "pitch": "-10Hz"
+        },
+        "gemini": "Charon"
+      },
+      "episode1": {
+        "hash": "c5faef7d3b467fd0",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Baliktad ang Repleksyon Mo. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Bagong nurse si Ben sa Baryo Malinao. Tahimik ang lugar. Masyadong tahimik. Walang kahit isang aso."
+          },
+          {
+            "mood": "tense",
+            "text": "Pagsapit ng alas-sais, sabay-sabay na nagsasara ang mga bintana. Kumakalampag ang mga kandado sa buong baryo."
+          },
+          {
+            "mood": "warm",
+            "text": "Tanging si Kapitan Delfin lang ang mabait sa kanya. Inimbitahan pa siyang maghapunan. \"Kumain ka, iho. Sariwa ang karne.\""
+          },
+          {
+            "mood": "whisper",
+            "text": "Habang nagpapasalamat si Ben, napatitig siya sa mga mata ng kapitan. <breath> Nandoon ang repleksyon niya... nakabaligtad."
+          },
+          {
+            "mood": "ominous",
+            "text": "Kinaumagahan, may bukas na hukay sa sementeryo. Bago pa ang lupa. At wala nang laman ang kabaong."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Ngayong gabi, may kumakatok sa pinto ng klinika. Boses ng kapitan, malambing. \"Ben... may natira pa akong ulam para sa'yo.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-117-nasaan-ang-kalahati-ko",
+      "title": "Nasaan ang Kalahati Ko?",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Hatinggabi nang makita ni Joanna ang kalahating katawan na nakatayo sa kusina ng boarding house. At may kumakatok na sa bintana.",
+      "episode_count": 116,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-12%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Despina"
+      },
+      "episode1": {
+        "hash": "23cb35c3f97525ed",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Nasaan ang Kalahati Ko?. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Mura ang upa sa boarding house ni Aling Tessa. May isang patakaran lang: bawal bumaba sa kusina pagkalipas ng hatinggabi."
+          },
+          {
+            "mood": "tense",
+            "text": "Pero nauhaw si Joanna. Dahan-dahan siyang bumaba, nakayapak, hawak ang cellphone na flashlight."
+          },
+          {
+            "mood": "whisper",
+            "text": "Sa tabi ng lababo, may nakatayo. <short pause> Kalahating katawan. Baywang pababa. Nakasuot ng daster ni Aling Tessa."
+          },
+          {
+            "mood": "urgent",
+            "text": "Naalala niya ang kuwento ng lola niya. Kinuha niya ang garapon ng asin at ibinuhos lahat sa hiwa ng katawan."
+          },
+          {
+            "mood": "ominous",
+            "text": "Kumislot ang mga binti. Tapos tumahimik. Sa labas, may malalaking pakpak na pumapagaspas, papalapit nang papalapit."
+          },
+          {
+            "mood": "dramatic",
+            "text": "<gasp> May kumatok sa bintana ng kusina. Mukha ni Aling Tessa, nakalutang, umiiyak. \"Joanna... nasaan ang kalahati ko?\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-118-itim-na-sisiw-ni-lola",
+      "title": "Ang Itim na Sisiw ni Lola",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Naghihingalo na si Lola Ason sa Capiz, pero ayaw niyang mamatay hangga't hindi niya naipapasa kay Nico ang nasa loob ng bibig niya.",
+      "episode_count": 134,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-AngeloNeural",
+          "rate": "-14%",
+          "pitch": "-8Hz"
+        },
+        "gemini": "Sulafat"
+      },
+      "episode1": {
+        "hash": "1d5cb1f1f65e0ba3",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Ang Itim na Sisiw ni Lola. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Pitong araw nang naghihingalo si Lola Ason sa Capiz. Pero ayaw niyang mamatay. Ayaw talaga."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Sabi ng albularyo, may hinihintay siya. Isang kadugo. Isang taong mapagpapasahan."
+          },
+          {
+            "mood": "tense",
+            "text": "Kaya pinauwi si Nico mula Maynila. Pagpasok niya sa kuwarto, biglang dumilat si Lola. Ngumiti. Kumaway."
+          },
+          {
+            "mood": "whisper",
+            "text": "\"Lapit ka, apo... may ibibigay si Lola.\" Bumuka ang bibig niya. At may gumalaw sa loob. Maliit. Itim. Basa."
+          },
+          {
+            "mood": "urgent",
+            "text": "Sumigaw ang tiyahin niya mula sa pinto. \"Nico, huwag! Huwag mong ibubuka ang bibig mo!\""
+          },
+          {
+            "mood": "dramatic",
+            "text": "Pero huli na. Bumagsak si Lola, payapa na. <long pause> At ngayong gabi, naaamoy na ni Nico ang dugo ng buntis sa kabilang bahay."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-119-tumawag-si-nanay-kagabi",
+      "title": "Tumawag si Nanay Kagabi",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Tatlong araw nang patay si Nanay sa Dubai at bukas pa darating ang bangkay niya. Pero kagabi, nag-video call siya — mula sa loob ng bahay nila.",
+      "episode_count": 108,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-10%",
+          "pitch": "-6Hz"
+        },
+        "gemini": "Vindemiatrix"
+      },
+      "episode1": {
+        "hash": "15193d8d50993428",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Tumawag si Nanay Kagabi. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "somber",
+            "text": "Tatlong araw nang patay si Nanay sa Dubai. Bukas pa darating ang bangkay niya sa NAIA. Hindi pa rin makaiyak si Carla."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Alas-tres ng madaling-araw, tumunog ang cellphone. Video call. Pangalan sa screen: Nanay."
+          },
+          {
+            "mood": "tender",
+            "text": "Sinagot niya, nanginginig. Nandoon si Nanay, nakangiti, nakasuot pa ng uniporme. \"Anak, pauwi na ako.\""
+          },
+          {
+            "mood": "tense",
+            "text": "Pero may mali sa background. Hindi iyon Dubai. Kurtina iyon ng sala nila. Ang lumang orasan. Ang litrato ng kasal."
+          },
+          {
+            "mood": "whisper",
+            "text": "Dahan-dahang lumingon si Nanay sa camera. \"Anak, bakit nakakandado ang pinto? <short pause> Buksan mo naman ako.\""
+          },
+          {
+            "mood": "dramatic",
+            "text": "<gasp> Sa ibaba, kumalansing ang doorknob. At mula sa sala, narinig ni Carla ang boses ni Nanay. Hindi sa cellphone. Sa hagdan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "season-120-tatlumpu-t-isa-kami",
+      "title": "Tatlumpu't Isa Kami sa Klase",
+      "genre": "Horror",
+      "language": "Tagalog",
+      "synopsis": "Tatlumpung estudyante ang nasa class record ni Ma'am Liza. Pero tuwing attendance, tatlumpu't isa ang sumasagot ng \"present.\"",
+      "episode_count": 120,
+      "voices": {
+        "edge": {
+          "voice": "fil-PH-BlessicaNeural",
+          "rate": "-14%",
+          "pitch": "-10Hz"
+        },
+        "gemini": "Algenib"
+      },
+      "episode1": {
+        "hash": "488aef0164b528e6",
+        "beats": [
+          {
+            "mood": "announce",
+            "text": "Tatlumpu't Isa Kami sa Klase. <long pause> Kabanata 1."
+          },
+          {
+            "mood": "mysterious",
+            "text": "Unang araw ni Ma'am Liza sa lumang gusali ng San Gabriel High. Room 13, sa dulo ng pasilyo. Ang pinakatahimik na silid."
+          },
+          {
+            "mood": "playful",
+            "text": "Tatlumpu ang estudyante niya. Bibo, maingay, puro biruan. Normal na klase."
+          },
+          {
+            "mood": "tense",
+            "text": "Pero sa attendance, may sumagot pagkatapos ng huling pangalan. Mahina. Malinaw. \"Present po. <short pause> Teresa Dizon.\""
+          },
+          {
+            "mood": "whisper",
+            "text": "Walang Teresa sa class record. Tumahimik ang buong klase. Walang lumingon. Walang gumalaw. Parang alam na nila."
+          },
+          {
+            "mood": "ominous",
+            "text": "Sa library, nakita niya ang lumang yearbook. Teresa Dizon, Room 13. Namatay sa sunog noong 1989, kasama ang buong klase."
+          },
+          {
+            "mood": "dramatic",
+            "text": "Kinabukasan, tatlumpu't dalawa na ang sumagot ng \"present.\" <long pause> At ang bagong boses... boses na ni Ma'am Liza."
           }
         ]
       }

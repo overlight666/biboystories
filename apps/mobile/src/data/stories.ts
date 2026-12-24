@@ -20,6 +20,8 @@ export type Story = {
   synopsis: string;
   format: StoryFormat;
   featuredForVideo: boolean;
+  /** Day the story was added (YYYY-MM-DD); stories added recently appear under "New" on Home. */
+  addedOn?: string;
 };
 
 /**
@@ -29,7 +31,7 @@ export type Story = {
 const ORIGINAL_STORIES: Story[] = [
   {
     id: 'season-heir-contract',
-    title: "The Heir's Contract",
+    title: "One Ring, No Feelings",
     genre: 'Billionaire Romance',
     language: 'English',
     episodeCount: 112,
@@ -40,7 +42,7 @@ const ORIGINAL_STORIES: Story[] = [
   },
   {
     id: 'season-glass-crown',
-    title: 'Glass Crown',
+    title: "He Doesn't Remember Me",
     genre: 'Revenge',
     language: 'English',
     episodeCount: 128,
@@ -51,7 +53,7 @@ const ORIGINAL_STORIES: Story[] = [
   },
   {
     id: 'season-night-ledger',
-    title: 'The Night Ledger',
+    title: "The Ledger Knows Your Name",
     genre: 'Horror/Thriller',
     language: 'English',
     episodeCount: 141,
@@ -62,7 +64,7 @@ const ORIGINAL_STORIES: Story[] = [
   },
   {
     id: 'season-ember-court',
-    title: 'Ember Court',
+    title: "The Star That Steals Memories",
     genre: 'Fantasy',
     language: 'English',
     episodeCount: 119,

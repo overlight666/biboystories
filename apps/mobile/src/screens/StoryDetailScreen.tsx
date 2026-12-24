@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/components/AdBanner';
 import { ButtonLabel } from '@/components/ButtonLabel';
+import { StoryBanner } from '@/components/StoryBanner';
 import { VideoVersionBadge } from '@/components/VideoVersionBadge';
 import { useAudioPlayerSession } from '@/context/AudioPlayerContext';
 import { useRemoteNarrations } from '@/context/NarrationsContext';
@@ -37,6 +38,10 @@ export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: spacing.xxl + miniInset }]}>
+        <AdBanner />
+        <View style={styles.posterWrap}>
+          <StoryBanner story={story} showTitle={false} style={styles.poster} />
+        </View>
         <View style={styles.card}>
           <Text style={styles.format}>Audio story · {story.language}</Text>
           <Text style={styles.title}>{story.title}</Text>
@@ -69,7 +74,6 @@ export function StoryDetailScreen({ storyId }: StoryDetailScreenProps) {
           </Pressable>
           <VideoVersionBadge storyId={story.id} genre={story.genre} />
         </View>
-        <AdBanner />
       </ScrollView>
     </SafeAreaView>
   );
@@ -83,6 +87,20 @@ const styles = StyleSheet.create({
   content: {
     padding: spacing.lg,
     gap: spacing.lg,
+  },
+  posterWrap: {
+    alignSelf: 'center',
+    borderRadius: radii.lg,
+    shadowColor: '#000',
+    shadowOpacity: 0.5,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 10,
+  },
+  poster: {
+    width: 220,
+    aspectRatio: 2 / 3,
+    borderRadius: radii.lg,
   },
   card: {
     backgroundColor: colors.surface,

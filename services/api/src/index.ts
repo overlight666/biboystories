@@ -3,14 +3,19 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { catalogStories, getCatalogStory, loadCatalog } from './catalog.js';
 import {
   closeStore,
+  getBannerImage,
   getDemand,
   getEpisodeAudio,
   getNarrationAudio,
   getWaitlistByDevice,
+  hotStories,
+  listBanners,
+  listGeneratedStories,
   listEpisodes,
   listNarrations,
   persistenceMode,
   raiseDemand,
+  recordPlay,
   unsubscribeWaitlist,
   upsertWaitlist,
 } from './store.js';
@@ -24,6 +29,8 @@ import { loadGeneratedStories, nudgeEpisodeWorker, startWorkers, workerStatus } 
 
 /** Listeners can queue at most this many episodes beyond the newest one already generated. */
 const MAX_EPISODES_AHEAD = 3;
+/** The "Hot" row ranks stories by distinct listeners over this many days. */
+const HOT_WINDOW_DAYS = 7;
 
 const PORT = Number.parseInt(process.env.PORT ?? '3000', 10);
 const CORS_ORIGIN = process.env.CORS_ORIGIN ?? '*';
@@ -233,7 +240,7 @@ const server = createServer(async (req, res) => {
 
     if (method === 'GET' && url.pathname === '/stories') {
       // Stories created by the scheduler; bundled ones already ship in the app.
-      const generated = catalogStories().slice(bundledStoryCount);
+      const generated = await listGeneratedStories();
       sendJson(res, 200, {
         stories: generated.map((story) => ({
           id: story.id,
@@ -242,8 +249,58 @@ const server = createServer(async (req, res) => {
           language: story.language,
           synopsis: story.synopsis,
           episode_count: story.episode_count,
+          created_at: story.created_at,
         })),
       });
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/stories/hot') {
+      const rows = await hotStories(HOT_WINDOW_DAYS, 30);
+      sendJson(res, 200, { window_days: HOT_WINDOW_DAYS, stories: rows });
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/stories/banners') {
+      const banners = await listBanners();
+      sendJson(res, 200, {
+        banners: banners.map((banner) => ({
+          story_id: banner.story_id,
+          image_path: `/stories/${encodeURIComponent(banner.story_id)}/banner.jpg?v=${banner.version}`,
+        })),
+      });
+      return;
+    }
+
+    const bannerMatch = /^\/stories\/([^/]+)\/banner\.jpg$/.exec(url.pathname);
+    if ((method === 'GET' || method === 'HEAD') && bannerMatch) {
+      const banner = await getBannerImage(decodeURIComponent(bannerMatch[1]!));
+      if (!banner) {
+        sendJson(res, 404, { error: 'not_found' });
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': banner.mime_type,
+        'Content-Length': banner.image.length,
+        // URLs carry the banner version, so a given URL's bytes never change.
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        ...corsHeaders(),
+      });
+      res.end(method === 'HEAD' ? undefined : banner.image);
+      return;
+    }
+
+    const playMatch = /^\/stories\/([^/]+)\/plays$/.exec(url.pathname);
+    if (method === 'POST' && playMatch) {
+      const storyId = decodeURIComponent(playMatch[1]!);
+      const episode = Number(asRecord(await readJson(req)).episode);
+      const story = getCatalogStory(storyId);
+      if (!story || !Number.isInteger(episode) || episode < 1 || episode > story.episode_count) {
+        sendJson(res, 400, { error: 'unknown story or episode' });
+        return;
+      }
+      await recordPlay(storyId, episode, deviceIdFrom(req, url));
+      sendJson(res, 202, { ok: true });
       return;
     }
 
@@ -351,7 +408,6 @@ const server = createServer(async (req, res) => {
 });
 
 await loadCatalog();
-const bundledStoryCount = catalogStories().length;
 await loadGeneratedStories().catch((error: unknown) => {
   console.error('could not load generated stories', error);
 });

@@ -1,13 +1,19 @@
 import { catalogStories, edgeVoiceName, getCatalogStory, registerStory, type Beat, type CatalogStory } from './catalog.js';
+import { BANNER_MODEL, BANNER_PROVIDER, generateBanner, ImageBillingRequiredError } from './bannerGenerator.js';
 import { writeEpisode } from './episodeWriter.js';
 import { createStory } from './storyCreator.js';
 import {
+  bannersCreatedToday,
   episodeCounts,
+  getDemand,
   getPriorEpisodes,
   getSchedulerState,
+  hotStories,
+  listBanners,
   listGeneratedStories,
   persistenceMode,
   raiseDemand,
+  saveBanner,
   saveEpisode,
   saveGeneratedStory,
   saveNarration,
@@ -26,17 +32,32 @@ import { DailyQuotaError, renderWithEdge } from './voices.js';
  * - Daily scheduler: once a day, queues every remaining episode of one
  *   incomplete story; when all stories are complete, creates a new story and
  *   queues all of its episodes.
+ * - Banner worker: generates key art for up to BANNERS_PER_DAY stories per
+ *   calendar day with Gemini's image model, most-listened stories first.
  */
 
 const EPISODE_LOCK_ID = 7_301_997;
 const SCHEDULER_LOCK_ID = 7_301_998;
 const SCHEDULER_JOB = 'daily-story-completion';
+const BANNER_LOCK_ID = 7_301_999;
+/** Story banners generated per calendar day (SCHEDULER_TIMEZONE); 0 turns the banner worker off. */
+const BANNERS_PER_DAY = Math.max(0, Math.floor(Number(process.env.BANNERS_PER_DAY ?? 5) || 0));
+const BANNER_CHECK_MS = 60 * 60_000;
 /** The scheduler checks hourly; it starts at most one story per calendar day (SCHEDULER_TIMEZONE). */
 const SCHEDULER_CHECK_MS = 60 * 60_000;
 const SCHEDULER_TIMEZONE = process.env.SCHEDULER_TIMEZONE ?? 'Asia/Manila';
 /** Days between new stories once every story is complete; 0 turns the story creator off. */
 const NEW_STORY_INTERVAL_DAYS = Math.max(0, Math.floor(Number(process.env.NEW_STORY_INTERVAL_DAYS ?? 1) || 0));
 const DAY_MS = 24 * 60 * 60_000;
+/**
+ * Genres whose stories are all completed right away instead of one story per day
+ * (comma-separated, matched case-insensitively against the genre, e.g. "Horror"
+ * also covers "Horror/Thriller"). Empty turns this off.
+ */
+const COMPLETE_GENRES = (process.env.COMPLETE_GENRES ?? 'Horror')
+  .split(',')
+  .map((genre) => genre.trim().toLowerCase())
+  .filter(Boolean);
 const EPISODE_INTERVAL_MS = Number(process.env.EPISODE_WORKER_INTERVAL_SECONDS ?? 15) * 1000;
 /** Episodes written per episode-worker tick, so one busy story can't starve the others for long. */
 const EPISODES_PER_TICK = 6;
@@ -45,9 +66,15 @@ const errorText = (error: unknown) => (error instanceof Error ? error.message : 
 const state = {
   episodeRunning: false,
   schedulerRunning: false,
+  bannerRunning: false,
+  bannerPausedUntil: null as Date | null,
+  bannersToday: 0,
+  bannersReady: 0,
+  bannersComplete: false,
   writerPausedUntil: null as Date | null,
   scheduledStoryId: null as string | null,
   nextStoryOn: null as string | null,
+  priorityEpisodesLeft: 0,
   lastError: null as string | null,
 };
 
@@ -170,6 +197,7 @@ async function createAndSaveStory(generatedIds: Set<string>): Promise<CatalogSto
     subtitles: rendered.subtitles,
   });
   registerStory(story);
+  startBannerWorker(5_000);
   console.log(`scheduler: created new story ${story.id} "${story.title}" (${story.language}, ${story.genre})`);
   return story;
 }
@@ -186,6 +214,23 @@ async function schedulerTick(): Promise<void> {
       const complete = (story: CatalogStory) => (counts.get(story.id) ?? 0) >= story.episode_count - 1;
       const saved = await getSchedulerState(SCHEDULER_JOB);
       state.scheduledStoryId = saved.story_id;
+
+      const priority = catalogStories().filter(
+        (story) => !complete(story) && COMPLETE_GENRES.some((genre) => story.genre.toLowerCase().includes(genre)),
+      );
+      state.priorityEpisodesLeft = priority.reduce(
+        (sum, story) => sum + story.episode_count - 1 - (counts.get(story.id) ?? 0),
+        0,
+      );
+      for (const story of priority) {
+        if ((await getDemand(story.id)) < story.episode_count) {
+          await raiseDemand(story.id, story.episode_count);
+          console.log(`scheduler: completing ${story.genre} story ${story.id}`);
+        }
+      }
+      if (priority.length > 0) {
+        nudgeEpisodeWorker();
+      }
 
       const current = saved.story_id ? getCatalogStory(saved.story_id) : undefined;
       if (current && !complete(current)) {
@@ -233,6 +278,90 @@ async function schedulerTick(): Promise<void> {
   }
 }
 
+// ---- Banner worker ----------------------------------------------------------
+
+let bannerTimer: NodeJS.Timeout | null = null;
+
+/** Checks hourly for stories without a banner; stops itself once every story has one. */
+function startBannerWorker(delayMs: number): void {
+  if (BANNERS_PER_DAY === 0 || bannerTimer) {
+    return;
+  }
+  state.bannersComplete = false;
+  setTimeout(() => void bannerTick(), delayMs).unref();
+  bannerTimer = setInterval(() => void bannerTick(), BANNER_CHECK_MS);
+  bannerTimer.unref();
+}
+
+function stopBannerWorker(): void {
+  if (bannerTimer) {
+    clearInterval(bannerTimer);
+    bannerTimer = null;
+  }
+  if (!state.bannersComplete) {
+    console.log('banner worker: every story has a banner; stopping until a new story is created');
+  }
+  state.bannersComplete = true;
+}
+
+async function bannerTick(): Promise<void> {
+  if (BANNERS_PER_DAY === 0 || state.bannerRunning || (state.bannerPausedUntil && state.bannerPausedUntil > new Date())) {
+    return;
+  }
+  state.bannerRunning = true;
+  try {
+    await withAdvisoryLock(BANNER_LOCK_ID, async () => {
+      const done = new Set((await listBanners()).map((banner) => banner.story_id));
+      state.bannersReady = done.size;
+      if (catalogStories().every((story) => done.has(story.id))) {
+        stopBannerWorker();
+        return;
+      }
+      state.bannersToday = await bannersCreatedToday(SCHEDULER_TIMEZONE);
+      if (state.bannersToday >= BANNERS_PER_DAY) {
+        return;
+      }
+      const hot = (await hotStories(30, 200)).map((row) => row.story_id);
+      const stories = catalogStories();
+      const queue = [
+        ...hot.map((id) => stories.find((story) => story.id === id)).filter((story) => story !== undefined),
+        ...stories,
+      ].filter((story, index, all) => !done.has(story.id) && all.findIndex((other) => other.id === story.id) === index);
+
+      let failures = 0;
+      for (const story of queue) {
+        if (state.bannersToday >= BANNERS_PER_DAY || failures >= 2) {
+          return;
+        }
+        try {
+          const banner = await generateBanner(story);
+          await saveBanner(story.id, banner.image, banner.mimeType, BANNER_MODEL);
+          state.bannersToday += 1;
+          state.bannersReady += 1;
+          console.log(`banner worker: drew ${story.id} (${state.bannersToday}/${BANNERS_PER_DAY} today)`);
+        } catch (error) {
+          if (error instanceof DailyQuotaError) {
+            state.bannerPausedUntil = error.retryAt;
+            if (error instanceof ImageBillingRequiredError) {
+              state.lastError = error.message;
+            }
+            console.log(`banner worker: Gemini image quota reached, resuming after ${error.retryAt.toISOString()}`);
+            return;
+          }
+          failures += 1;
+          state.lastError = errorText(error);
+          console.error(`banner worker: ${story.id} failed`, state.lastError);
+        }
+      }
+    });
+  } catch (error) {
+    state.lastError = errorText(error);
+    console.error('banner worker: tick failed', state.lastError);
+  } finally {
+    state.bannerRunning = false;
+  }
+}
+
 // ---- Lifecycle --------------------------------------------------------------
 
 /** Wakes the episode worker right away, e.g. after a listener requests episodes. */
@@ -248,12 +377,21 @@ export function workerStatus() {
     scheduled_story_id: state.scheduledStoryId,
     new_story_interval_days: NEW_STORY_INTERVAL_DAYS,
     next_new_story_on: state.nextStoryOn,
+    complete_genres: COMPLETE_GENRES,
+    priority_episodes_left: state.priorityEpisodesLeft,
+    banners_per_day: BANNERS_PER_DAY,
+    banners_today: state.bannersToday,
+    banners_ready: state.bannersReady,
+    banners_complete: state.bannersComplete,
+    banner_provider: BANNER_PROVIDER,
+    banner_model: BANNER_MODEL,
+    banner_paused_until: state.bannerPausedUntil?.toISOString() ?? null,
     gemini_text_paused_until: state.writerPausedUntil?.toISOString() ?? null,
     last_error: state.lastError,
   };
 }
 
-/** Starts the episode worker and daily scheduler; expects the catalog to be loaded already. */
+/** Starts the episode worker, daily scheduler and banner worker; expects the catalog to be loaded already. */
 export function startWorkers(): void {
   if (!enabled()) {
     console.log('workers: disabled (needs GEMINI_API_KEY and DATABASE_URL)');
@@ -264,4 +402,5 @@ export function startWorkers(): void {
   setInterval(() => void episodeTick(), EPISODE_INTERVAL_MS).unref();
   setTimeout(() => void schedulerTick(), 30_000).unref();
   setInterval(() => void schedulerTick(), SCHEDULER_CHECK_MS).unref();
+  startBannerWorker(60_000);
 }
