@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 
-import { STORY_LANGUAGES, announceBeat, catalogStories, type CatalogStory } from './catalog.js';
+import { STORY_LANGUAGES, catalogStories, type CatalogStory } from './catalog.js';
 import { BEATS_SCHEMA, cleanBeats, scriptRules } from './episodeWriter.js';
 import { generateJson } from './geminiText.js';
 
@@ -108,7 +108,7 @@ export async function createStory(generatedIds: Set<string>): Promise<CatalogSto
     voices: voiceSource.voices,
     episode1: { hash: '', beats: [] },
   };
-  const beats = [announceBeat(story, 1), ...written.beats];
+  const beats = written.beats;
   story.episode1 = { hash: createHash('sha1').update(JSON.stringify(beats)).digest('hex').slice(0, 16), beats };
   return story;
 }

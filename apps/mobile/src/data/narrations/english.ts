@@ -2,7 +2,6 @@ import type { NarrationBeat } from '../narration';
 
 export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
   'season-heir-contract': [
-    { mood: 'announce', text: "One Ring, No Feelings. <short pause> Episode 1." },
     { mood: 'warm', text: "Elena signed the marriage contract with a steady hand. One year, one ring, no feelings." },
     { mood: 'tender', text: "But when Adrian caught her trembling at the altar, he whispered, \"Breathe. I've got you.\"" },
     { mood: 'tense', text: "That same night, his family's board voted to strip him of the company. And they blamed her." },
@@ -10,7 +9,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "Instead, she tore up the exit clause... and declared war on his entire family." },
   ],
   'season-glass-crown': [
-    { mood: 'announce', text: "He Doesn't Remember Me. <short pause> Episode 1." },
     { mood: 'somber', text: 'Five years ago, this city took everything from Mara. Her name, her home, her sister.' },
     { mood: 'mysterious', text: "Tonight, she steps off the midnight train in a borrowed coat and a stranger's face." },
     { mood: 'tense', text: 'At the gala, the man who ruined her raises a glass... and looks right through her.' },
@@ -18,7 +16,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'One episode at a time, she will take back EVERYTHING — starting with his crown.' },
   ],
   'season-night-ledger': [
-    { mood: 'announce', text: "The Ledger Knows Your Name. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'The old pawnshop on Vesper Street keeps a leather ledger no one is ever allowed to read.' },
     { mood: 'tense', text: 'When Theo opens it after closing, he finds every debt in town, written in fresh ink.' },
     { mood: 'whisper', text: 'And beside each name... a witness. Someone who saw. Someone who remembers everything.' },
@@ -26,7 +23,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Behind him, the shop bell rings softly. But the front door is still locked.' },
   ],
   'season-ember-court': [
-    { mood: 'announce', text: "The Star That Steals Memories. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'High above the Ember Court, a star is dying. Only Court Mage Ilyra can hear it weep.' },
     { mood: 'tender', text: "\"Save me,\" it pleads, its light flickering like a candle in the wind." },
     { mood: 'tense', text: 'The price is steep: one memory for every night the star survives.' },
@@ -34,7 +30,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "Then she wakes at dawn... and can't remember the name of the queen she swore to protect." },
   ],
   'season-029-ember-dividend': [
-    { mood: 'announce', text: "The Fire Was No Accident. <short pause> Episode 1." },
     { mood: 'warm', text: 'The Hollis family has kept the city archive for three generations. Quiet. Careful. Proud.' },
     { mood: 'mysterious', text: "Then Nora finds a sealed box in the basement, with her father's handwriting on the lid." },
     { mood: 'tense', text: 'Inside are letters about a fire everyone swore was an accident. It was not.' },
@@ -42,7 +37,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Downstairs, her father calls her name — and for the first time, he sounds afraid.' },
   ],
   'season-030-cold-room-theory': [
-    { mood: 'announce', text: "The Map That Draws Itself. <short pause> Episode 1." },
     { mood: 'excited', text: 'Juno found the map in a cold room, half-finished and still damp with ink!' },
     { mood: 'mysterious', text: 'It showed a road out of the lower wards... toward country no survey has ever marked.' },
     { mood: 'hopeful', text: 'Her crew packed light and left at dawn, chasing the edge of the paper together.' },
@@ -50,7 +44,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'And the next words it wrote, in shaking letters, were a warning: turn BACK now.' },
   ],
   'season-031-laugh-track-city': [
-    { mood: 'announce', text: "Pay Up Before Sunrise. <short pause> Episode 1." },
     { mood: 'playful', text: 'It was supposed to be easy. One crate, one boat, one quiet night in the harbor.' },
     { mood: 'tense', text: "Then the crate was empty, the boat was gone, and Rico's partner wasn't answering." },
     { mood: 'urgent', text: 'By midnight, every favor he ever owed came knocking at his door — all at once.' },
@@ -58,7 +51,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "Then his phone buzzes. A single text from his missing partner: \"Don't trust ANYONE.\"" },
   ],
   'season-032-the-unsent-letter': [
-    { mood: 'announce', text: "Letters From the Dead. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'In the old quarter, notes began appearing on doorsteps at dawn. Folded. Unsigned.' },
     { mood: 'tender', text: "One said only, \"I still keep the porch light on for you.\" Her late husband's words." },
     { mood: 'tense', text: 'Soon the whole quarter was reading letters from the dead — and arguing over them.' },
@@ -66,7 +58,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "This morning, Lena found one with her name... and a date that hasn't happened yet." },
   ],
   'season-033-rogue-cartographer': [
-    { mood: 'announce', text: "The Lady in the Attic. <short pause> Episode 1." },
     { mood: 'warm', text: 'Grandma, Mom, and little Pip share one creaky house beside the north line.' },
     { mood: 'playful', text: "Pip draws maps of everything — the garden, the attic, even the cat's secret routes." },
     { mood: 'mysterious', text: 'But his newest map shows a room upstairs that no one in the family will talk about.' },
@@ -74,7 +65,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'whisper', text: 'Pip points slowly at the ceiling. "The lady up there drew it for me."' },
   ],
   'season-034-palace-of-rain': [
-    { mood: 'announce', text: "Under One Umbrella. <short pause> Episode 1." },
     { mood: 'warm', text: 'In the glass district, the rain makes every lit window glow like a little palace.' },
     { mood: 'playful', text: 'Mina misses the last train again — and so does the shy baker from the corner shop.' },
     { mood: 'tender', text: 'They share an umbrella and a warm bun, and promise to catch the early train together.' },
@@ -82,7 +72,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'hopeful', text: "<breath> But tomorrow morning, maybe, under the rain, she'll finally keep one." },
   ],
   'season-035-static-bloom': [
-    { mood: 'announce', text: "The Package That Hums. <short pause> Episode 1." },
     { mood: 'excited', text: "Kai's job was simple: grab the package, cross the night market, deliver by ten." },
     { mood: 'urgent', text: 'Then three riders in black cut through the noodle stalls — heading straight for him!' },
     { mood: 'tense', text: 'He vaults a fruit cart, slides under a shutter, and the package in his arms starts to hum.' },
@@ -90,7 +79,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Now the whole city can hear him. And so can the people who are hunting him.' },
   ],
   'season-036-night-market-saint': [
-    { mood: 'announce', text: "Before the River Rises. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Deep beneath the river station, something old is waking. The tiles begin to sweat salt.' },
     { mood: 'tense', text: 'Sela, a night-market charm seller, feels the ancient spell tug at her bones.' },
     { mood: 'hopeful', text: 'Her grandmother once left her a map, written in salt on a sheet of black glass.' },
@@ -98,7 +86,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'She has one night to read the map — before the spell, and the whole city, drown.' },
   ],
   'season-037-the-long-detour': [
-    { mood: 'announce', text: "Objection, Sweetheart. <short pause> Episode 1." },
     { mood: 'playful', text: 'Iris and Callum argue cases at the high court like they were born to annoy each other.' },
     { mood: 'warm', text: 'Yet they keep sharing the same elevator, the same coffee cart, the same late nights.' },
     { mood: 'tense', text: 'Then she discovers the lie he told to win their very first case against each other.' },
@@ -106,7 +93,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'And for the first time in years, Iris has no argument ready.' },
   ],
   'season-038-ivory-switch': [
-    { mood: 'announce', text: "Locked In With the Heir. <short pause> Episode 1." },
     { mood: 'tense', text: 'The office door clicks shut. Locked. In a border town with no locksmith till morning.' },
     { mood: 'playful', text: 'Inside: Julian Ward, heir to a fortune, and Rosa, the clerk who rejected his deal.' },
     { mood: 'warm', text: 'Hours pass. Cold coffee, a shared jacket, and a laugh neither of them expected.' },
@@ -114,7 +100,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "Then she finds the contract on his desk — with her family's land on the line." },
   ],
   'season-039-burn-notice-wedding': [
-    { mood: 'announce', text: "The Bride Who Came Back. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'She walks into the city archive wearing white, like a bride with nowhere to be.' },
     { mood: 'somber', text: 'Seven years ago, her wedding burned to the ground. So did her name, and her future.' },
     { mood: 'tense', text: 'Now she carries a list. Seven names. And one season to settle every last one.' },
@@ -122,7 +107,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Because she is already smiling at him... and his name is first.' },
   ],
   'season-040-cipher-garden': [
-    { mood: 'announce', text: "Don't Answer the Streetlights. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'In the lower wards, the old streetlights never go out. Not even long after midnight, in the fog.' },
     { mood: 'tense', text: 'Nell counts the flickers from her window. Short. Long. Short. Like someone spelling.' },
     { mood: 'whisper', text: 'One night, she flicks her bedroom lamp back once... just to see what happens.' },
@@ -130,7 +114,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Then, one by one, they flicker back on — each one a little closer to her door.' },
   ],
   'season-041-south-pier-ghosts': [
-    { mood: 'announce', text: "Framed by Morning. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Dana only went to the harbor office to drop off a delivery. Nothing more.' },
     { mood: 'tense', text: 'She saw a man slip a file under his coat — and he saw her see it.' },
     { mood: 'urgent', text: 'By morning, the file is missing, the man is gone, and the police are at her door.' },
@@ -138,7 +121,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Someone is building a story around her. And the net is closing fast.' },
   ],
   'season-042-golden-handcuffs': [
-    { mood: 'announce', text: "Cuffed to the Parade. <short pause> Episode 1." },
     { mood: 'playful', text: "Benny only wanted to win a bet. So he wore the mayor's golden handcuffs to brunch." },
     { mood: 'excited', text: 'Then the tiny key fell into a soup pot — and the soup pot got sold!' },
     { mood: 'playful', text: "Now he's chasing a stranger across the old quarter, cuffed to a parade float." },
@@ -146,7 +128,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Then the real mayor steps onto the float... asking very politely where her handcuffs went.' },
   ],
   'season-043-the-last-rehearsal': [
-    { mood: 'announce', text: "Someone Won't See Opening Night. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'The theater on the north line held its final rehearsal behind locked doors.' },
     { mood: 'tense', text: 'By morning, the lead actor was gone. The room was still locked from the inside.' },
     { mood: 'mysterious', text: 'Only one clue remained: a script page with a single line circled in red.' },
@@ -154,7 +135,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "The circled line reads: \"Someone in this room won't see opening night.\"" },
   ],
   'season-044-marble-witness': [
-    { mood: 'announce', text: "Stop Listening. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'The signal reached the glass district twelve years too late. Nobody knows who sent it.' },
     { mood: 'tense', text: 'Everyone who heard it started remembering things that never happened to them.' },
     { mood: 'somber', text: "Ava's little brother now calls her by a stranger's name... and he means it." },
@@ -162,7 +142,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "Inside, a recording plays in her own voice: \"Stop listening. It's already rewriting you.\"" },
   ],
   'season-045-drift-code': [
-    { mood: 'announce', text: "The Forbidden Fan. <short pause> Episode 1." },
     { mood: 'mysterious', text: "Lanterns sway over the night market as the dynasty's spies drift through the crowd." },
     { mood: 'tender', text: "A silk merchant's daughter quietly passes a folded fan to the exiled prince." },
     { mood: 'tense', text: 'Hidden inside is a code — and an offer of alliance the emperor himself has forbidden.' },
@@ -170,7 +149,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Behind them, a palace guard lifts his torch... and calls the prince by his true name.' },
   ],
   'season-046-honeytrap-holiday': [
-    { mood: 'announce', text: "What Sami Drew. <short pause> Episode 1." },
     { mood: 'warm', text: 'The Reyes family runs a tiny noodle stand at the river station. Loud, loving, close.' },
     { mood: 'tender', text: 'Little Sami draws pictures every night. Bright houses. Smiling suns. Her whole family.' },
     { mood: 'somber', text: 'Until tonight. Tonight she draws the station, a red car, and a man falling.' },
@@ -178,7 +156,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Then a stranger stops at the stand and asks, "Does your daughter like to draw?"' },
   ],
   'season-047-broken-compass-club': [
-    { mood: 'announce', text: "The Road That Disappeared. <short pause> Episode 1." },
     { mood: 'excited', text: 'Three best friends, one rusty compass, and a whole summer with nothing left to lose!' },
     { mood: 'playful', text: 'The needle spins wildly, like it is laughing — then points past the last road on the map.' },
     { mood: 'mysterious', text: 'Beyond the ridge lies a green valley that no atlas, old or new, has ever drawn.' },
@@ -186,7 +163,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Then they look back... and the road they came on is simply gone.' },
   ],
   'season-048-the-glass-alibi': [
-    { mood: 'announce', text: "Shattered Alibi. <short pause> Episode 1." },
     { mood: 'tense', text: 'Marco planned the job down to the second. In and out. Nobody gets hurt.' },
     { mood: 'urgent', text: 'Then the alarm screams three minutes early, and his getaway driver simply vanishes.' },
     { mood: 'somber', text: 'In a border town, every favor has a price — and all of his are coming due tonight.' },
@@ -194,7 +170,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'But somebody just smashed that window to pieces. On purpose. Tonight.' },
   ],
   'season-049-thunder-orchard': [
-    { mood: 'announce', text: "Notes From Mom. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Thunder rolls over the archive, and small notes begin appearing between the files.' },
     { mood: 'tender', text: 'Eli recognizes the looping handwriting at once. It belongs to his mother. It always has.' },
     { mood: 'somber', text: 'She passed away three winters ago. He still keeps her last grocery list in his wallet.' },
@@ -202,7 +177,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Outside, the first bolt of lightning strikes the old orchard — and it begins to burn.' },
   ],
   'season-050-velvet-heist': [
-    { mood: 'announce', text: "The Letter That Won't Stay Put. <short pause> Episode 1." },
     { mood: 'warm', text: 'In the lower wards, three generations share one tiny kitchen and one very loud table.' },
     { mood: 'playful', text: 'Then a velvet envelope appears in the bread box. Then the sock drawer. Then the oven!' },
     { mood: 'mysterious', text: 'Nobody admits to moving it. And nobody, not even the kids, dares to open it.' },
@@ -210,7 +184,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'whisper', text: 'And when they wake up, the letter has moved again... into the locked attic.' },
   ],
   'season-051-moonlit-audit': [
-    { mood: 'announce', text: "Same Platform, Same Time. <short pause> Episode 1." },
     { mood: 'warm', text: 'Every night, Leo audits receipts at the harbor office and catches the late train home.' },
     { mood: 'playful', text: 'Every night, the same stranger borrows his umbrella — and returns it the next day.' },
     { mood: 'tender', text: 'Tonight, there is a note tied to the handle: "Same platform, same time, always."' },
@@ -218,7 +191,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'hopeful', text: 'He stands on the harbor platform, umbrella in hand... deciding whether to stay.' },
   ],
   'season-052-scarlet-frequency': [
-    { mood: 'announce', text: "You Are the Alarm. <short pause> Episode 1." },
     { mood: 'playful', text: "Routine pickup. That's what the dispatcher told Tess. Grab a radio, bring it back." },
     { mood: 'urgent', text: 'Then the rooftop door bursts open, and men in red jackets come running at her!' },
     { mood: 'excited', text: 'She leaps the gap between two buildings, the radio blaring a strange scarlet frequency.' },
@@ -226,7 +198,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Then the radio crackles with a calm voice: "Tess, put it down. YOU are the alarm."' },
   ],
   'season-053-the-empty-platform': [
-    { mood: 'announce', text: "The Last Train Below. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Beneath the north line lies a platform no train has stopped at in a hundred years.' },
     { mood: 'tense', text: 'Tonight, the old oath sworn there has woken. The rails glow like embers.' },
     { mood: 'hopeful', text: "Wren carries the last honest map, written in ash on her late father's coat." },
@@ -234,7 +205,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Then, out of the dark, a train arrives. Empty. Doors open. Waiting just for her.' },
   ],
   'season-054-wild-card-manor': [
-    { mood: 'announce', text: "Someone Broke Us Up. <short pause> Episode 1." },
     { mood: 'somber', text: 'Three years after the breakup, Leah sees him again on a rainy harbor dock.' },
     { mood: 'warm', text: 'Sam still remembers how she takes her tea. She still remembers his crooked smile.' },
     { mood: 'tense', text: 'Then he shows her a letter. Signed in her name. A cruel letter she never wrote.' },
@@ -242,7 +212,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'And the handwriting at the bottom of that letter belongs to her own mother.' },
   ],
   'season-055-blue-hour-case': [
-    { mood: 'announce', text: "The Billionaire and the Dumpling Girl. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'The deal was supposed to be quiet. A signature in a suite above the night market.' },
     { mood: 'tense', text: 'Then the doors seal shut, trapping a billionaire and a street vendor inside.' },
     { mood: 'playful', text: 'He offers her champagne. She offers him pork dumplings. Neither one of them backs down.' },
@@ -250,7 +219,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Until she realizes the deal he came to sign... is the sale of her market.' },
   ],
   'season-056-iron-orchid': [
-    { mood: 'announce', text: "No Forgiveness. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'She steps onto the river station platform with a single iron orchid pinned to her coat.' },
     { mood: 'somber', text: 'Ten years ago, the people she trusted left her for dead on these very tracks.' },
     { mood: 'tense', text: 'Now she carries names. Dates. Photographs. Proof of everything they buried.' },
@@ -258,7 +226,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'The first name on her list just walked past her in the crowd — and smiled.' },
   ],
   'season-057-afterimage': [
-    { mood: 'announce', text: "Two on the Monitor. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'At the high court, the lights stay on past midnight. Mia, the night clerk, is used to it.' },
     { mood: 'tense', text: 'But tonight, the security monitor shows two figures at her desk. Her... and someone else.' },
     { mood: 'whisper', text: 'She turns around slowly in her chair. The long hallway is empty.' },
@@ -266,7 +233,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: '<breath> Then the lights flicker... and she feels cold breath on her neck.' },
   ],
   'season-058-the-quiet-coup': [
-    { mood: 'announce', text: "The Tape They Want Forgotten. <short pause> Episode 1." },
     { mood: 'mysterious', text: "The recording vanished from the border town's archive overnight, without a trace." },
     { mood: 'tense', text: 'Only one person heard it before it disappeared — a young translator named Owen.' },
     { mood: 'urgent', text: 'Now strangers follow him home, his phone clicks, and his friends stop calling back.' },
@@ -274,7 +240,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Tonight, he comes home to find his own voice playing from a radio in his empty apartment.' },
   ],
   'season-059-lantern-debt': [
-    { mood: 'announce', text: "One Wrong Invitation. <short pause> Episode 1." },
     { mood: 'playful', text: 'Gus sent one invitation. Just one tiny invitation. To the wrong person in the archive.' },
     { mood: 'excited', text: 'Suddenly, his boss is in his office, his rival is in his chair... and a goat is in the lobby!' },
     { mood: 'playful', text: "By Wednesday, everyone has swapped rooms, and nobody knows whose lunch is whose." },
@@ -282,7 +247,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "And on Friday, the invitation's real owner finally shows up... absolutely furious." },
   ],
   'season-060-signal-hill': [
-    { mood: 'announce', text: "The Reel That Shows Tomorrow. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'The studio in the lower wards was locked from the inside. The engineer had vanished.' },
     { mood: 'tense', text: 'All that remained was one film reel, still spinning on the old projector in the dark.' },
     { mood: 'whisper', text: 'Detective Rhea watches it alone, twice. It shows the same studio... tomorrow night.' },
@@ -290,7 +254,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'And in the final frame, Rhea sees herself, standing where the engineer disappeared.' },
   ],
   'season-101-the-hollow-hour': [
-    { mood: 'announce', text: 'The Hollow Hour. <long pause> Episode 1.' },
     { mood: 'ominous', text: 'In Marrow Creek, every clock stops at exactly three seventeen in the morning. Every single one.' },
     { mood: 'somber', text: 'By dawn, someone is always gone. No struggle. No footprints. Just an empty bed, still warm.' },
     { mood: 'whisper', text: 'Deputy Cole has started sleeping with his watch pressed against his ear, listening to it tick.' },
@@ -298,7 +261,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "And a voice he buried eleven years ago whispers through the wood... \"Daddy, it's time to come home.\"" },
   ],
   'season-102-room-below-nine': [
-    { mood: 'announce', text: 'Room Below Nine. <long pause> Episode 1.' },
     { mood: 'mysterious', text: 'The Albright Hotel has nine floors. Everyone knows that. The elevator only has nine buttons.' },
     { mood: 'tense', text: 'So when June, the night clerk, feels the car sink past the lobby at two in the morning, she freezes.' },
     { mood: 'whisper', text: 'The doors open onto a hallway of peeling red wallpaper... and one door, marked Room Zero.' },
@@ -306,7 +268,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'urgent', text: "She runs back and jams the button. <gasp> The doors close — but the elevator's weight limit alarm begins to wail." },
   ],
   'season-103-the-lullaby-tape': [
-    { mood: 'announce', text: 'The Lullaby Tape. <long pause> Episode 1.' },
     { mood: 'tender', text: "Little Oliver won't sleep unless Nadia plays the old cassette from the drawer. A woman, humming softly." },
     { mood: 'mysterious', text: "His father goes pale when he hears it. \"That's my wife,\" he says. \"She died giving birth to him.\"" },
     { mood: 'somber', text: 'So Nadia hides the tape. That night, the house is perfectly, terribly quiet.' },
@@ -314,7 +275,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "<breath> On the screen, Oliver is sitting up in his crib, smiling at the corner. Smiling at someone." },
   ],
   'season-104-mirror-debt': [
-    { mood: 'announce', text: 'Mirror Debt. <long pause> Episode 1.' },
     { mood: 'mysterious', text: 'The flat on Greyward Lane is half the usual rent. Every mirror is covered in black cloth.' },
     { mood: 'ominous', text: "The landlord has one rule: \"Never uncover them after dark. They're still paying off what they owe.\"" },
     { mood: 'tense', text: 'For three weeks, Sam obeys. Then, brushing his teeth at midnight, he hears tapping behind the cloth.' },
@@ -322,7 +282,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "<gasp> The cloth slips an inch. And the reflection behind it isn't copying him anymore." },
   ],
   'season-105-static-choir': [
-    { mood: 'announce', text: "The Drowned Choir. <long pause> Episode 1." },
     { mood: 'somber', text: 'In 1962, the valley village of Elden was flooded to build a reservoir. Two hundred homes, gone under the water.' },
     { mood: 'mysterious', text: "Now Ray hosts the graveyard shift at a tiny radio station on the shore. Nobody calls. Nobody ever calls." },
     { mood: 'tense', text: "Until tonight. The line lights up, and through the static, a child asks him to play the church song." },
@@ -330,7 +289,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: "<breath> Outside the window, the reservoir is rising. And the old church bell is ringing beneath the water." },
   ],
   'season-111-the-quiet-witness': [
-    { mood: 'announce', text: 'The Quiet Witness. <short pause> Episode 1.' },
     { mood: 'somber', text: 'A councilman lies dead in a parking garage downtown. No cameras. No prints. One witness.' },
     { mood: 'tender', text: 'Her name is Lily. She is nine years old, and she has not said a word in three days.' },
     { mood: 'mysterious', text: 'Detective Ana Reyes sits with her for hours, sharing crayons, saying nothing. Waiting.' },
@@ -338,7 +296,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "<breath> Ana knows that number. It belongs to Lily's father. And he is standing right outside the door." },
   ],
   'season-112-blackout-job': [
-    { mood: 'announce', text: 'Blackout Job. <short pause> Episode 1.' },
     { mood: 'tense', text: 'At nine forty-two p.m., the whole city goes dark. Exactly as Marcus planned it.' },
     { mood: 'urgent', text: 'Four minutes to cross the lobby. Six to crack the vault. Two to vanish into the rain.' },
     { mood: 'excited', text: 'The lock gives way with a soft click. <gasp> The crew grins. The job of a lifetime.' },
@@ -346,7 +303,6 @@ export const ENGLISH_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Then the emergency lights flicker on. And someone has already rewired the exits to lock from outside.' },
   ],
   'season-113-dead-drop-avenue': [
-    { mood: 'announce', text: 'Dead Drop Avenue. <short pause> Episode 1.' },
     { mood: 'warm', text: 'Rule one for a courier: never ask what you carry. Tess has followed that rule for six years.' },
     { mood: 'tense', text: 'Tonight the drop goes wrong. The contact never shows, and a black sedan circles the block twice.' },
     { mood: 'mysterious', text: 'Hiding in a laundromat, she breaks rule one. Inside the envelope, a list of names. Every one, a cop on the take.' },

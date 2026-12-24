@@ -46,10 +46,7 @@ function arcStage(episode: number, total: number): string {
 }
 
 function scriptText(beats: Beat[]): string {
-  return beats
-    .filter((beat) => beat.mood !== 'announce')
-    .map((beat) => stripVocalTags(beat.text))
-    .join(' ');
+  return beats.map((beat) => stripVocalTags(beat.text)).join(' ');
 }
 
 /** Length, tag and style rules shared by every script the writer produces. */
@@ -62,7 +59,9 @@ export function scriptRules(language: string): string[] {
       ? '- 220-350 characters in total; each sentence under 45 characters, ending with proper punctuation.'
       : '- 90-140 words in total; each sentence under 90 characters.',
     '- Each beat is 1-2 sentences performed in its mood. Vary moods to give an emotional arc that fits the genre.',
-    `- At most 2 inline vocal tags in total, only from: ${VOCAL_TAGS.join(' ')}. Keep tags in English. No stage directions in words.`,
+    '- Write for the ear, like a gifted storyteller talking to one listener late at night: everyday spoken words, contractions, a mix of short and longer sentences, the odd fragment for impact.',
+    '- Let punctuation carry the rhythm: commas for breaths, "..." for a hesitation, an em dash for a sharp turn. Avoid lists, formal phrasing, ALL-CAPS words and anything that reads like a summary.',
+    `- At most 1 inline vocal tag in total, only from: ${VOCAL_TAGS.join(' ')}. Keep tags in English. No stage directions in words.`,
     '- Original prose, suitable for a general audience.',
   ];
 }

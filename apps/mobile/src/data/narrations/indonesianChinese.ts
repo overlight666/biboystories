@@ -2,7 +2,6 @@ import type { NarrationBeat } from '../narration';
 
 export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
   'season-087-marquee-ghosts': [
-    { mood: 'announce', text: "Peta dari Abu. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Di bawah jalur utara, ada peron yang tak pernah tercatat di peta mana pun. Malam ini, lampunya menyala sendiri.' },
     { mood: 'tense', text: 'Raka menemukan selembar kertas hangus di bangku tua. Garis-garisnya ternyata sebuah peta, ditulis dengan abu.' },
     { mood: 'excited', text: 'Setiap langkah yang ia ikuti membuat abu itu berkilau, seolah peta itu hidup dan menuntunnya turun.' },
@@ -10,7 +9,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Dan peta di tangannya mulai terbakar, menghapus satu-satunya jalan pulang!' },
   ],
   'season-088-north-room': [
-    { mood: 'announce', text: "Aku Dikirim untuk Menjatuhkanmu. <short pause> Episode 1." },
     { mood: 'warm', text: 'Di distrik kaca, setiap dinding memantulkan rahasia. Nadia dan Arga sudah tiga kali berpapasan minggu ini.' },
     { mood: 'playful', text: 'Mereka saling sindir, saling menang, dan saling pura-pura tidak peduli.' },
     { mood: 'tender', text: 'Tapi malam itu, saat hujan memburamkan kaca, Arga menyerahkan payungnya tanpa berkata apa-apa.' },
@@ -18,7 +16,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Dan ketika kebohongan itu mulai retak, Arga berbisik pelan, “Aku sudah tahu.”' },
   ],
   'season-089-solar-debt': [
-    { mood: 'announce', text: "Kontrak dengan Sang CEO. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Pasar malam selalu ramai, tapi kesepakatan itu dibuat dalam sunyi, di balik tenda berlampu biru.' },
     { mood: 'tense', text: 'Laras, penjual kopi sederhana, menandatangani kontrak yang tak sepenuhnya ia pahami.' },
     { mood: 'playful', text: 'Esok paginya, ia berdiri di menara tertinggi kota, memegang kartu karyawan dengan nama yang salah eja.' },
@@ -26,7 +23,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '<short pause> Lalu ia berkata tenang, “Mulai hari ini, kau istriku di atas kertas.”' },
   ],
   'season-090-the-paper-trail': [
-    { mood: 'announce', text: "Tujuh Nama untuk Dibalas. <short pause> Episode 1." },
     { mood: 'somber', text: 'Sepuluh tahun lalu, stasiun sungai ini merenggut segalanya dari Sekar: rumah, nama, dan ayahnya.' },
     { mood: 'tense', text: 'Kini ia kembali dengan mantel hitam dan sebuah daftar berisi tujuh nama.' },
     { mood: 'ominous', text: 'Orang-orang yang dulu tertawa di dermaga tak mengenali wajahnya. Belum.' },
@@ -34,7 +30,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Dan nama pertama di daftar itu… adalah pria yang membesarkannya sendiri.' },
   ],
   'season-091-crimson-rehearsal': [
-    { mood: 'announce', text: "Kursi Terdakwa yang Kosong. <short pause> Episode 1." },
     { mood: 'mysterious', text: 'Pengadilan tinggi seharusnya gelap setelah tengah malam. Tapi lampu di ruang sidang tiga tetap menyala.' },
     { mood: 'tense', text: 'Dimas, penjaga malam baru, mengira itu korsleting. Sampai lampu itu berkedip tiga kali, seperti sebuah kode.' },
     { mood: 'whisper', text: '<breath> Ia memanggil, “Siapa di sana?” Dari kursi terdakwa yang kosong, sesuatu menjawab.' },
@@ -42,7 +37,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Dan seketika, lampu itu padam.' },
   ],
   'season-092-low-tide-letters': [
-    { mood: 'announce', text: "Jangan Percaya Polisi. <short pause> Episode 1." },
     { mood: 'tense', text: 'Di kota perbatasan, sebuah berkas menghilang dari kantor arsip. Anehnya, tak ada yang melapor.' },
     { mood: 'mysterious', text: 'Bayu hanya kurir biasa. Ia kebetulan melihat siapa yang membawa berkas itu keluar.' },
     { mood: 'urgent', text: 'Sejak itu, mobil yang sama terus mengikutinya. Ponselnya berdering, tapi tak ada suara di ujung sana.' },
@@ -50,7 +44,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '<gasp> Saat ia membuka pintu rumah, berkas itu sudah tergeletak di mejanya!' },
   ],
   'season-093-after-the-oath': [
-    { mood: 'announce', text: "Magang Paling Kacau. <short pause> Episode 1." },
     { mood: 'playful', text: 'Tio hanya ingin satu hal: menyelesaikan magang di arsip kota tanpa masalah.' },
     { mood: 'excited', text: 'Lalu ia menekan tombol yang salah, dan seluruh berkas tahun 1987 tercetak sekaligus!' },
     { mood: 'playful', text: '<chuckle> Kertas memenuhi lorong, kucing kantor menghilang, dan kepala arsip terjebak di lift.' },
@@ -58,7 +51,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Tapi di antara tumpukan kertas, mereka menemukan surat utang atas nama Tio. Ditandatangani tiga puluh tahun lalu.' },
   ],
   'season-094-silver-orchard': [
-    { mood: 'announce', text: "门缝里的警号。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '下层街区的雨，总是下得没完没了。那间屋子，已经锁了整整七天。' },
     { mood: 'tense', text: '林警探撬开门锁，屋里空无一人。桌上的茶还是温的，墙上留着一行粉笔数字。' },
     { mood: 'whisper', text: '<breath>房东说什么都没看见。邻居说什么都没听见。可每个人的眼神，都在躲闪。' },
@@ -67,7 +59,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '可他已经认出来了。那串数字，正是他自己的警号。' },
   ],
   'season-095-the-night-index': [
-    { mood: 'announce', text: "镜子里的陌生人。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '港口的接收站收到了一段信号。按记录，它早在六年前就该抵达。' },
     { mood: 'tense', text: '工程师苏晴第一个听见了它。那不是噪音，而是一首她小时候听过的歌。' },
     { mood: 'excited', text: '第二天，她竟能读懂从未学过的文字。同事们说，她的眼睛在发光。' },
@@ -76,7 +67,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '而信号的最后一句话，正在呼唤她的名字！' },
   ],
   'season-096-gold-circuit': [
-    { mood: 'announce', text: "与我同谋。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '旧城区的钟声响了三下，宫门在夜色中缓缓关闭。' },
     { mood: 'tense', text: '丞相之女沈云，奉命嫁入敌对的萧家。人人都说，这是一场注定失败的联姻。' },
     { mood: 'tender', text: '可大婚前夜，萧家世子悄悄递来一封密信。信上只有四个字：与我同谋。' },
@@ -85,7 +75,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '天亮时，宫中传来消息：皇上，驾崩了。' },
   ],
   'season-097-raincheck-empire': [
-    { mood: 'announce', text: "母亲的来信。 <short pause> 第1集。" },
     { mood: 'warm', text: '北线的小镇上，陈家的面馆开了二十年。每天清晨，汤锅总是最先热起来。' },
     { mood: 'somber', text: '可这个家一直守着一个秘密。父亲从不提起母亲离开的那一年。' },
     { mood: 'tense', text: '直到一封旧信寄到了店里。寄信人的名字，正是早已“去世”的母亲。' },
@@ -94,7 +83,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '就在这时，门外有人轻轻敲了三下。' },
   ],
   'season-098-the-hidden-platform': [
-    { mood: 'announce', text: "刻着我们名字的城。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '那张地图只画了一半，边缘像被火烧过。没有人知道，它为何停在玻璃区的尽头。' },
     { mood: 'excited', text: '阿哲召集了四个伙伴，趁着夜色，翻出了玻璃区的围墙。' },
     { mood: 'tense', text: '指南针开始乱转，脚下的路在身后一点点消失。' },
@@ -103,7 +91,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '而城门上刻着的，竟是他们五个人的名字！' },
   ],
   'season-099-ember-witness': [
-    { mood: 'announce', text: "今晚，轮到你还了。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '夜市的灯笼刚刚亮起，老周接下了一单最简单的活。' },
     { mood: 'tense', text: '只是把一个铁盒从鱼摊送到码头。不问来路，不看里面。' },
     { mood: 'urgent', text: '可铁盒在半路被人调了包。等他发现时，追兵已经堵住了巷口。' },
@@ -112,7 +99,6 @@ export const INDONESIAN_CHINESE_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '还有一张纸条：这一次，轮到你还了。' },
   ],
   'season-100-last-light-radio': [
-    { mood: 'announce', text: "亡者的字条。 <short pause> 第1集。" },
     { mood: 'mysterious', text: '河站的末班车开走后，候车室总会多出一张字条。没有人看见是谁放的。' },
     { mood: 'tense', text: '上面的字迹，属于三年前那场沉船中的遇难者。' },
     { mood: 'tender', text: '小月一眼认出了哥哥的笔迹。他写道：别怕，我还在这里。' },

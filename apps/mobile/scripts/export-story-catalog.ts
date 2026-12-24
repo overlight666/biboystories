@@ -50,9 +50,7 @@ const moods = Object.fromEntries(
     mood,
     {
       rate: delivery.rate,
-      pitch: delivery.pitch,
       volume: delivery.volume,
-      style: delivery.style,
       pause_after_ms: delivery.pauseAfter,
     },
   ]),

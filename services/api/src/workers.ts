@@ -5,6 +5,7 @@ import { createStory } from './storyCreator.js';
 import {
   bannersCreatedToday,
   episodeCounts,
+  episodesNeedingRevoice,
   getDemand,
   getPriorEpisodes,
   getSchedulerState,
@@ -14,6 +15,7 @@ import {
   purgeOldPlays,
   persistenceMode,
   raiseDemand,
+  revoiceEpisode,
   saveBanner,
   saveEpisode,
   saveGeneratedStory,
@@ -22,7 +24,7 @@ import {
   storiesNeedingEpisodes,
   withAdvisoryLock,
 } from './store.js';
-import { DailyQuotaError, renderWithEdge } from './voices.js';
+import { DailyQuotaError, renderWithEdge, VOICE_VERSION } from './voices.js';
 
 /**
  * Background workers, run inside the API process:
@@ -35,12 +37,17 @@ import { DailyQuotaError, renderWithEdge } from './voices.js';
  *   queues all of its episodes.
  * - Banner worker: generates key art for up to BANNERS_PER_DAY stories per
  *   calendar day with Gemini's image model, most-listened stories first.
+ * - Re-voice worker: re-renders episodes voiced with an older narration style
+ *   (VOICE_VERSION) from their stored scripts, then stops.
  */
 
 const EPISODE_LOCK_ID = 7_301_997;
 const SCHEDULER_LOCK_ID = 7_301_998;
 const SCHEDULER_JOB = 'daily-story-completion';
 const BANNER_LOCK_ID = 7_301_999;
+const REVOICE_LOCK_ID = 7_302_000;
+const REVOICE_INTERVAL_MS = 20_000;
+const REVOICE_PER_TICK = 4;
 /** Story banners generated per calendar day (SCHEDULER_TIMEZONE); 0 turns the banner worker off. */
 const BANNERS_PER_DAY = Math.max(0, Math.floor(Number(process.env.BANNERS_PER_DAY ?? 5) || 0));
 const BANNER_CHECK_MS = 60 * 60_000;
@@ -64,12 +71,21 @@ const COMPLETE_GENRES = (process.env.COMPLETE_GENRES ?? 'Horror')
 const EPISODE_INTERVAL_MS = Number(process.env.EPISODE_WORKER_INTERVAL_SECONDS ?? 15) * 1000;
 /** Episodes written per episode-worker tick, so one busy story can't starve the others for long. */
 const EPISODES_PER_TICK = 6;
+/**
+ * Background (scheduler) episodes written per calendar day, so the Gemini free
+ * quota is never used up before listeners' next episodes. 0 means no limit.
+ */
+const BACKGROUND_EPISODES_PER_DAY = Math.max(0, Math.floor(Number(process.env.BACKGROUND_EPISODES_PER_DAY ?? 300) || 0));
 const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const state = {
   episodeRunning: false,
   schedulerRunning: false,
   bannerRunning: false,
+  background: { day: '', written: 0 },
+  revoiceRunning: false,
+  revoiceComplete: false,
+  revoiced: 0,
   bannerPausedUntil: null as Date | null,
   bannersToday: 0,
   bannersReady: 0,
@@ -109,6 +125,7 @@ async function generateNextEpisode(storyId: string, episode: number): Promise<vo
     audio: rendered.audio,
     duration_seconds: rendered.duration,
     subtitles: rendered.subtitles,
+    voice_version: VOICE_VERSION,
   });
   console.log(`episode worker: wrote ${storyId} episode ${episode}`);
 }
@@ -122,29 +139,35 @@ async function episodeTick(): Promise<void> {
     await withAdvisoryLock(EPISODE_LOCK_ID, async () => {
       const failed = new Set<string>();
       for (let written = 0; written < EPISODES_PER_TICK; ) {
-        const pending = (await storiesNeedingEpisodes()).filter((item) => !failed.has(item.story_id));
-        if (pending.length === 0) {
+        // Re-read the queue after every episode so a listener who just pressed play goes next.
+        const item = (await storiesNeedingEpisodes()).find((pending) => !failed.has(pending.story_id));
+        if (!item) {
           return;
         }
-        for (const item of pending) {
-          if (written >= EPISODES_PER_TICK) {
+        const today = dayOf(new Date());
+        if (state.background.day !== today) {
+          state.background = { day: today, written: 0 };
+        }
+        if (!item.listener && BACKGROUND_EPISODES_PER_DAY > 0 && state.background.written >= BACKGROUND_EPISODES_PER_DAY) {
+          return;
+        }
+        try {
+          await generateNextEpisode(item.story_id, item.next_episode);
+          state.lastError = null;
+          written += 1;
+          if (!item.listener) {
+            state.background.written += 1;
+          }
+        } catch (error) {
+          if (error instanceof DailyQuotaError) {
+            state.writerPausedUntil = error.retryAt;
+            console.log(`episode worker: Gemini text quota reached, resuming after ${error.retryAt.toISOString()}`);
             return;
           }
-          try {
-            await generateNextEpisode(item.story_id, item.next_episode);
-            state.lastError = null;
-            written += 1;
-          } catch (error) {
-            if (error instanceof DailyQuotaError) {
-              state.writerPausedUntil = error.retryAt;
-              console.log(`episode worker: Gemini text quota reached, resuming after ${error.retryAt.toISOString()}`);
-              return;
-            }
-            // Skip this story for the rest of the tick so one bad story can't block the others.
-            failed.add(item.story_id);
-            state.lastError = errorText(error);
-            console.error(`episode worker: ${item.story_id} episode ${item.next_episode} failed`, state.lastError);
-          }
+          // Skip this story for the rest of the tick so one bad story can't block the others.
+          failed.add(item.story_id);
+          state.lastError = errorText(error);
+          console.error(`episode worker: ${item.story_id} episode ${item.next_episode} failed`, state.lastError);
         }
       }
     });
@@ -369,6 +392,58 @@ async function bannerTick(): Promise<void> {
   }
 }
 
+// ---- Re-voice worker --------------------------------------------------------
+
+let revoiceTimer: NodeJS.Timeout | null = null;
+
+async function revoiceTick(): Promise<void> {
+  // New episodes listeners are waiting for come first; both share Edge's request spacing.
+  if (state.revoiceRunning || state.revoiceComplete || state.episodeRunning) {
+    return;
+  }
+  state.revoiceRunning = true;
+  try {
+    await withAdvisoryLock(REVOICE_LOCK_ID, async () => {
+      const batch = await episodesNeedingRevoice(VOICE_VERSION, REVOICE_PER_TICK);
+      if (batch.length === 0) {
+        state.revoiceComplete = true;
+        if (revoiceTimer) {
+          clearInterval(revoiceTimer);
+          revoiceTimer = null;
+        }
+        console.log(`re-voice worker: every episode uses voice style ${VOICE_VERSION}; stopping`);
+        return;
+      }
+      for (const item of batch) {
+        if (state.episodeRunning) {
+          break;
+        }
+        const story = getCatalogStory(item.story_id);
+        if (!story) {
+          continue;
+        }
+        const rendered = await renderWithEdge(story, item.beats as Beat[]);
+        await revoiceEpisode({
+          story_id: item.story_id,
+          episode_number: item.episode_number,
+          voice: edgeVoiceName(story.voices.edge.voice),
+          audio: rendered.audio,
+          duration_seconds: rendered.duration,
+          subtitles: rendered.subtitles,
+          voice_version: VOICE_VERSION,
+        });
+        state.revoiced += 1;
+      }
+      console.log(`re-voice worker: ${state.revoiced} episodes re-voiced so far`);
+    });
+  } catch (error) {
+    state.lastError = errorText(error);
+    console.error('re-voice worker: tick failed', state.lastError);
+  } finally {
+    state.revoiceRunning = false;
+  }
+}
+
 // ---- Lifecycle --------------------------------------------------------------
 
 /** Wakes the episode worker right away, e.g. after a listener requests episodes. */
@@ -394,6 +469,11 @@ export function workerStatus() {
     banner_model: BANNER_MODEL,
     banner_paused_until: state.bannerPausedUntil?.toISOString() ?? null,
     gemini_text_paused_until: state.writerPausedUntil?.toISOString() ?? null,
+    background_episodes_per_day: BACKGROUND_EPISODES_PER_DAY,
+    background_episodes_today: state.background.written,
+    voice_version: VOICE_VERSION,
+    revoiced_episodes: state.revoiced,
+    revoice_complete: state.revoiceComplete,
     last_error: state.lastError,
   };
 }
@@ -410,4 +490,7 @@ export function startWorkers(): void {
   setTimeout(() => void schedulerTick(), 30_000).unref();
   setInterval(() => void schedulerTick(), SCHEDULER_CHECK_MS).unref();
   startBannerWorker(60_000);
+  setTimeout(() => void revoiceTick(), 45_000).unref();
+  revoiceTimer = setInterval(() => void revoiceTick(), REVOICE_INTERVAL_MS);
+  revoiceTimer.unref();
 }

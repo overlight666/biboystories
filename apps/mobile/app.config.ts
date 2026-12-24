@@ -88,7 +88,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-build-properties',
       {
         android: {
-          extraProguardRules: '-keep class com.google.android.gms.internal.consent_sdk.** { *; }',
+          // R8 strips WorkManager's generated Room database (pulled in by the ad SDKs),
+          // which crashes release builds on launch.
+          extraProguardRules: [
+            '-keep class com.google.android.gms.internal.consent_sdk.** { *; }',
+            '-keep class androidx.work.** { *; }',
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+            '-keep class androidx.room.** { *; }',
+          ].join('\n'),
         },
       },
     ],

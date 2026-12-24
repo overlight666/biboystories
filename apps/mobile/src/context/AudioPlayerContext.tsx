@@ -17,6 +17,7 @@ import { usePlaybackHistory } from '@/context/PlaybackHistoryContext';
 import { STORY_AUDIO } from '@/data/audioSources';
 import { getStoryById, type Story } from '@/data/stories';
 import { VOICE_ADS, type VoiceAd } from '@/data/voiceAds';
+import { episodesAvailable } from '@/services/episodeService';
 import type { RemoteNarration } from '@/services/narrationService';
 import { recordPlay } from '@/services/popularityService';
 
@@ -24,6 +25,9 @@ export type PlaybackPhase = 'ad' | 'story' | 'ended';
 
 /** Episodes to have the server prepare beyond the one being played. */
 const PREFETCH_AHEAD = 2;
+/** While the next episode isn't ready, how often to ask the server again, and for how long. */
+const NEXT_POLL_MS = 8_000;
+const NEXT_POLL_LIMIT_MS = 10 * 60_000;
 /** Chance that a voice ad plays before an episode, with at least AD_MIN_GAP_MS between ads. */
 const AD_CHANCE = 0.35;
 const AD_MIN_GAP_MS = 10 * 60_000;
@@ -86,6 +90,8 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
   /** Set when the player is created, so no ad plays in the first minutes of a session. */
   const lastAdAtRef = useRef(0);
   const lockScreenActiveRef = useRef(false);
+  /** True when an episode finished and the next one wasn't ready; it auto-plays once it is. */
+  const awaitingNextRef = useRef(false);
 
   const commit = useCallback((next: SessionState | null) => {
     sessionRef.current = next;
@@ -136,6 +142,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       if (source == null) {
         return false;
       }
+      awaitingNextRef.current = false;
       const expanded = options?.expanded ?? true;
       const ad =
         options?.allowAd && Date.now() - lastAdAtRef.current >= AD_MIN_GAP_MS && Math.random() < AD_CHANCE
@@ -215,6 +222,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
           if (playEpisodeRef.current(current.storyId, current.episode + 1, next)) {
             return;
           }
+          awaitingNextRef.current = true;
         }
         commit({
           ...current,
@@ -255,6 +263,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (current.phase === 'ended') {
+      awaitingNextRef.current = false;
       commit({ ...current, phase: 'story', playing: true, currentTime: 0 });
       void player.seekTo(0).finally(() => player.play());
       return;
@@ -295,6 +304,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
   const close = useCallback(() => {
     const player = playerRef.current;
+    awaitingNextRef.current = false;
     player?.pause();
     if (player && lockScreenActiveRef.current) {
       player.setActiveForLockScreen(false);
@@ -302,6 +312,56 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
     }
     commit(null);
   }, [commit]);
+
+  // Keeps the next episode coming while this one plays, wherever the app is, and
+  // continues into it once it's ready if this episode already ended.
+  const activeStoryId = session?.storyId;
+  const activeEpisode = session?.episode;
+  const activePhase = session?.phase;
+  useEffect(() => {
+    if (!activeStoryId || !activeEpisode || !episodesAvailable()) {
+      return;
+    }
+    const count = getStoryById(activeStoryId)?.episodeCount ?? 0;
+    const next = activeEpisode + 1;
+    if (next > count) {
+      return;
+    }
+    const startedAt = Date.now();
+    let stopped = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const check = async () => {
+      let data = getEpisodes(activeStoryId);
+      if (!data.episodes[next]) {
+        data = await request(activeStoryId, Math.min(count, activeEpisode + PREFETCH_AHEAD));
+      }
+      if (stopped) {
+        return;
+      }
+      if (data.episodes[next]) {
+        clearInterval(timer);
+        const current = sessionRef.current;
+        if (
+          awaitingNextRef.current &&
+          current?.storyId === activeStoryId &&
+          current.episode === activeEpisode &&
+          current.phase === 'ended'
+        ) {
+          playEpisodeRef.current(activeStoryId, next, { expanded: current.expanded, allowAd: true });
+        }
+      } else if (Date.now() - startedAt > NEXT_POLL_LIMIT_MS) {
+        clearInterval(timer);
+      }
+    };
+    timer = setInterval(() => void check(), NEXT_POLL_MS);
+    if (activePhase === 'ended') {
+      void check();
+    }
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [activeEpisode, activePhase, activeStoryId, getEpisodes, request]);
 
   const story = session ? (getStoryById(session.storyId) ?? null) : null;
 

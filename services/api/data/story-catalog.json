@@ -1,95 +1,64 @@
 {
   "moods": {
-    "announce": {
-      "rate": -8,
-      "pitch": -2,
-      "volume": 0,
-      "style": "inviting storyteller opening an episode, clear and measured",
-      "pause_after_ms": 750
-    },
     "mysterious": {
-      "rate": -12,
-      "pitch": -4,
-      "volume": -8,
-      "style": "low and mysterious, unhurried, drawing the listener in",
-      "pause_after_ms": 550
+      "rate": -6,
+      "volume": 0,
+      "pause_after_ms": 450
     },
     "ominous": {
-      "rate": -18,
-      "pitch": -8,
-      "volume": -4,
-      "style": "dark and ominous, slow, heavy with dread",
-      "pause_after_ms": 850
-    },
-    "tense": {
-      "rate": 4,
-      "pitch": 2,
-      "volume": 0,
-      "style": "tense and clipped, holding breath",
-      "pause_after_ms": 450
-    },
-    "urgent": {
-      "rate": 14,
-      "pitch": 4,
-      "volume": 6,
-      "style": "urgent and breathless, speaking rapidly",
-      "pause_after_ms": 400
-    },
-    "whisper": {
-      "rate": -14,
-      "pitch": -5,
-      "volume": -35,
-      "style": "hushed whisper, intimate and secretive",
-      "pause_after_ms": 700
-    },
-    "somber": {
-      "rate": -16,
-      "pitch": -6,
-      "volume": -10,
-      "style": "somber and grieving, heavy-hearted, slow",
-      "pause_after_ms": 800
-    },
-    "tender": {
       "rate": -10,
-      "pitch": 2,
-      "volume": -12,
-      "style": "tender and soft, full of longing",
+      "volume": -4,
       "pause_after_ms": 600
     },
+    "tense": {
+      "rate": 2,
+      "volume": 0,
+      "pause_after_ms": 350
+    },
+    "urgent": {
+      "rate": 8,
+      "volume": 4,
+      "pause_after_ms": 300
+    },
+    "whisper": {
+      "rate": -8,
+      "volume": -14,
+      "pause_after_ms": 500
+    },
+    "somber": {
+      "rate": -10,
+      "volume": -6,
+      "pause_after_ms": 600
+    },
+    "tender": {
+      "rate": -6,
+      "volume": -6,
+      "pause_after_ms": 450
+    },
     "warm": {
-      "rate": -4,
-      "pitch": 2,
-      "volume": 0,
-      "style": "warm and heartfelt",
-      "pause_after_ms": 450
-    },
-    "hopeful": {
       "rate": -2,
-      "pitch": 5,
       "volume": 0,
-      "style": "hopeful and uplifting, a smile in the voice",
-      "pause_after_ms": 550
-    },
-    "playful": {
-      "rate": 6,
-      "pitch": 8,
-      "volume": 0,
-      "style": "playful and teasing, light comic timing",
-      "pause_after_ms": 450
-    },
-    "excited": {
-      "rate": 12,
-      "pitch": 10,
-      "volume": 8,
-      "style": "excited and energetic, bright",
       "pause_after_ms": 400
     },
+    "hopeful": {
+      "rate": 0,
+      "volume": 0,
+      "pause_after_ms": 400
+    },
+    "playful": {
+      "rate": 4,
+      "volume": 0,
+      "pause_after_ms": 350
+    },
+    "excited": {
+      "rate": 8,
+      "volume": 4,
+      "pause_after_ms": 300
+    },
     "dramatic": {
-      "rate": -10,
-      "pitch": -3,
-      "volume": 6,
-      "style": "dramatic and intense, building to a cliffhanger",
-      "pause_after_ms": 900
+      "rate": -6,
+      "volume": 2,
+      "pause_after_ms": 650
     }
   },
   "stories": [
@@ -102,19 +71,15 @@
       "episode_count": 112,
       "voices": {
         "edge": {
-          "voice": "en-US-AriaNeural",
-          "rate": "+4%",
-          "pitch": "-5Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "2eed489e10c15b7c",
+        "hash": "3dc168f6b8ec0c1c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "One Ring, No Feelings. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "Elena signed the marriage contract with a steady hand. One year, one ring, no feelings."
@@ -147,19 +112,15 @@
       "episode_count": 128,
       "voices": {
         "edge": {
-          "voice": "en-US-GuyNeural",
-          "rate": "-6%",
-          "pitch": "+5Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "52758f27fbaeace9",
+        "hash": "957ee046ded7d5ec",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "He Doesn't Remember Me. <short pause> Episode 1."
-          },
           {
             "mood": "somber",
             "text": "Five years ago, this city took everything from Mara. Her name, her home, her sister."
@@ -192,19 +153,15 @@
       "episode_count": 141,
       "voices": {
         "edge": {
-          "voice": "en-GB-HollieNeural",
-          "rate": "+6%",
-          "pitch": "-3Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "3821ea7a404e3020",
+        "hash": "639f9923fc292449",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Ledger Knows Your Name. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The old pawnshop on Vesper Street keeps a leather ledger no one is ever allowed to read."
@@ -237,19 +194,15 @@
       "episode_count": 119,
       "voices": {
         "edge": {
-          "voice": "en-US-EricNeural",
-          "rate": "+0%",
-          "pitch": "+4Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "14834267d47618f2",
+        "hash": "f5790240420b1c0b",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Star That Steals Memories. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "High above the Ember Court, a star is dying. Only Court Mage Ilyra can hear it weep."
@@ -284,17 +237,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-5%",
-          "pitch": "+5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "0c66be0c999caf7a",
+        "hash": "2d9cf914953baf94",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Isang Kahon, Tatlong Motor. <short pause> Kabanata 1."
-          },
           {
             "mood": "tense",
             "text": "Isang kahon lang ang ihahatid ni Rico sa pier. Simpleng trabaho, sabi nila."
@@ -329,17 +278,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-9%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "deae0922d90bc1b1",
+        "hash": "ea5016248b71d615",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Boses ni Inay sa Lagusan. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa ilalim ng lumang distrito, may pintong hindi nabuksan sa loob ng isang daang taon."
@@ -374,17 +319,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-5%",
-          "pitch": "+3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "9b8a41fed9917937",
+        "hash": "622eb5a2b0fb7052",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Karibal Kong Sinungaling. <short pause> Kabanata 1."
-          },
           {
             "mood": "playful",
             "text": "Tuwing umaga, sa hilagang linya, iisang upuan ang pinag-aagawan nina Mara at Daniel."
@@ -419,17 +360,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-6%",
-          "pitch": "+6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "1e34b01835cbe3b5",
+        "hash": "450317d8ebe25daa",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Nakakulong Kasama ang Bilyonaryo. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa tuktok ng distrito ng salamin, may kasunduang pinirmahan nang walang saksi."
@@ -464,17 +401,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-4%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "1d0beda0f6cdcb9b",
+        "hash": "a9957891099e60fb",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Pitong Pangalan, Isang Paghihiganti. <short pause> Kabanata 1."
-          },
           {
             "mood": "ominous",
             "text": "Limang taon siyang nawala. Ngayong gabi, bumalik siya sa palengke ng gabi, nakasuot ng itim."
@@ -509,17 +442,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-12%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "acd6f225001e2008",
+        "hash": "07916de842fa1823",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Huwag Sagutin ang Ilaw. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sarado na ang istasyon ng ilog pagsapit ng hatinggabi. Pero hindi namamatay ang mga ilaw."
@@ -554,17 +483,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "+4%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "3965427bedc53b46",
+        "hash": "50a4412a5c707b9a",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Nasa Bag Ko ang Ebidensya. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Isang file ang nawala sa mataas na hukuman. Walang nakakaalam kung ano ang laman nito."
@@ -599,17 +524,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-7%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "1147640cee51e871",
+        "hash": "4518d8a8624c7e5c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Pistang Walang Nakakaalam. <short pause> Kabanata 1."
-          },
           {
             "mood": "playful",
             "text": "Sa bayan sa hangganan, iisang desisyon lang ang ginawa ni Kapitan Bert. Isang maling desisyon."
@@ -644,17 +565,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "+5%",
-          "pitch": "-3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "b9f67b3ea809cb9a",
+        "hash": "bdce701459cdbce2",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Parol sa Saradong Silid. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Naka-lock mula sa loob ang silid sa archive. Walang bintana. Walang ibang daan palabas."
@@ -689,17 +606,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "+4%",
-          "pitch": "+6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "2614c4dea8179594",
+        "hash": "068d3eaa85aacc76",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Senyas na Hindi Dapat Marinig. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Isang senyas ang dumating sa mababang distrito. Ipinadala ito labinlimang taon na ang nakararaan."
@@ -738,17 +651,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "+4%",
-          "pitch": "-3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "69f5441070c0b785",
+        "hash": "58171b228316e834",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Anak ng Gobernador, Anak ng Rebelde. <short pause> Kabanata 1."
-          },
           {
             "mood": "dramatic",
             "text": "Taong 1890. Sa daungan, dumating ang barkong may dalang lihim ng dalawang angkan."
@@ -783,17 +692,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "+4%",
-          "pitch": "-9Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "6cce76ad452a9af0",
+        "hash": "d553abd2fb0f8aa1",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Sulat Mula sa Patay. <short pause> Kabanata 1."
-          },
           {
             "mood": "warm",
             "text": "Dalawampung taon nang tahimik ang pamilya Reyes sa lumang distrito. Masaya, buo, payapa."
@@ -828,17 +733,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "+4%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "c5d079c0a1e1c59e",
+        "hash": "1f95b8fab23ad2bc",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Lambak na Wala sa Mapa. <short pause> Kabanata 1."
-          },
           {
             "mood": "excited",
             "text": "Isang mapang hindi tapos, natagpuan sa loob ng lumang santong tanso sa simbahan!"
@@ -873,17 +774,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-5%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "e77b2de7c2642ebc",
+        "hash": "4113cdb4299971ab",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "May Traydor sa Grupo. <short pause> Kabanata 1."
-          },
           {
             "mood": "tense",
             "text": "Malinis dapat ang trabaho. Isang vault sa distrito ng salamin, sampung minuto, walang sugatan."
@@ -918,17 +815,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "+0%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "e02ddc6fbbf9d67b",
+        "hash": "00e6fead3c74ca9d",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Mga Sulat ng Yumao. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Tuwing madaling-araw sa palengke ng gabi, may mga sulat na lumilitaw sa bakanteng puwesto."
@@ -963,17 +856,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-8%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "f0ef90dd886e801b",
+        "hash": "d9f2e0c4ae75407f",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Silid na Bawal Pasukin. <short pause> Kabanata 1."
-          },
           {
             "mood": "warm",
             "text": "Sa istasyon ng ilog, may lumang bahay ng tatlong henerasyon. Si Lola, si Nanay, at si Bea."
@@ -1008,17 +897,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-10%",
-          "pitch": "+3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "2de2ebf8f4c561e7",
+        "hash": "f94443f76dfbc4f3",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Susi sa Huling Tren. <short pause> Kabanata 1."
-          },
           {
             "mood": "warm",
             "text": "Klerk si Joy sa mataas na hukuman. Kape, papeles, at huling tren pauwi. Paulit-ulit, araw-araw."
@@ -1053,17 +938,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-10%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "101a67ecea8a3c20",
+        "hash": "a99e4f885dca5956",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Larawan Ko ang Nasa Sobre. <short pause> Kabanata 1."
-          },
           {
             "mood": "tense",
             "text": "Sanay si Leo sa mga sobre. Ihatid, papirmahan, umalis. Walang tanong, walang problema."
@@ -1098,17 +979,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-9%",
-          "pitch": "-4Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "e7188b95e1088570",
+        "hash": "67361870c91c25aa",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Huwag Buksan ang Itim na Pinto. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa ilalim ng archive, sa pinakamalalim na palapag, may pintuang gawa sa itim na bato."
@@ -1143,17 +1020,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-12%",
-          "pitch": "+8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "d344fed62033f342",
+        "hash": "c661878482c0dba2",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Hindi Aksidente ang Pagkikita Natin. <short pause> Kabanata 1."
-          },
           {
             "mood": "warm",
             "text": "Sa mababang distrito, may tindahan ng lumang radyo. Doon laging nagkakasalubong sina Paolo at Jen."
@@ -1188,17 +1061,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-3%",
-          "pitch": "-9Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "83895b0da8de9164",
+        "hash": "b85c423e5836b774",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ikaw ang Kontrata. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa dulo ng daungan, may mansyong lumilitaw lang kapag kati ang dagat."
@@ -1233,17 +1102,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-10%",
-          "pitch": "+7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "8f5bc373ca21552c",
+        "hash": "6ef2efe5a3e6a305",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Bumalik ang Iniwan Nilang Patay. <short pause> Kabanata 1."
-          },
           {
             "mood": "ominous",
             "text": "Kumikislap ang mga neon sa lumang distrito nang bumaba siya sa huling bus. May dala siyang lumang bag."
@@ -1278,17 +1143,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-10%",
-          "pitch": "+2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "0847ea1a92cba2f3",
+        "hash": "f4b942b5b8b99d8b",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Tumatawag ang Nawawala Kong Kapatid. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Alas-tres ng madaling-araw nang tumunog ang telepono ni Rina. Galing sa hilagang linya."
@@ -1328,12 +1189,8 @@
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "aa7393b23e72ca31",
+        "hash": "8fcc6be2cb539351",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Text Mula sa Patay na Boss. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Isang kontratang bilyon-bilyon ang halaga ang biglang nawala sa distrito ng salamin."
@@ -1368,17 +1225,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-10%",
-          "pitch": "+3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "78b8f355cfd2cee2",
+        "hash": "a76f22dfb5cb3b5c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Chef Kuno si Dodong. <short pause> Kabanata 1."
-          },
           {
             "mood": "playful",
             "text": "Maling jeep ang nasakyan ni Dodong. Sa halip na trabaho, napunta siya sa palengke ng gabi."
@@ -1413,17 +1266,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "+6%",
-          "pitch": "+5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "4e943d13631a89d5",
+        "hash": "df88f33f68d3393a",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Lahat Sila Nagsisinungaling. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa istasyon ng ilog, may silid na naka-lock mula sa loob. Sa loob, isang upuang nakataob."
@@ -1458,17 +1307,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-8%",
-          "pitch": "+6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "f138c10756ed9bc2",
+        "hash": "da7dbbde34c10e11",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Mensahe Mula Bukas. <short pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Sa tulay sa himpapawid ng mataas na hukuman, dumating ang mensaheng ipinadala bukas pa."
@@ -1503,17 +1348,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "+2%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "73d88ccc3c1bd93c",
+        "hash": "0f86dc166629e92d",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Lihim na Pag-ibig, Angkang Magkaaway. <short pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Taong 1872. Sa bayan sa hangganan, matagal nang magkaaway ang angkang Villanueva at Salcedo."
@@ -1546,19 +1387,15 @@
       "episode_count": 220,
       "voices": {
         "edge": {
-          "voice": "en-US-SteffanNeural",
-          "rate": "-5%",
-          "pitch": "+1Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "e743ec2d53ee7759",
+        "hash": "7208f616c660025e",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Fire Was No Accident. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "The Hollis family has kept the city archive for three generations. Quiet. Careful. Proud."
@@ -1591,19 +1428,15 @@
       "episode_count": 111,
       "voices": {
         "edge": {
-          "voice": "en-US-EmmaNeural",
-          "rate": "-3%",
-          "pitch": "-5Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "0ae9fd1483e19ecc",
+        "hash": "5af416d4e85fe487",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Map That Draws Itself. <short pause> Episode 1."
-          },
           {
             "mood": "excited",
             "text": "Juno found the map in a cold room, half-finished and still damp with ink!"
@@ -1636,19 +1469,15 @@
       "episode_count": 125,
       "voices": {
         "edge": {
-          "voice": "en-US-AndrewNeural",
-          "rate": "+1%",
-          "pitch": "-6Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "252b6a29b0646d20",
+        "hash": "5e2071271902c24e",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Pay Up Before Sunrise. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "It was supposed to be easy. One crate, one boat, one quiet night in the harbor."
@@ -1681,19 +1510,15 @@
       "episode_count": 172,
       "voices": {
         "edge": {
-          "voice": "en-US-MichelleNeural",
-          "rate": "+5%",
-          "pitch": "-1Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "870bd1c8bfb6e424",
+        "hash": "e2643395057e1df3",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Letters From the Dead. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "In the old quarter, notes began appearing on doorsteps at dawn. Folded. Unsigned."
@@ -1726,19 +1551,15 @@
       "episode_count": 180,
       "voices": {
         "edge": {
-          "voice": "en-US-BrianNeural",
-          "rate": "-3%",
-          "pitch": "+7Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-2%",
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "00331b4b6b30954f",
+        "hash": "77efe60cb260ce88",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Lady in the Attic. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "Grandma, Mom, and little Pip share one creaky house beside the north line."
@@ -1771,19 +1592,15 @@
       "episode_count": 227,
       "voices": {
         "edge": {
-          "voice": "en-GB-OliverNeural",
-          "rate": "+5%",
-          "pitch": "-2Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "a0fe01149b7135b8",
+        "hash": "8f37fcee43fe2795",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Under One Umbrella. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "In the glass district, the rain makes every lit window glow like a little palace."
@@ -1816,19 +1633,15 @@
       "episode_count": 232,
       "voices": {
         "edge": {
-          "voice": "en-US-AvaNeural",
-          "rate": "-6%",
-          "pitch": "+7Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "364e7139afaec7e9",
+        "hash": "2fc1ab785c687c11",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Package That Hums. <short pause> Episode 1."
-          },
           {
             "mood": "excited",
             "text": "Kai's job was simple: grab the package, cross the night market, deliver by ten."
@@ -1861,19 +1674,15 @@
       "episode_count": 114,
       "voices": {
         "edge": {
-          "voice": "en-US-RogerNeural",
-          "rate": "-11%",
-          "pitch": "-9Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-2%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "5cd55eda480534a7",
+        "hash": "94c391de37636f3c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Before the River Rises. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Deep beneath the river station, something old is waking. The tiles begin to sweat salt."
@@ -1906,19 +1715,15 @@
       "episode_count": 140,
       "voices": {
         "edge": {
-          "voice": "en-US-ChristopherNeural",
-          "rate": "-9%",
-          "pitch": "-2Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "79fcb111dde865ee",
+        "hash": "6c11d9a76d85683a",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Objection, Sweetheart. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "Iris and Callum argue cases at the high court like they were born to annoy each other."
@@ -1951,19 +1756,15 @@
       "episode_count": 202,
       "voices": {
         "edge": {
-          "voice": "en-US-JennyNeural",
-          "rate": "+1%",
-          "pitch": "-3Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "6378b1dca59d7e3a",
+        "hash": "d5fb17bc00f98de7",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Locked In With the Heir. <short pause> Episode 1."
-          },
           {
             "mood": "tense",
             "text": "The office door clicks shut. Locked. In a border town with no locksmith till morning."
@@ -1996,19 +1797,15 @@
       "episode_count": 192,
       "voices": {
         "edge": {
-          "voice": "en-GB-HollieNeural",
+          "voice": "en-US-AvaMultilingualNeural",
           "rate": "-2%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "93fab8301e3a4723",
+        "hash": "b466fd15574b6bbe",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Bride Who Came Back. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "She walks into the city archive wearing white, like a bride with nowhere to be."
@@ -2041,19 +1838,15 @@
       "episode_count": 124,
       "voices": {
         "edge": {
-          "voice": "en-US-EricNeural",
-          "rate": "+3%",
-          "pitch": "+5Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "364607329154dd0a",
+        "hash": "62c3a1f4cce7c2da",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Don't Answer the Streetlights. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "In the lower wards, the old streetlights never go out. Not even long after midnight, in the fog."
@@ -2086,19 +1879,15 @@
       "episode_count": 156,
       "voices": {
         "edge": {
-          "voice": "en-US-RogerNeural",
-          "rate": "-10%",
-          "pitch": "+3Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "e3de165df1181925",
+        "hash": "8ed159c2da76eece",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Framed by Morning. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Dana only went to the harbor office to drop off a delivery. Nothing more."
@@ -2131,19 +1920,15 @@
       "episode_count": 176,
       "voices": {
         "edge": {
-          "voice": "en-GB-OliverNeural",
-          "rate": "+4%",
-          "pitch": "+5Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "45c096653463c1d9",
+        "hash": "cc4f857c2f009b21",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Cuffed to the Parade. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "Benny only wanted to win a bet. So he wore the mayor's golden handcuffs to brunch."
@@ -2176,19 +1961,15 @@
       "episode_count": 205,
       "voices": {
         "edge": {
-          "voice": "en-US-AriaNeural",
-          "rate": "+3%",
-          "pitch": "-9Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "2b4da9608072c0ce",
+        "hash": "e3b43b223d357750",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Someone Won't See Opening Night. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The theater on the north line held its final rehearsal behind locked doors."
@@ -2221,19 +2002,15 @@
       "episode_count": 228,
       "voices": {
         "edge": {
-          "voice": "en-US-GuyNeural",
-          "rate": "+6%",
-          "pitch": "+6Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-2%",
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "f6ef01bad8427944",
+        "hash": "dd01ef2271a63835",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Stop Listening. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The signal reached the glass district twelve years too late. Nobody knows who sent it."
@@ -2266,19 +2043,15 @@
       "episode_count": 119,
       "voices": {
         "edge": {
-          "voice": "en-US-SteffanNeural",
-          "rate": "-4%",
-          "pitch": "+4Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "4597ea98e02d25ba",
+        "hash": "46b089bc050fe363",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Forbidden Fan. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Lanterns sway over the night market as the dynasty's spies drift through the crowd."
@@ -2311,19 +2084,15 @@
       "episode_count": 130,
       "voices": {
         "edge": {
-          "voice": "en-US-EmmaNeural",
-          "rate": "-2%",
-          "pitch": "+1Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "4d2ef22c302bae65",
+        "hash": "364372b60f385520",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "What Sami Drew. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "The Reyes family runs a tiny noodle stand at the river station. Loud, loving, close."
@@ -2356,19 +2125,15 @@
       "episode_count": 168,
       "voices": {
         "edge": {
-          "voice": "en-US-ChristopherNeural",
-          "rate": "-6%",
-          "pitch": "+6Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "14ddb3c4be31b7db",
+        "hash": "ba18c0fad04593d1",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Road That Disappeared. <short pause> Episode 1."
-          },
           {
             "mood": "excited",
             "text": "Three best friends, one rusty compass, and a whole summer with nothing left to lose!"
@@ -2401,19 +2166,15 @@
       "episode_count": 182,
       "voices": {
         "edge": {
-          "voice": "en-US-AvaNeural",
-          "rate": "+4%",
-          "pitch": "-10Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "118d27ea8ad8fa2d",
+        "hash": "849a6c1d4fcd5cf8",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Shattered Alibi. <short pause> Episode 1."
-          },
           {
             "mood": "tense",
             "text": "Marco planned the job down to the second. In and out. Nobody gets hurt."
@@ -2446,19 +2207,15 @@
       "episode_count": 229,
       "voices": {
         "edge": {
-          "voice": "en-US-MichelleNeural",
-          "rate": "-3%",
-          "pitch": "-7Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-2%",
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "56aa10a63d73a982",
+        "hash": "1d0f934e789a05b2",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Notes From Mom. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Thunder rolls over the archive, and small notes begin appearing between the files."
@@ -2491,19 +2248,15 @@
       "episode_count": 237,
       "voices": {
         "edge": {
-          "voice": "en-US-AndrewNeural",
-          "rate": "+0%",
-          "pitch": "+4Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "b90e546321c53657",
+        "hash": "6b806a50281f129c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Letter That Won't Stay Put. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "In the lower wards, three generations share one tiny kitchen and one very loud table."
@@ -2536,19 +2289,15 @@
       "episode_count": 137,
       "voices": {
         "edge": {
-          "voice": "en-US-JennyNeural",
-          "rate": "+6%",
-          "pitch": "-9Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "f483a7ed6d49a10e",
+        "hash": "f4a3f908ae944b2c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Same Platform, Same Time. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "Every night, Leo audits receipts at the harbor office and catches the late train home."
@@ -2581,19 +2330,15 @@
       "episode_count": 142,
       "voices": {
         "edge": {
-          "voice": "en-US-BrianNeural",
-          "rate": "-12%",
-          "pitch": "+4Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "3cbacf9f9f8ba88d",
+        "hash": "9f7fbd147ba1b89e",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "You Are the Alarm. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "Routine pickup. That's what the dispatcher told Tess. Grab a radio, bring it back."
@@ -2626,19 +2371,15 @@
       "episode_count": 227,
       "voices": {
         "edge": {
-          "voice": "en-US-AndrewNeural",
-          "rate": "-3%",
-          "pitch": "-4Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "4c8b016afabd9297",
+        "hash": "32c23dfc57ccea00",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Last Train Below. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Beneath the north line lies a platform no train has stopped at in a hundred years."
@@ -2671,19 +2412,15 @@
       "episode_count": 106,
       "voices": {
         "edge": {
-          "voice": "en-US-RogerNeural",
-          "rate": "+1%",
-          "pitch": "-8Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "2adaa3c9ec602c2a",
+        "hash": "057e8b99952dd470",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Someone Broke Us Up. <short pause> Episode 1."
-          },
           {
             "mood": "somber",
             "text": "Three years after the breakup, Leah sees him again on a rainy harbor dock."
@@ -2716,19 +2453,15 @@
       "episode_count": 168,
       "voices": {
         "edge": {
-          "voice": "en-US-ChristopherNeural",
-          "rate": "-8%",
-          "pitch": "+7Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "b4587c1f7467ca21",
+        "hash": "34556296ca2927bc",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Billionaire and the Dumpling Girl. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The deal was supposed to be quiet. A signature in a suite above the night market."
@@ -2761,19 +2494,15 @@
       "episode_count": 158,
       "voices": {
         "edge": {
-          "voice": "en-US-JennyNeural",
-          "rate": "-8%",
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-4%",
           "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "53b612527d49e3ae",
+        "hash": "8a620acd2a741087",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "No Forgiveness. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "She steps onto the river station platform with a single iron orchid pinned to her coat."
@@ -2806,19 +2535,15 @@
       "episode_count": 181,
       "voices": {
         "edge": {
-          "voice": "en-GB-OliverNeural",
-          "rate": "+0%",
-          "pitch": "-1Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "a7d00cf60c2c36eb",
+        "hash": "9288e87be58de321",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Two on the Monitor. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "At the high court, the lights stay on past midnight. Mia, the night clerk, is used to it."
@@ -2851,19 +2576,15 @@
       "episode_count": 213,
       "voices": {
         "edge": {
-          "voice": "en-US-BrianNeural",
-          "rate": "-1%",
-          "pitch": "-6Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "ee3032c4d27b245e",
+        "hash": "1fe4f8ff04fe2a03",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Tape They Want Forgotten. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The recording vanished from the border town's archive overnight, without a trace."
@@ -2896,19 +2617,15 @@
       "episode_count": 233,
       "voices": {
         "edge": {
-          "voice": "en-US-MichelleNeural",
+          "voice": "en-US-AvaMultilingualNeural",
           "rate": "-2%",
-          "pitch": "+1Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "68a943ac38b31ba8",
+        "hash": "f1f73638963adc97",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "One Wrong Invitation. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "Gus sent one invitation. Just one tiny invitation. To the wrong person in the archive."
@@ -2941,19 +2658,15 @@
       "episode_count": 115,
       "voices": {
         "edge": {
-          "voice": "en-US-AriaNeural",
-          "rate": "-2%",
-          "pitch": "+7Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "e4d238652b6fd3e3",
+        "hash": "266c88ab860d1533",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Reel That Shows Tomorrow. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The studio in the lower wards was locked from the inside. The engineer had vanished."
@@ -2988,17 +2701,13 @@
         "edge": {
           "voice": "es-MX-DaliaNeural",
           "rate": "-4%",
-          "pitch": "-9Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "96e0201bac75a794",
+        "hash": "0b70cde0ff8cd8c3",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "No Escuches la Señal. <short pause> Episodio 1."
-          },
           {
             "mood": "mysterious",
             "text": "La señal llegó a las tres de la mañana, desde una corte alta que ya no existe. Llevaba once años viajando hacia nosotros."
@@ -3033,17 +2742,13 @@
         "edge": {
           "voice": "es-ES-ElviraNeural",
           "rate": "+5%",
-          "pitch": "-1Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "33a8c21c56634e49",
+        "hash": "b576855d34461a18",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "El Enemigo que Amé. <short pause> Episodio 1."
-          },
           {
             "mood": "somber",
             "text": "El invierno llegó temprano al pueblo fronterizo, y con él, un extraño que pidió refugio sin decir su nombre."
@@ -3078,17 +2783,13 @@
         "edge": {
           "voice": "es-ES-XimenaNeural",
           "rate": "-11%",
-          "pitch": "-3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "9128e7ab76d7d6bd",
+        "hash": "3bbef302c23d0025",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "El Incendio No Fue un Accidente. <short pause> Episodio 1."
-          },
           {
             "mood": "somber",
             "text": "Durante treinta años, mi familia cuidó el archivo de la ciudad. Guardábamos los secretos de todos, menos los nuestros."
@@ -3123,17 +2824,13 @@
         "edge": {
           "voice": "es-MX-JorgeNeural",
           "rate": "-3%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "a1bfee6da11faba5",
+        "hash": "ed083392f6dbdddb",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "La Tierra que No Existe. <short pause> Episodio 1."
-          },
           {
             "mood": "mysterious",
             "text": "El mapa apareció cosido dentro de un abrigo viejo, en el mercado de los barrios bajos. Solo era la mitad."
@@ -3168,17 +2865,13 @@
         "edge": {
           "voice": "es-ES-AlvaroNeural",
           "rate": "-11%",
-          "pitch": "-1Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "9718c933bcbcea6a",
+        "hash": "07ea879985f40923",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Hasta Medianoche para Pagar. <short pause> Episodio 1."
-          },
           {
             "mood": "tense",
             "text": "Era un trabajo limpio. Entrar al almacén del puerto, cambiar una caja y salir antes del amanecer."
@@ -3213,17 +2906,13 @@
         "edge": {
           "voice": "es-MX-JorgeNeural",
           "rate": "-7%",
-          "pitch": "+4Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "871540f2cfd3dee9",
+        "hash": "fddaf1a94914fd6f",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Cartas de los Muertos. <short pause> Episodio 1."
-          },
           {
             "mood": "mysterious",
             "text": "La primera nota apareció en la panadería del barrio viejo, con la letra de don Ernesto. Él murió hace diez años."
@@ -3258,17 +2947,13 @@
         "edge": {
           "voice": "es-ES-XimenaNeural",
           "rate": "-7%",
-          "pitch": "+5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "962fb8df445c98b3",
+        "hash": "a1b183b7b129a333",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Pasos en el Ático. <short pause> Episodio 1."
-          },
           {
             "mood": "warm",
             "text": "En la casa de la línea norte viven tres generaciones. El abuelo dibuja mapas, mamá cocina para todos, y yo sueño con irme."
@@ -3303,17 +2988,13 @@
         "edge": {
           "voice": "es-ES-ElviraNeural",
           "rate": "-4%",
-          "pitch": "+8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "31b70977bb85d00d",
+        "hash": "c5dd54493f6aa5cd",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Bajo el Mismo Paraguas. <short pause> Episodio 1."
-          },
           {
             "mood": "warm",
             "text": "En el distrito de cristal, la lluvia siempre llega a las seis. Justo cuando el tren de la tarde se retrasa otra vez."
@@ -3348,17 +3029,13 @@
         "edge": {
           "voice": "es-ES-AlvaroNeural",
           "rate": "+3%",
-          "pitch": "+6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "17f5495de3cf039a",
+        "hash": "e4a80aa164d250c8",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "La Foto en el Sobre. <short pause> Episodio 1."
-          },
           {
             "mood": "tense",
             "text": "Era un encargo rutinario. Entregar un sobre en el mercado nocturno y desaparecer antes de las once."
@@ -3393,17 +3070,13 @@
         "edge": {
           "voice": "es-MX-DaliaNeural",
           "rate": "-3%",
-          "pitch": "+5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "58cc02c09d155572",
+        "hash": "556202b9977c4b42",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "El Mapa de Ceniza. <short pause> Episodio 1."
-          },
           {
             "mood": "mysterious",
             "text": "Bajo la estación del río duerme un hechizo más viejo que la ciudad. Anoche, por fin, despertó."
@@ -3438,17 +3111,13 @@
         "edge": {
           "voice": "ko-KR-SunHiNeural",
           "rate": "-1%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "06f0f3852df6e054",
+        "hash": "d84596ca5666bbc4",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "그는 처음부터 알고 있었다. <short pause> 1화."
-          },
           {
             "mood": "tense",
             "text": "고등법원 복도에서 또 그를 마주쳤다. 오늘도 우리는 서로 반대편 변호인이다."
@@ -3483,17 +3152,13 @@
         "edge": {
           "voice": "ko-KR-HyunsuMultilingualNeural",
           "rate": "+5%",
-          "pitch": "+6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "d7c0722b1eaf6df4",
+        "hash": "f0d5d99c064a5f5e",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "재벌 후계자와 갇힌 밤. <short pause> 1화."
-          },
           {
             "mood": "mysterious",
             "text": "국경 마을의 낡은 사무실. 그곳에서 조용한 거래 하나가 오가기로 했다."
@@ -3528,17 +3193,13 @@
         "edge": {
           "voice": "ko-KR-InJoonNeural",
           "rate": "-5%",
-          "pitch": "-5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "c9f86002a1494af9",
+        "hash": "4374f25b8dea8ff1",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "일곱 개의 이름. <short pause> 1화."
-          },
           {
             "mood": "somber",
             "text": "칠 년 전, 나는 결혼식 날 모든 것을 잃었다. 신랑도, 가족의 이름도."
@@ -3573,17 +3234,13 @@
         "edge": {
           "voice": "ko-KR-InJoonNeural",
           "rate": "-7%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "8aee75e6041ab8b5",
+        "hash": "5a9eb5ece419c2aa",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "깜빡이는 불빛에 대답하지 마. <short pause> 1화."
-          },
           {
             "mood": "mysterious",
             "text": "하층 지구의 가로등은 자정이 지나도 꺼지지 않는다. 아무도 이유를 묻지 않는다."
@@ -3618,17 +3275,13 @@
         "edge": {
           "voice": "ko-KR-HyunsuMultilingualNeural",
           "rate": "-1%",
-          "pitch": "-9Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "bf07890a3e37d680",
+        "hash": "94df17a43252fe12",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "혼자 나오라는 문자. <short pause> 1화."
-          },
           {
             "mood": "tense",
             "text": "남쪽 부두에서 파일 하나가 사라졌다. 그날 밤 그곳에 있던 사람은 나뿐이었다."
@@ -3663,17 +3316,13 @@
         "edge": {
           "voice": "ko-KR-SunHiNeural",
           "rate": "-11%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "02c7c1f1776bd35a",
+        "hash": "de902d1cdbc12572",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "신랑과 수갑이 채워졌다. <short pause> 1화."
-          },
           {
             "mood": "playful",
             "text": "옛 지구 골목에서 나는 인생 최악의 결정을 내렸다. 장난감 가게에서 금색 수갑을 샀다."
@@ -3708,17 +3357,13 @@
         "edge": {
           "voice": "ko-KR-SunHiNeural",
           "rate": "-7%",
-          "pitch": "+7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "2ac5f096e539ec6d",
+        "hash": "1810f2eb4b8b6eed",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "대본 속 내 글씨. <short pause> 1화."
-          },
           {
             "mood": "mysterious",
             "text": "북쪽 노선 끝의 작은 극장. 마지막 리허설 전날 밤, 연출가가 잠긴 방에서 사라졌다."
@@ -3753,17 +3398,13 @@
         "edge": {
           "voice": "ko-KR-HyunsuMultilingualNeural",
           "rate": "-3%",
-          "pitch": "-2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "6151e5c00e38aa3b",
+        "hash": "20031d58ac930ba6",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "내 목소리로 속삭이는 신호. <short pause> 1화."
-          },
           {
             "mood": "mysterious",
             "text": "유리 지구에서 보낸 신호가 칠 년 늦게 도착했다. 발신지는 이미 사라진 연구소였다."
@@ -3798,17 +3439,13 @@
         "edge": {
           "voice": "ja-JP-NanamiNeural",
           "rate": "-11%",
-          "pitch": "+8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "d701da54df4fe589",
+        "hash": "cc139cd60cb0a485",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "敵国の皇子に恋をした。 <short pause> 第1話。"
-          },
           {
             "mood": "mysterious",
             "text": "提灯の灯る夜市で、私は見知らぬ男と杯を交わした。それが敵国の皇子だとも知らずに。"
@@ -3843,17 +3480,13 @@
         "edge": {
           "voice": "ja-JP-KeitaNeural",
           "rate": "-1%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "da8feffbbe2422f3",
+        "hash": "3a201c6e638a1cf8",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "二十年前の切符。 <short pause> 第1話。"
-          },
           {
             "mood": "warm",
             "text": "川の駅のそばで、私たち家族は小さな食堂を営んできた。毎朝、父が一番に灯りをつける。"
@@ -3888,17 +3521,13 @@
         "edge": {
           "voice": "ja-JP-NanamiNeural",
           "rate": "-9%",
-          "pitch": "-5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "776d67a0a76d66c6",
+        "hash": "fcba25f17c71f279",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "私たちの名が刻まれた島。 <short pause> 第1話。"
-          },
           {
             "mood": "mysterious",
             "text": "高等法院の書庫で、書きかけの地図を見つけた。そこには、存在しないはずの島が描かれていた。"
@@ -3933,17 +3562,13 @@
         "edge": {
           "voice": "ja-JP-KeitaNeural",
           "rate": "+4%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "659a5cf2bd8caea9",
+        "hash": "17094e72ce919d0d",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "空の金庫と私の名前。 <short pause> 第1話。"
-          },
           {
             "mood": "tense",
             "text": "国境の町での仕事は、きれいに終わるはずだった。金庫を開け、夜明け前に消えるだけ。"
@@ -3978,17 +3603,13 @@
         "edge": {
           "voice": "ja-JP-NanamiNeural",
           "rate": "-2%",
-          "pitch": "-4Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "6d6c29605c9b38cd",
+        "hash": "3fafe62dee1d351c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "死者からの書き置き。 <short pause> 第1話。"
-          },
           {
             "mood": "mysterious",
             "text": "雷の夜から、記録庫に書き置きが現れるようになった。差出人は、とうに亡くなった人々だ。"
@@ -4023,17 +3644,13 @@
         "edge": {
           "voice": "ja-JP-KeitaNeural",
           "rate": "-1%",
-          "pitch": "-5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "322829ef7f9ab1e1",
+        "hash": "279242b4822eda9b",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "三階の足音。 <short pause> 第1話。"
-          },
           {
             "mood": "warm",
             "text": "下層区の古い家に、三世代が肩を寄せて暮らしている。祖母の煮物の匂いが、毎晩家じゅうに広がる。"
@@ -4068,17 +3685,13 @@
         "edge": {
           "voice": "ja-JP-NanamiNeural",
           "rate": "+5%",
-          "pitch": "+3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "e8864113bc716156",
+        "hash": "494fb224d2519be1",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "五分遅れの恋。 <short pause> 第1話。"
-          },
           {
             "mood": "warm",
             "text": "港町に引っ越して一か月。朝の電車は、今日も五分遅れている。"
@@ -4113,17 +3726,13 @@
         "edge": {
           "voice": "ja-JP-KeitaNeural",
           "rate": "+3%",
-          "pitch": "-4Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "aea6e78b43e8cd55",
+        "hash": "41642a36b20946f9",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "箱が私の名を呼ぶ。 <short pause> 第1話。"
-          },
           {
             "mood": "tense",
             "text": "旧市街での仕事は、ありふれた配達のはずだった。小さな箱を一つ、川向こうへ届けるだけ。"
@@ -4158,17 +3767,13 @@
         "edge": {
           "voice": "id-ID-GadisNeural",
           "rate": "-6%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "74cf2e6339cc8c13",
+        "hash": "ae40a57c93a0866c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Peta dari Abu. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Di bawah jalur utara, ada peron yang tak pernah tercatat di peta mana pun. Malam ini, lampunya menyala sendiri."
@@ -4203,17 +3808,13 @@
         "edge": {
           "voice": "id-ID-ArdiNeural",
           "rate": "+6%",
-          "pitch": "-3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "880976b1cd1af904",
+        "hash": "67ebe605b21650d9",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Aku Dikirim untuk Menjatuhkanmu. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "Di distrik kaca, setiap dinding memantulkan rahasia. Nadia dan Arga sudah tiga kali berpapasan minggu ini."
@@ -4248,17 +3849,13 @@
         "edge": {
           "voice": "id-ID-GadisNeural",
           "rate": "-10%",
-          "pitch": "-5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "f707d524577b98cd",
+        "hash": "304e9b216e470d42",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Kontrak dengan Sang CEO. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Pasar malam selalu ramai, tapi kesepakatan itu dibuat dalam sunyi, di balik tenda berlampu biru."
@@ -4293,17 +3890,13 @@
         "edge": {
           "voice": "id-ID-ArdiNeural",
           "rate": "-7%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "2ad0e7cffe6838b4",
+        "hash": "e87b7486b8605fd7",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Tujuh Nama untuk Dibalas. <short pause> Episode 1."
-          },
           {
             "mood": "somber",
             "text": "Sepuluh tahun lalu, stasiun sungai ini merenggut segalanya dari Sekar: rumah, nama, dan ayahnya."
@@ -4338,17 +3931,13 @@
         "edge": {
           "voice": "id-ID-ArdiNeural",
           "rate": "-6%",
-          "pitch": "-7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "666d7692e97a53d4",
+        "hash": "dfa25dc9d9bd5ec7",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Kursi Terdakwa yang Kosong. <short pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "Pengadilan tinggi seharusnya gelap setelah tengah malam. Tapi lampu di ruang sidang tiga tetap menyala."
@@ -4383,17 +3972,13 @@
         "edge": {
           "voice": "id-ID-GadisNeural",
           "rate": "+4%",
-          "pitch": "+7Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "d60634f9a87f97e9",
+        "hash": "8a9e4b0ea86a47ad",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Jangan Percaya Polisi. <short pause> Episode 1."
-          },
           {
             "mood": "tense",
             "text": "Di kota perbatasan, sebuah berkas menghilang dari kantor arsip. Anehnya, tak ada yang melapor."
@@ -4433,12 +4018,8 @@
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "5124da8db3797ce4",
+        "hash": "9ced1ab9c2646a5d",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Magang Paling Kacau. <short pause> Episode 1."
-          },
           {
             "mood": "playful",
             "text": "Tio hanya ingin satu hal: menyelesaikan magang di arsip kota tanpa masalah."
@@ -4473,17 +4054,13 @@
         "edge": {
           "voice": "zh-CN-YunxiNeural",
           "rate": "-3%",
-          "pitch": "+4Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "3adaa39996e7d928",
+        "hash": "c9f0d52ce0f80a30",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "门缝里的警号。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "下层街区的雨，总是下得没完没了。那间屋子，已经锁了整整七天。"
@@ -4522,17 +4099,13 @@
         "edge": {
           "voice": "zh-CN-XiaoxiaoNeural",
           "rate": "+5%",
-          "pitch": "-9Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "ee2000f3a827b7cd",
+        "hash": "7dbc4d3e09eecff7",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "镜子里的陌生人。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "港口的接收站收到了一段信号。按记录，它早在六年前就该抵达。"
@@ -4569,19 +4142,15 @@
       "episode_count": 199,
       "voices": {
         "edge": {
-          "voice": "zh-CN-YunyangNeural",
-          "rate": "-8%",
+          "voice": "zh-CN-XiaoyiNeural",
+          "rate": "-4%",
           "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "d1fea2c63a470e82",
+        "hash": "e44c74088d5ce539",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "与我同谋。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "旧城区的钟声响了三下，宫门在夜色中缓缓关闭。"
@@ -4618,19 +4187,15 @@
       "episode_count": 210,
       "voices": {
         "edge": {
-          "voice": "zh-CN-YunjianNeural",
-          "rate": "-10%",
-          "pitch": "-8Hz"
+          "voice": "zh-CN-YunxiNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "a260b33379d1ba5f",
+        "hash": "f8335e9820c8c1d8",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "母亲的来信。 <short pause> 第1集。"
-          },
           {
             "mood": "warm",
             "text": "北线的小镇上，陈家的面馆开了二十年。每天清晨，汤锅总是最先热起来。"
@@ -4669,17 +4234,13 @@
         "edge": {
           "voice": "zh-CN-XiaoyiNeural",
           "rate": "-1%",
-          "pitch": "+2Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Kore"
       },
       "episode1": {
-        "hash": "82c85f855df5ea2e",
+        "hash": "517ffbb46ff88123",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "刻着我们名字的城。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "那张地图只画了一半，边缘像被火烧过。没有人知道，它为何停在玻璃区的尽头。"
@@ -4718,17 +4279,13 @@
         "edge": {
           "voice": "zh-CN-XiaoyiNeural",
           "rate": "+0%",
-          "pitch": "+3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "e6c628a2cf271c19",
+        "hash": "3c8e9d5f4305c10b",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "今晚，轮到你还了。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "夜市的灯笼刚刚亮起，老周接下了一单最简单的活。"
@@ -4772,12 +4329,8 @@
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "8236cb2784b96817",
+        "hash": "099827e5d85cb47d",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "亡者的字条。 <short pause> 第1集。"
-          },
           {
             "mood": "mysterious",
             "text": "河站的末班车开走后，候车室总会多出一张字条。没有人看见是谁放的。"
@@ -4814,19 +4367,15 @@
       "episode_count": 128,
       "voices": {
         "edge": {
-          "voice": "en-US-ChristopherNeural",
-          "rate": "-12%",
-          "pitch": "-8Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "fd501e8b696f676a",
+        "hash": "7b719554f24f7fd9",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Hollow Hour. <long pause> Episode 1."
-          },
           {
             "mood": "ominous",
             "text": "In Marrow Creek, every clock stops at exactly three seventeen in the morning. Every single one."
@@ -4859,19 +4408,15 @@
       "episode_count": 117,
       "voices": {
         "edge": {
-          "voice": "en-GB-RyanNeural",
-          "rate": "-10%",
-          "pitch": "-6Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-2%",
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "9df1de3241340029",
+        "hash": "8f12c9b20e17803f",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Room Below Nine. <long pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The Albright Hotel has nine floors. Everyone knows that. The elevator only has nine buttons."
@@ -4904,19 +4449,15 @@
       "episode_count": 134,
       "voices": {
         "edge": {
-          "voice": "en-GB-SoniaNeural",
-          "rate": "-12%",
-          "pitch": "-6Hz"
+          "voice": "en-US-BrianMultilingualNeural",
+          "rate": "-1%",
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "b2cac934575efb7b",
+        "hash": "ee57a8566dec064c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Lullaby Tape. <long pause> Episode 1."
-          },
           {
             "mood": "tender",
             "text": "Little Oliver won't sleep unless Nadia plays the old cassette from the drawer. A woman, humming softly."
@@ -4949,19 +4490,15 @@
       "episode_count": 122,
       "voices": {
         "edge": {
-          "voice": "en-US-RogerNeural",
-          "rate": "-10%",
-          "pitch": "-9Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Enceladus"
       },
       "episode1": {
-        "hash": "15519dd7adb44f60",
+        "hash": "5fa9dee62f4892a1",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Mirror Debt. <long pause> Episode 1."
-          },
           {
             "mood": "mysterious",
             "text": "The flat on Greyward Lane is half the usual rent. Every mirror is covered in black cloth."
@@ -4994,19 +4531,15 @@
       "episode_count": 141,
       "voices": {
         "edge": {
-          "voice": "en-US-AvaNeural",
-          "rate": "-14%",
-          "pitch": "-7Hz"
+          "voice": "en-US-EmmaMultilingualNeural",
+          "rate": "-4%",
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "0238a1715a9e0740",
+        "hash": "9e52b9872d212e8e",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Drowned Choir. <long pause> Episode 1."
-          },
           {
             "mood": "somber",
             "text": "In 1962, the valley village of Elden was flooded to build a reservoir. Two hundred homes, gone under the water."
@@ -5041,17 +4574,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-12%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "2d8c1874d3e29fa4",
+        "hash": "10bd3a7cfaa603af",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Huling Lamay. <long pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Tatlong gabi nang nakaburol si Lolo Isko. Tahimik ang lahat, maliban sa kaluskos ng mga baraha."
@@ -5086,17 +4615,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-12%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Achernar"
       },
       "episode1": {
-        "hash": "188ef482dbbd6134",
+        "hash": "650c3fc9d4be4b94",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Kampana ng Hatinggabi. <long pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Limampung taon nang walang kampana ang lumang kapilya sa San Roque. Ninakaw daw, noong panahon ng digmaan."
@@ -5131,17 +4656,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-14%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "7e6dbc20d6dc77c9",
+        "hash": "5899cf2a769641ca",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Manika ni Lola. <long pause> Kabanata 1."
-          },
           {
             "mood": "tender",
             "text": "Pagkamatay ni Lola Pacing, ang tanging iniwan niya kay Lira ay isang lumang manika, nakabalot sa puting panyo."
@@ -5176,17 +4697,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-10%",
-          "pitch": "-10Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "20c92da29cf8cfd8",
+        "hash": "9b8bcc7ee13ef036",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Tiktik sa Bubong. <long pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Pitong buwan nang buntis si Maya nang lumipat sila sa bahay ng biyenan niya sa San Lucio."
@@ -5221,17 +4738,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-14%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algieba"
       },
       "episode1": {
-        "hash": "e55dd1c7a3f048ea",
+        "hash": "3c7586812fcfe5de",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Puting Balete. <long pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Alas-dos ng madaling-araw. Pauwi na si Mang Ruben nang may pumara sa tapat ng malaking puno ng balete."
@@ -5264,19 +4777,15 @@
       "episode_count": 126,
       "voices": {
         "edge": {
-          "voice": "en-US-GuyNeural",
-          "rate": "-6%",
-          "pitch": "-4Hz"
+          "voice": "en-US-AvaMultilingualNeural",
+          "rate": "-5%",
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "c796698052d442be",
+        "hash": "a7f891fd7a2fabfe",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "The Quiet Witness. <short pause> Episode 1."
-          },
           {
             "mood": "somber",
             "text": "A councilman lies dead in a parking garage downtown. No cameras. No prints. One witness."
@@ -5309,19 +4818,15 @@
       "episode_count": 118,
       "voices": {
         "edge": {
-          "voice": "en-GB-ThomasNeural",
+          "voice": "en-US-BrianMultilingualNeural",
           "rate": "-4%",
-          "pitch": "-5Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Gacrux"
       },
       "episode1": {
-        "hash": "80cd8066adef8fdf",
+        "hash": "22eaa7d3e269a26f",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Blackout Job. <short pause> Episode 1."
-          },
           {
             "mood": "tense",
             "text": "At nine forty-two p.m., the whole city goes dark. Exactly as Marcus planned it."
@@ -5354,19 +4859,15 @@
       "episode_count": 133,
       "voices": {
         "edge": {
-          "voice": "en-US-MichelleNeural",
-          "rate": "-6%",
-          "pitch": "-4Hz"
+          "voice": "en-US-AndrewMultilingualNeural",
+          "rate": "-3%",
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "e325c12db59332ae",
+        "hash": "41deb2131db382bb",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Dead Drop Avenue. <short pause> Episode 1."
-          },
           {
             "mood": "warm",
             "text": "Rule one for a courier: never ask what you carry. Tess has followed that rule for six years."
@@ -5401,17 +4902,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-6%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Orus"
       },
       "episode1": {
-        "hash": "28fbd659f5c34ec4",
+        "hash": "ba4c9323d77eaf47",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Ikatlong Bala. <short pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Alas-onse ng gabi. Dalawang putok ang gumising sa buong Barangay San Isidro."
@@ -5446,17 +4943,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-6%",
-          "pitch": "-3Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Iapetus"
       },
       "episode1": {
-        "hash": "f38d189ba50b47e8",
+        "hash": "b459bb00e683ebc8",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Lihim ng Divisoria. <short pause> Kabanata 1."
-          },
           {
             "mood": "warm",
             "text": "Dalawampung taon nang nagtitinda si Aling Rosa ng tela sa Divisoria. Kilala niya ang bawat eskinita."
@@ -5491,17 +4984,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-12%",
-          "pitch": "-10Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Charon"
       },
       "episode1": {
-        "hash": "c5faef7d3b467fd0",
+        "hash": "cb377dd3eb082be7",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Baliktad ang Repleksyon Mo. <long pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Bagong nurse si Ben sa Baryo Malinao. Tahimik ang lugar. Masyadong tahimik. Walang kahit isang aso."
@@ -5540,17 +5029,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-12%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Despina"
       },
       "episode1": {
-        "hash": "23cb35c3f97525ed",
+        "hash": "3e1def3a296525e6",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Nasaan ang Kalahati Ko?. <long pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Mura ang upa sa boarding house ni Aling Tessa. May isang patakaran lang: bawal bumaba sa kusina pagkalipas ng hatinggabi."
@@ -5589,17 +5074,13 @@
         "edge": {
           "voice": "fil-PH-AngeloNeural",
           "rate": "-14%",
-          "pitch": "-8Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Sulafat"
       },
       "episode1": {
-        "hash": "1d5cb1f1f65e0ba3",
+        "hash": "a068d29ffcffaf6c",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Ang Itim na Sisiw ni Lola. <long pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Pitong araw nang naghihingalo si Lola Ason sa Capiz. Pero ayaw niyang mamatay. Ayaw talaga."
@@ -5638,17 +5119,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-10%",
-          "pitch": "-6Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Vindemiatrix"
       },
       "episode1": {
-        "hash": "15193d8d50993428",
+        "hash": "e17b2e99b4806a14",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Tumawag si Nanay Kagabi. <long pause> Kabanata 1."
-          },
           {
             "mood": "somber",
             "text": "Tatlong araw nang patay si Nanay sa Dubai. Bukas pa darating ang bangkay niya sa NAIA. Hindi pa rin makaiyak si Carla."
@@ -5687,17 +5164,13 @@
         "edge": {
           "voice": "fil-PH-BlessicaNeural",
           "rate": "-14%",
-          "pitch": "-10Hz"
+          "pitch": "+0Hz"
         },
         "gemini": "Algenib"
       },
       "episode1": {
-        "hash": "488aef0164b528e6",
+        "hash": "29b100364287cecd",
         "beats": [
-          {
-            "mood": "announce",
-            "text": "Tatlumpu't Isa Kami sa Klase. <long pause> Kabanata 1."
-          },
           {
             "mood": "mysterious",
             "text": "Unang araw ni Ma'am Liza sa lumang gusali ng San Gabriel High. Room 13, sa dulo ng pasilyo. Ang pinakatahimik na silid."

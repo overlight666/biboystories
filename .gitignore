@@ -45,3 +45,6 @@ services/api/dist/
 
 # API
 coverage/
+
+# Store asset render scratch
+store-assets/_html/

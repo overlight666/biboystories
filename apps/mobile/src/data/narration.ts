@@ -1,20 +1,9 @@
 import { STORY_NARRATIONS } from './narrations';
-import type { Story, StoryLanguage } from './stories';
+import type { Story } from './stories';
 import { STORY_SUBTITLES } from './storySubtitles';
-
-export const EPISODE_ONE: Record<StoryLanguage, string> = {
-  English: 'Episode 1.',
-  Tagalog: 'Kabanata 1.',
-  Spanish: 'Episodio 1.',
-  Korean: '1화.',
-  Japanese: '第1話。',
-  Indonesian: 'Episode 1.',
-  Chinese: '第1集。',
-};
 
 /** Delivery direction for one beat of narration; mapped to voice settings by the audio generator. */
 export type NarrationMood =
-  | 'announce'
   | 'mysterious'
   | 'ominous'
   | 'tense'
@@ -43,14 +32,9 @@ export function stripVocalTags(text: string): string {
   return text.replace(VOCAL_TAG, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Performed narration for a story, falling back to the plain title + synopsis read. */
+/** Performed narration for a story, falling back to a plain synopsis read. */
 export function narrationBeats(story: Story): NarrationBeat[] {
-  return (
-    STORY_NARRATIONS[story.id] ?? [
-      { mood: 'announce', text: `${story.title}. ${EPISODE_ONE[story.language]}` },
-      { mood: 'warm', text: story.synopsis },
-    ]
-  );
+  return STORY_NARRATIONS[story.id] ?? [{ mood: 'warm', text: story.synopsis }];
 }
 
 export type SubtitleCue = {

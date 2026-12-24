@@ -1,11 +1,20 @@
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
-import { moodDelivery, splitSentences, stripVocalTags, type Beat, type CatalogStory } from './catalog.js';
+import { moodDelivery, splitSentences, stripVocalTags, type Beat, type CatalogStory, type MoodDelivery } from './catalog.js';
 import type { NarrationCue } from './store.js';
 
 /** Renders performed beats to MP3 plus subtitle cues with edge-tts. */
 
 export type Rendered = { audio: Buffer; duration: number; subtitles: NarrationCue[] };
+
+/** Bump when the narration style changes; the re-voice worker re-renders older audio. */
+export const VOICE_VERSION = 2;
 
 export class DailyQuotaError extends Error {
   constructor(readonly retryAt: Date) {
@@ -14,6 +23,7 @@ export class DailyQuotaError extends Error {
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const execFileAsync = promisify(execFile);
 const round = (value: number) => Math.round(value * 100) / 100;
 
 /** Parses Gemini's "retry in 18h3m31s" / "retry in 30s" hints. */
@@ -28,9 +38,8 @@ export function retryDelayMs(message: string): number | null {
 
 // ---- edge-tts ---------------------------------------------------------------
 
-const PAUSE_TAGS: Record<string, number> = { '<short pause>': 350, '<long pause>': 900 };
-/** Edge cannot perform vocal bursts, so they become a brief beat of silence. */
-const EDGE_TAG_PAUSE = 250;
+/** Silence for a `<long pause>` tag, in ms. */
+const LONG_PAUSE_MS = 650;
 
 const MPEG2_L3_BITRATES = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
 const MPEG2_SAMPLE_RATES = [22050, 24000, 16000];
@@ -84,71 +93,144 @@ function escapeXml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-async function edgeSpeak(
-  voice: CatalogStory['voices']['edge'],
-  beat: Beat,
-  text: string,
-): Promise<Mp3Clip> {
-  const mood = moodDelivery(beat.mood);
-  for (let attempt = 1; ; attempt += 1) {
-    const tts = new MsEdgeTTS();
-    try {
-      await tts.setMetadata(voice.voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-      const { audioStream } = tts.toStream(escapeXml(text), {
-        rate: signed(Number.parseInt(voice.rate, 10) + mood.rate, '%'),
-        pitch: signed(Number.parseInt(voice.pitch, 10) + mood.pitch, 'Hz'),
-        volume: signed(mood.volume, '%'),
-      });
-      const chunks: Buffer[] = [];
-      for await (const chunk of audioStream) {
-        chunks.push(chunk as Buffer);
+/**
+ * Text as the voice should read it: `<short pause>` becomes an ellipsis, other
+ * vocal tags are dropped (Edge can't perform them), and shouted ALL-CAPS words
+ * are lowercased so they aren't spelled out letter by letter.
+ */
+export function speakable(text: string): string {
+  return text
+    .replace(/<short pause>/gi, '... ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\b[A-Z]{4,}\b/g, (word) => word.toLowerCase())
+    .replace(/([.!?…,;:—])\s*\.\.\./g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** One Edge request: consecutive beats with the same delivery are read in a single take. */
+type Take = { text: string; lines: string[]; rate: number; volume: number; pauseAfter: number };
+
+export type EdgeVoice = { voice: string; rate: string };
+export type DeliveryFor = (mood: Beat['mood']) => MoodDelivery;
+
+function planTakes(beats: Beat[], delivery: DeliveryFor): Take[] {
+  const takes: Take[] = [];
+  let joinable = false;
+  for (const beat of beats) {
+    const mood = delivery(beat.mood);
+    const parts = beat.text.split(/<long pause>/i);
+    parts.forEach((part, index) => {
+      const isLast = index === parts.length - 1;
+      const pauseAfter = isLast ? mood.pause_after_ms : LONG_PAUSE_MS;
+      const text = speakable(part);
+      const previous = takes[takes.length - 1];
+      if (!text) {
+        if (previous) {
+          previous.pauseAfter = Math.max(previous.pauseAfter, pauseAfter);
+        }
+        joinable = false;
+        return;
       }
-      return parseMp3(Buffer.concat(chunks));
+      const lines = splitSentences(stripVocalTags(part));
+      if (joinable && previous && previous.rate === mood.rate && previous.volume === mood.volume) {
+        previous.text += ` ${text}`;
+        previous.lines.push(...lines);
+        previous.pauseAfter = pauseAfter;
+      } else {
+        takes.push({ text, lines, rate: mood.rate, volume: mood.volume, pauseAfter });
+      }
+      joinable = isLast;
+    });
+  }
+  return takes;
+}
+
+/** Edge closes connections from clients that open them too quickly, so requests are spaced out. */
+const EDGE_MIN_GAP_MS = Number(process.env.EDGE_MIN_GAP_MS ?? 1200);
+let nextEdgeSlot = 0;
+
+async function edgeSlot(): Promise<void> {
+  const now = Date.now();
+  const at = Math.max(now, nextEdgeSlot);
+  nextEdgeSlot = at + EDGE_MIN_GAP_MS;
+  if (at > now) {
+    await sleep(at - now);
+  }
+}
+
+/**
+ * Optional path to the Python `edge-tts` CLI. Some networks get their msedge-tts
+ * connections closed while the CLI still works, so local scripts can use it instead.
+ */
+const EDGE_TTS_CLI = process.env.EDGE_TTS_CLI?.trim();
+
+async function synthesize(voice: string, text: string, rate: string, volume: string): Promise<Buffer> {
+  if (EDGE_TTS_CLI) {
+    const dir = await mkdtemp(join(tmpdir(), 'edge-'));
+    const out = join(dir, 'take.mp3');
+    try {
+      await execFileAsync(EDGE_TTS_CLI, ['--voice', voice, `--rate=${rate}`, `--volume=${volume}`, '--text', text, '--write-media', out]);
+      return await readFile(out);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+  const tts = new MsEdgeTTS();
+  try {
+    await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+    const { audioStream } = tts.toStream(escapeXml(text), { rate, volume });
+    const chunks: Buffer[] = [];
+    for await (const chunk of audioStream) {
+      chunks.push(chunk as Buffer);
+    }
+    return Buffer.concat(chunks);
+  } finally {
+    tts.close();
+  }
+}
+
+async function edgeSpeak(voice: EdgeVoice, take: Take): Promise<Mp3Clip> {
+  // Pitch is left at the voice's natural level; shifting it is the quickest way to sound robotic.
+  const rate = signed((Number.parseInt(voice.rate, 10) || 0) + take.rate, '%');
+  const volume = signed(take.volume, '%');
+  for (let attempt = 1; ; attempt += 1) {
+    await edgeSlot();
+    try {
+      return parseMp3(await synthesize(voice.voice, take.text, rate, volume));
     } catch (error) {
-      if (attempt >= 4) {
+      if (attempt >= 6) {
         throw error;
       }
-      await sleep(attempt * 3000);
-    } finally {
-      tts.close();
+      await sleep(Math.min(60_000, 5000 * 2 ** (attempt - 1)));
     }
   }
 }
 
-/** Synthesizes each beat with its mood's prosody and measures exact subtitle timings. */
-export async function renderWithEdge(story: CatalogStory, beats: Beat[]): Promise<Rendered> {
+/** Reads the beats in as few natural takes as possible, joined by short silences, with subtitle timings. */
+export async function renderBeats(voice: EdgeVoice, beats: Beat[], delivery: DeliveryFor): Promise<Rendered> {
   const parts: Buffer[] = [];
   const subtitles: NarrationCue[] = [];
-  let header: Buffer | null = null;
   let cursor = 0;
   const push = (clip: { bytes: Buffer; seconds: number }) => {
     parts.push(clip.bytes);
     cursor += clip.seconds;
   };
 
-  for (const beat of beats) {
-    const beatStart = cursor;
-    for (const piece of beat.text.split(/(<[^>]+>)/)) {
-      if (/^<[^>]+>$/.test(piece)) {
-        if (header) {
-          push(mp3Silence(header, PAUSE_TAGS[piece] ?? EDGE_TAG_PAUSE));
-        }
-      } else if (piece.trim()) {
-        const clip = await edgeSpeak(story.voices.edge, beat, piece.trim());
-        header ??= clip.header;
-        push(clip);
-      }
-    }
-    const lines = splitSentences(stripVocalTags(beat.text));
-    const chars = lines.reduce((sum, line) => sum + line.length, 0) || 1;
-    let at = beatStart;
-    for (const text of lines) {
-      const end = at + (text.length / chars) * (cursor - beatStart);
+  const takes = planTakes(beats, delivery);
+  for (const [index, take] of takes.entries()) {
+    const start = cursor;
+    const clip = await edgeSpeak(voice, take);
+    push(clip);
+    const chars = take.lines.reduce((sum, line) => sum + line.length, 0) || 1;
+    let at = start;
+    for (const text of take.lines) {
+      const end = at + (text.length / chars) * clip.seconds;
       subtitles.push({ text, start: round(at), end: round(end) });
       at = end;
     }
-    if (header) {
-      push(mp3Silence(header, moodDelivery(beat.mood).pause_after_ms));
+    if (index < takes.length - 1) {
+      push(mp3Silence(clip.header, take.pauseAfter));
     }
   }
 
@@ -157,4 +239,9 @@ export async function renderWithEdge(story: CatalogStory, beats: Beat[]): Promis
     last.end = round(cursor);
   }
   return { audio: Buffer.concat(parts), duration: cursor, subtitles };
+}
+
+/** Voices a story's beats with its own narrator and the catalog's mood delivery. */
+export function renderWithEdge(story: CatalogStory, beats: Beat[]): Promise<Rendered> {
+  return renderBeats(story.voices.edge, beats, moodDelivery);
 }

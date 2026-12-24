@@ -269,6 +269,7 @@ export type EpisodeInput = {
   audio: Buffer;
   duration_seconds: number;
   subtitles: NarrationCue[];
+  voice_version: number;
 };
 
 export async function saveEpisode(input: EpisodeInput): Promise<void> {
@@ -278,8 +279,8 @@ export async function saveEpisode(input: EpisodeInput): Promise<void> {
   }
   await db.query(
     `INSERT INTO story_episodes
-       (story_id, episode_number, title, summary, beats, voice_engine, voice, audio, duration_seconds, subtitles)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       (story_id, episode_number, title, summary, beats, voice_engine, voice, audio, duration_seconds, subtitles, voice_version)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
      ON CONFLICT (story_id, episode_number) DO NOTHING`,
     [
       input.story_id,
@@ -292,6 +293,53 @@ export async function saveEpisode(input: EpisodeInput): Promise<void> {
       input.audio,
       input.duration_seconds,
       JSON.stringify(input.subtitles),
+      input.voice_version,
+    ],
+  );
+}
+
+/** Episodes voiced with an older narration style, earliest episodes first. */
+export async function episodesNeedingRevoice(
+  voiceVersion: number,
+  limit: number,
+): Promise<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }[]> {
+  const db = getPool();
+  if (!db) {
+    return [];
+  }
+  const result = await db.query<{ story_id: string; episode_number: number; beats: EpisodeBeat[] }>(
+    `SELECT story_id, episode_number, beats FROM story_episodes
+      WHERE voice_version < $1 ORDER BY episode_number, story_id LIMIT $2`,
+    [voiceVersion, limit],
+  );
+  return result.rows;
+}
+
+export async function revoiceEpisode(input: {
+  story_id: string;
+  episode_number: number;
+  voice: string;
+  audio: Buffer;
+  duration_seconds: number;
+  subtitles: NarrationCue[];
+  voice_version: number;
+}): Promise<void> {
+  const db = getPool();
+  if (!db) {
+    return;
+  }
+  await db.query(
+    `UPDATE story_episodes
+        SET voice = $3, audio = $4, duration_seconds = $5, subtitles = $6, voice_version = $7, updated_at = NOW()
+      WHERE story_id = $1 AND episode_number = $2`,
+    [
+      input.story_id,
+      input.episode_number,
+      input.voice,
+      input.audio,
+      input.duration_seconds,
+      JSON.stringify(input.subtitles),
+      input.voice_version,
     ],
   );
 }
@@ -308,18 +356,22 @@ export async function getDemand(storyId: string): Promise<number> {
   return result.rows[0]?.wanted_through ?? 1;
 }
 
-export async function raiseDemand(storyId: string, through: number): Promise<number> {
+/** Raises how far a story should be written; `listener` marks episodes someone is about to play. */
+export async function raiseDemand(storyId: string, through: number, listener = false): Promise<number> {
   const db = getPool();
   if (!db) {
     return 1;
   }
   const result = await db.query<{ wanted_through: number }>(
-    `INSERT INTO story_episode_demand (story_id, wanted_through) VALUES ($1, $2)
+    `INSERT INTO story_episode_demand (story_id, wanted_through, listener_through, listener_requested_at)
+     VALUES ($1, $2, CASE WHEN $3 THEN $2 ELSE 0 END, CASE WHEN $3 THEN NOW() END)
      ON CONFLICT (story_id) DO UPDATE SET
        wanted_through = GREATEST(story_episode_demand.wanted_through, EXCLUDED.wanted_through),
-       requested_at = NOW()
+       requested_at = NOW(),
+       listener_through = GREATEST(story_episode_demand.listener_through, EXCLUDED.listener_through),
+       listener_requested_at = COALESCE(EXCLUDED.listener_requested_at, story_episode_demand.listener_requested_at)
      RETURNING wanted_through`,
-    [storyId, through],
+    [storyId, through, listener],
   );
   return result.rows[0]?.wanted_through ?? through;
 }
@@ -503,19 +555,34 @@ export async function setSchedulerState(job: string, lastRunOn: string, storyId:
 }
 
 /** Stories whose demand is ahead of their generated episodes: listener requests first, then oldest request. */
-export async function storiesNeedingEpisodes(): Promise<{ story_id: string; next_episode: number; wanted_through: number }[]> {
+export type PendingEpisode = {
+  story_id: string;
+  next_episode: number;
+  wanted_through: number;
+  /** True when a listener is about to play it, false for background completion. */
+  listener: boolean;
+};
+
+export async function storiesNeedingEpisodes(): Promise<PendingEpisode[]> {
   const db = getPool();
   if (!db) {
     return [];
   }
-  const result = await db.query<{ story_id: string; next_episode: number; wanted_through: number }>(
-    `SELECT d.story_id, COALESCE(MAX(e.episode_number), 1) + 1 AS next_episode, d.wanted_through
+  const result = await db.query<PendingEpisode>(
+    `SELECT d.story_id, COALESCE(MAX(e.episode_number), 1) + 1 AS next_episode, d.wanted_through,
+            COALESCE(MAX(e.episode_number), 1) < d.listener_through AS listener
        FROM story_episode_demand d
        LEFT JOIN story_episodes e ON e.story_id = d.story_id
-      GROUP BY d.story_id, d.wanted_through, d.requested_at
+      GROUP BY d.story_id, d.wanted_through, d.requested_at, d.listener_through, d.listener_requested_at
      HAVING COALESCE(MAX(e.episode_number), 1) < d.wanted_through
-      -- Listener requests (a few episodes ahead) come before background completion of whole stories.
-      ORDER BY (d.wanted_through - COALESCE(MAX(e.episode_number), 1) > 3), d.requested_at`,
+      -- Episodes listeners are about to play come first, those closest to running
+      -- out leading (listener_through is two past the episode being played), then
+      -- background completion of whole stories.
+      ORDER BY (COALESCE(MAX(e.episode_number), 1) < d.listener_through) DESC,
+               CASE WHEN COALESCE(MAX(e.episode_number), 1) < d.listener_through
+                    THEN COALESCE(MAX(e.episode_number), 1) - d.listener_through END,
+               d.listener_requested_at,
+               d.requested_at`,
   );
   return result.rows;
 }

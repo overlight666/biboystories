@@ -43,10 +43,7 @@ const SETTINGS: Record<string, string> = {
 };
 
 function storyContext(story: CatalogStory): string {
-  const script = story.episode1.beats
-    .filter((beat) => beat.mood !== 'announce')
-    .map((beat) => stripVocalTags(beat.text))
-    .join(' ');
+  const script = story.episode1.beats.map((beat) => stripVocalTags(beat.text)).join(' ');
   return [
     `Series: "${story.title}" (${story.genre}). Setting: ${SETTINGS[story.language] ?? 'wherever the story takes place'}.`,
     `Premise: ${story.synopsis}`,

@@ -327,8 +327,9 @@ const server = createServer(async (req, res) => {
         }
         const newest = episodes[episodes.length - 1]?.episode_number ?? 1;
         const capped = Math.min(through, story.episode_count, newest + MAX_EPISODES_AHEAD);
-        if (capped > wantedThrough) {
-          wantedThrough = await raiseDemand(storyId, capped);
+        if (capped > newest) {
+          // Recorded even when the scheduler already queued the whole story, so it jumps the queue.
+          wantedThrough = await raiseDemand(storyId, capped, true);
           nudgeEpisodeWorker();
         }
         episodes = await listEpisodes(storyId);

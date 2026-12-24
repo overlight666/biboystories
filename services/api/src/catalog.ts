@@ -3,7 +3,6 @@ import { readFile } from 'node:fs/promises';
 /** Story catalog exported from the app by apps/mobile/scripts/export-story-catalog.ts. */
 
 export type Mood =
-  | 'announce'
   | 'mysterious'
   | 'ominous'
   | 'tense'
@@ -18,10 +17,10 @@ export type Mood =
   | 'dramatic';
 
 export type MoodDelivery = {
+  /** Speaking-rate offset (%) added to the story's base rate. */
   rate: number;
-  pitch: number;
+  /** Volume offset (%). */
   volume: number;
-  style: string;
   pause_after_ms: number;
 };
 
@@ -87,29 +86,12 @@ export const MOOD_NAMES = Object.freeze([
   'dramatic',
 ] as const satisfies readonly Mood[]);
 
-const EPISODE_LABELS: Record<string, (n: number) => string> = {
-  English: (n) => `Episode ${n}.`,
-  Tagalog: (n) => `Kabanata ${n}.`,
-  Spanish: (n) => `Episodio ${n}.`,
-  Korean: (n) => `${n}화.`,
-  Japanese: (n) => `第${n}話。`,
-  Indonesian: (n) => `Episode ${n}.`,
-  Chinese: (n) => `第${n}集。`,
-};
-
 /** Languages the app supports (StoryLanguage in apps/mobile/src/data/stories.ts). */
-export const STORY_LANGUAGES = Object.freeze(Object.keys(EPISODE_LABELS));
+export const STORY_LANGUAGES = Object.freeze(['English', 'Tagalog', 'Spanish', 'Korean', 'Japanese', 'Indonesian', 'Chinese']);
 
 /** Display name for an edge-tts voice id, e.g. "fil-PH-AngeloNeural" -> "Angelo". */
 export function edgeVoiceName(voice: string): string {
   return /-([A-Za-z]+?)(?:Multilingual)?Neural$/.exec(voice)?.[1] ?? voice;
-}
-
-/** Opening line of an episode, matching the Episode 1 scripts. */
-export function announceBeat(story: CatalogStory, episode: number): Beat {
-  const label = (EPISODE_LABELS[story.language] ?? EPISODE_LABELS.English!)(episode);
-  const stop = story.language === 'Japanese' || story.language === 'Chinese' ? '。' : '.';
-  return { mood: 'announce', text: `${story.title}${stop} <short pause> ${label}` };
 }
 
 export function stripVocalTags(text: string): string {

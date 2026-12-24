@@ -2,7 +2,6 @@ import type { NarrationBeat } from '../narration';
 
 export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
   'season-001-iron-harbor': [
-    { mood: 'announce', text: "Isang Kahon, Tatlong Motor. <short pause> Kabanata 1." },
     { mood: 'tense', text: 'Isang kahon lang ang ihahatid ni Rico sa pier. Simpleng trabaho, sabi nila.' },
     { mood: 'urgent', text: 'Pero bago pa siya makarating sa bodega, tatlong motor na ang humahabol sa kanya!' },
     { mood: 'excited', text: 'Lumipad siya sa ibabaw ng mga container, umuugong ang bakal sa bawat yapak. <gasp> Muntik na!' },
@@ -10,7 +9,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'At nang buksan niya ang kahon, napagtanto niya — hindi pala siya ang mensahero. Siya ang target.' },
   ],
   'season-002-ashen-gate': [
-    { mood: 'announce', text: "Boses ni Inay sa Lagusan. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa ilalim ng lumang distrito, may pintong hindi nabuksan sa loob ng isang daang taon.' },
     { mood: 'ominous', text: 'Ngayong gabi, umihip ang mainit na hangin mula sa mga bitak nito. Gising na ang sumpa.' },
     { mood: 'tense', text: 'Ang tanging mapa ay nakasulat sa abo. Bawat hakbang ni Lira, may isang linyang nabubura.' },
@@ -18,7 +16,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Sa dulo ng lagusan, may boses na tumawag sa pangalan niya. Boses ng kanyang ina.' },
   ],
   'season-003-velvet-tide': [
-    { mood: 'announce', text: "Ang Karibal Kong Sinungaling. <short pause> Kabanata 1." },
     { mood: 'playful', text: 'Tuwing umaga, sa hilagang linya, iisang upuan ang pinag-aagawan nina Mara at Daniel.' },
     { mood: 'warm', text: 'Magkaribal sila sa trabaho, sa tren, sa lahat. Pero bakit laging may dala siyang kape para sa kanya?' },
     { mood: 'tender', text: 'Isang gabi, umulan nang malakas. Pinayungan siya ni Daniel, at sandaling tumahimik ang mundo.' },
@@ -26,7 +23,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Lahat pala ng ngiti, lahat ng kape, lahat ng payong... ay bahagi ng isang kasinungalingan.' },
   ],
   'season-004-crown-of-cinders': [
-    { mood: 'announce', text: "Nakakulong Kasama ang Bilyonaryo. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa tuktok ng distrito ng salamin, may kasunduang pinirmahan nang walang saksi.' },
     { mood: 'tense', text: 'Si Celine, isang simpleng accountant na baon sa utang. Si Adrian, tagapagmana ng bilyong imperyo.' },
     { mood: 'playful', text: 'At ngayon, pareho silang nakakulong sa iisang opisina — at ayaw bumukas ng pinto. <chuckle>' },
@@ -34,7 +30,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Hanggang sa mabasa ni Celine ang huling pahina. Hindi negosyo ang kasunduan. Kasal ito.' },
   ],
   'season-005-midnight-courier': [
-    { mood: 'announce', text: "Pitong Pangalan, Isang Paghihiganti. <short pause> Kabanata 1." },
     { mood: 'ominous', text: 'Limang taon siyang nawala. Ngayong gabi, bumalik siya sa palengke ng gabi, nakasuot ng itim.' },
     { mood: 'tense', text: 'Sa bulsa niya, isang lumang listahan. Pitong pangalan, pitong taong nagtaksil sa kanya.' },
     { mood: 'somber', text: '<sigh> Naaalala pa niya ang apoy, ang sigaw, ang pamilyang hindi na niya nakita muli.' },
@@ -42,7 +37,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'At ang unang pangalan sa listahan? Ang lalaking nagpalaki sa kanya na parang tunay na anak.' },
   ],
   'season-006-salt-and-cipher': [
-    { mood: 'announce', text: "Huwag Sagutin ang Ilaw. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sarado na ang istasyon ng ilog pagsapit ng hatinggabi. Pero hindi namamatay ang mga ilaw.' },
     { mood: 'tense', text: 'Isang gabi, kumurap ang ilaw nang tatlong beses. Kumurap pabalik si Nilo, pabiro lang.' },
     { mood: 'whisper', text: '<breath> Sumagot ito. Tatlong kurap... tapos isa... tapos ang pangalan niya, letra por letra.' },
@@ -50,7 +44,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Ngayon, ang huling mensahe ay iisang salita lang. Nandito.' },
   ],
   'season-007-the-last-broadcast': [
-    { mood: 'announce', text: "Nasa Bag Ko ang Ebidensya. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Isang file ang nawala sa mataas na hukuman. Walang nakakaalam kung ano ang laman nito.' },
     { mood: 'tense', text: 'Si Ana, isang tagalinis, ang huling nakakita sa opisinang iyon bago ito isinara.' },
     { mood: 'urgent', text: 'Kinabukasan, may sumusunod na sa kanya. Sa telepono niya, may ibang boses na nakikinig.' },
@@ -58,7 +51,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Pagkatapos, sa loob ng sarili niyang bag, nakita niya ito. Ang nawawalang file. <gasp>' },
   ],
   'season-008-paper-moons': [
-    { mood: 'announce', text: "Ang Pistang Walang Nakakaalam. <short pause> Kabanata 1." },
     { mood: 'playful', text: 'Sa bayan sa hangganan, iisang desisyon lang ang ginawa ni Kapitan Bert. Isang maling desisyon.' },
     { mood: 'excited', text: 'Inanunsyo niyang may pista ng buwan — kahit wala pang nakakaalam kung ano iyon!' },
     { mood: 'playful', text: 'Ngayon, gumagawa ang buong barangay ng mga buwang papel. May kambing pang nakakorona. <chuckle>' },
@@ -66,7 +58,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Pero bukas na ang pista... at kararating lang ng gobernador para manood, kasama ang mga reporter.' },
   ],
   'season-009-red-lantern-run': [
-    { mood: 'announce', text: "Ang Parol sa Saradong Silid. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Naka-lock mula sa loob ang silid sa archive. Walang bintana. Walang ibang daan palabas.' },
     { mood: 'tense', text: 'Sa gitna ng sahig, isang pulang parol na nakasindi pa — at walang tao sa paligid.' },
     { mood: 'somber', text: 'Isang palatandaan lang ang naiwan: isang punit na pahina. May petsa ito, dalawampung taon na ang nakalipas.' },
@@ -74,7 +65,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Ngayong gabi, may isa pang pulang parol na sumindi. Sa ibang silid na naka-lock.' },
   ],
   'season-010-quiet-knives': [
-    { mood: 'announce', text: "Ang Senyas na Hindi Dapat Marinig. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Isang senyas ang dumating sa mababang distrito. Ipinadala ito labinlimang taon na ang nakararaan.' },
     { mood: 'tense', text: 'Ang mga nakarinig nito, hindi na natutulog. Nagsasalita sila sa wikang hindi pa naririnig.' },
     { mood: 'urgent', text: 'Si Jomar, isang technician, ang tanging nakakaintindi sa mga numerong nakatago sa ingay.' },
@@ -83,7 +73,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Ngayong gabi, narinig niya ito. Hindi sa radyo... kundi sa loob ng sarili niyang ulo.' },
   ],
   'season-011-glass-orchard': [
-    { mood: 'announce', text: "Anak ng Gobernador, Anak ng Rebelde. <short pause> Kabanata 1." },
     { mood: 'dramatic', text: 'Taong 1890. Sa daungan, dumating ang barkong may dalang lihim ng dalawang angkan.' },
     { mood: 'tense', text: 'Si Isabel, anak ng gobernador. Si Tomas, anak ng rebeldeng pinaghahanap ng buong hukbo.' },
     { mood: 'tender', text: 'Sa hardin ng salamin, nagkita sila sa ilalim ng buwan. Doon nabuo ang ipinagbabawal na alyansa.' },
@@ -91,7 +80,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Pero may matang nakamasid na sa kanila mula sa dilim. At may sulat nang ipinadala sa palasyo.' },
   ],
   'season-012-northbound-vow': [
-    { mood: 'announce', text: "Sulat Mula sa Patay. <short pause> Kabanata 1." },
     { mood: 'warm', text: 'Dalawampung taon nang tahimik ang pamilya Reyes sa lumang distrito. Masaya, buo, payapa.' },
     { mood: 'somber', text: 'Pero isang araw, may sulat na dumating mula sa hilaga, mula sa taong matagal nang patay.' },
     { mood: 'tense', text: 'Nanginginig ang kamay ni Nanay Lorna habang binabasa ito. Kilala niya ang sulat-kamay.' },
@@ -99,7 +87,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Pero kung mananahimik siya... may anak siyang hindi na kailanman makakaalam kung sino talaga siya.' },
   ],
   'season-013-copper-saints': [
-    { mood: 'announce', text: "Ang Lambak na Wala sa Mapa. <short pause> Kabanata 1." },
     { mood: 'excited', text: 'Isang mapang hindi tapos, natagpuan sa loob ng lumang santong tanso sa simbahan!' },
     { mood: 'playful', text: 'Lima silang magkakaibigan, isang lumang jeep, at baon na pandesal. Ano pa ba ang kailangan?' },
     { mood: 'mysterious', text: 'Lampas sa hilagang linya, naglaho ang kalsada. Sa harap nila, isang lambak na wala sa kahit anong mapa.' },
@@ -107,7 +94,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Doon nila napansin — sila mismo ang nakaguhit sa huling pahina ng mapa.' },
   ],
   'season-014-after-the-floodlights': [
-    { mood: 'announce', text: "May Traydor sa Grupo. <short pause> Kabanata 1." },
     { mood: 'tense', text: 'Malinis dapat ang trabaho. Isang vault sa distrito ng salamin, sampung minuto, walang sugatan.' },
     { mood: 'urgent', text: 'Pero biglang sumindi ang mga floodlight. Bukas na ang vault — at wala na itong laman!' },
     { mood: 'somber', text: 'Nagkawatak-watak ang grupo sa dilim. Isa-isa, dumating ang mga taong pinagkakautangan nila.' },
@@ -115,7 +101,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'May isa sa kanila na naunang pumasok sa vault. At kasama pa rin nila siya ngayong gabi, nakangiti.' },
   ],
   'season-015-hollow-season': [
-    { mood: 'announce', text: "Mga Sulat ng Yumao. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Tuwing madaling-araw sa palengke ng gabi, may mga sulat na lumilitaw sa bakanteng puwesto.' },
     { mood: 'tender', text: 'Sulat-kamay ng mga yumao. Mga paalam na hindi nasabi, mga paumanhing naudlot, mga lihim na ibinaon.' },
     { mood: 'tense', text: 'Pero may mga sulat ding nag-aakusa. Pinapangalanan nila ang mga buhay na may kasalanan.' },
@@ -123,7 +108,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Kaninang umaga, may sulat para kay Carmen. Nakapirma ang pangalan ng ama niya — na buhay pa.' },
   ],
   'season-016-bright-ruin': [
-    { mood: 'announce', text: "Ang Silid na Bawal Pasukin. <short pause> Kabanata 1." },
     { mood: 'warm', text: 'Sa istasyon ng ilog, may lumang bahay ng tatlong henerasyon. Si Lola, si Nanay, at si Bea.' },
     { mood: 'playful', text: 'Maingay sa hapunan, laging may away sa remote, laging may sobrang kanin. <chuckle>' },
     { mood: 'mysterious', text: 'Pero may silid sa itaas na walang pumapasok. At tuwing gabi, may naririnig na yabag doon.' },
@@ -131,7 +115,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Ngayong gabi, bukas ang pinto ng silid. At may ilaw sa loob.' },
   ],
   'season-017-the-second-key': [
-    { mood: 'announce', text: "Susi sa Huling Tren. <short pause> Kabanata 1." },
     { mood: 'warm', text: 'Klerk si Joy sa mataas na hukuman. Kape, papeles, at huling tren pauwi. Paulit-ulit, araw-araw.' },
     { mood: 'playful', text: 'Isang araw, may naiwang susi sa mesa niya. May tag pa: Para sa pangalawang pagkakataon.' },
     { mood: 'tender', text: 'Sa huling tren, may lalaking may hawak ng kaparehong susi. Kilala niya ang ngiting iyon.' },
@@ -139,7 +122,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Bumukas ang pinto ng tren. Bababa ba siya... o hahayaan ulit niyang lumampas?' },
   ],
   'season-018-marigold-protocol': [
-    { mood: 'announce', text: "Larawan Ko ang Nasa Sobre. <short pause> Kabanata 1." },
     { mood: 'tense', text: 'Sanay si Leo sa mga sobre. Ihatid, papirmahan, umalis. Walang tanong, walang problema.' },
     { mood: 'urgent', text: 'Pero mali ang sobreng nadampot niya ngayon. May tatak itong dilaw na bulaklak — Marigold.' },
     { mood: 'excited', text: 'Sinundan niya ang may-ari hanggang sa bayan sa hangganan. Tapos nagsimula ang putukan! <gasp>' },
@@ -147,7 +129,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Nang buksan niya ito, larawan niya ang nasa loob. At isang salita lang na nakasulat sa pula: Burahin.' },
   ],
   'season-019-dustyard-kings': [
-    { mood: 'announce', text: "Huwag Buksan ang Itim na Pinto. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa ilalim ng archive, sa pinakamalalim na palapag, may pintuang gawa sa itim na bato.' },
     { mood: 'ominous', text: 'Ayon sa alamat, dito natutulog ang mga hari ng alikabok. At hindi ito dapat buksan.' },
     { mood: 'tense', text: 'Ang tanging gabay ni Migo ay abo sa sahig. Mga bakas ng paa — palabas, hindi papasok.' },
@@ -155,7 +136,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'At sa likod niya, dahan-dahang sumara ang mabigat na pintuan ng archive. Nakakulong na siya.' },
   ],
   'season-020-silver-static': [
-    { mood: 'announce', text: "Hindi Aksidente ang Pagkikita Natin. <short pause> Kabanata 1." },
     { mood: 'warm', text: 'Sa mababang distrito, may tindahan ng lumang radyo. Doon laging nagkakasalubong sina Paolo at Jen.' },
     { mood: 'playful', text: 'Nagkataon lang daw, sabi nila. Pero pang-sampung beses na ngayong buwan. <chuckle>' },
     { mood: 'tender', text: 'Isang gabi, sabay nilang hinawakan ang iisang radyo. Mahinang ingay, parang tibok ng puso.' },
@@ -163,7 +143,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'hopeful', text: 'At mula sa radyong iyon, may lumang boses na tumawag sa kanilang dalawa... sa kanilang mga pangalan.' },
   ],
   'season-021-house-of-low-tide': [
-    { mood: 'announce', text: "Ikaw ang Kontrata. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa dulo ng daungan, may mansyong lumilitaw lang kapag kati ang dagat.' },
     { mood: 'tense', text: 'Doon dinala si Alyssa para sa isang lihim na alok. Ang kapalit: ang negosyo ng kanyang ama.' },
     { mood: 'playful', text: 'Ang kausap niya? Si Gabriel, ang mayabang na tagapagmanang kinaiinisan niya mula kolehiyo.' },
@@ -171,7 +150,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Hanggang sa sabihin niya: Hindi ka kasosyo dito, Alyssa. Ikaw ang kontrata. <gasp>' },
   ],
   'season-022-neon-pilgrim': [
-    { mood: 'announce', text: "Bumalik ang Iniwan Nilang Patay. <short pause> Kabanata 1." },
     { mood: 'ominous', text: 'Kumikislap ang mga neon sa lumang distrito nang bumaba siya sa huling bus. May dala siyang lumang bag.' },
     { mood: 'somber', text: 'Sampung taon na mula nang iwan siyang patay sa eskinitang ito. Pero hindi siya namatay.' },
     { mood: 'tense', text: 'Sa kamay niya, apat na pangalan. Apat na taong dapat managot bago sumikat ang araw. Walang palugit.' },
@@ -179,7 +157,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Pero nang kumatok siya sa unang pinto, ang bumungad ay ang babaeng minahal niya noon.' },
   ],
   'season-023-the-borrowed-name': [
-    { mood: 'announce', text: "Tumatawag ang Nawawala Kong Kapatid. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Alas-tres ng madaling-araw nang tumunog ang telepono ni Rina. Galing sa hilagang linya.' },
     { mood: 'tense', text: 'Ate? Ako ito, si Miko. Pero pitong taon nang nawawala ang bunsong kapatid niya — walang bakas, walang paalam.' },
     { mood: 'whisper', text: 'Ang boses... kapareho. Ang tawa, ang paghinga. Pero may mali sa pagbigkas niya ng pangalan.' },
@@ -187,7 +164,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Ngayong gabi, hindi na ito tumawag. Kumatok na lang ito sa pinto ng kwarto niya. <gasp>' },
   ],
   'season-024-winter-dividend': [
-    { mood: 'announce', text: "Text Mula sa Patay na Boss. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Isang kontratang bilyon-bilyon ang halaga ang biglang nawala sa distrito ng salamin.' },
     { mood: 'tense', text: 'Si Marco, isang tahimik na junior analyst, ang huling pumirma sa log bago ito naglaho.' },
     { mood: 'urgent', text: 'Pinatay ang security camera. Binura ang mga email. At siya ngayon ang itinuturo ng lahat!' },
@@ -195,7 +171,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Galing ito sa numero ng boss niya. Ang boss niyang natagpuang patay sa opisina kaninang umaga.' },
   ],
   'season-025-black-orchid-line': [
-    { mood: 'announce', text: "Chef Kuno si Dodong. <short pause> Kabanata 1." },
     { mood: 'playful', text: 'Maling jeep ang nasakyan ni Dodong. Sa halip na trabaho, napunta siya sa palengke ng gabi.' },
     { mood: 'excited', text: 'Doon, napagkamalan siyang sikat na chef ng Itim na Orkid — at may kompetisyon mamaya!' },
     { mood: 'playful', text: 'Hindi siya marunong magluto. Ang alam lang niya, magprito ng itlog, at minsan sunog pa. <chuckle>' },
@@ -203,7 +178,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'At ngayon, nakatingin na sa kanya ang mga hurado... naghihintay ng obra maestra.' },
   ],
   'season-026-fault-lines': [
-    { mood: 'announce', text: "Lahat Sila Nagsisinungaling. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa istasyon ng ilog, may silid na naka-lock mula sa loob. Sa loob, isang upuang nakataob.' },
     { mood: 'tense', text: 'Narinig daw ni Aling Puring ang sigaw nang alas-diyes. Sabi naman ni Mang Ben, alas-dose pa raw.' },
     { mood: 'somber', text: 'Bawat kapitbahay, may sariling bersyon ng gabing iyon. Bawat kuwento, may butas na hindi tugma.' },
@@ -211,7 +185,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Dahil ang taong sinasabi nilang nawawala... ay nakita pang naglalakad sa pantalan kahapon.' },
   ],
   'season-027-skybridge-pact': [
-    { mood: 'announce', text: "Mensahe Mula Bukas. <short pause> Kabanata 1." },
     { mood: 'mysterious', text: 'Sa tulay sa himpapawid ng mataas na hukuman, dumating ang mensaheng ipinadala bukas pa.' },
     { mood: 'tense', text: 'Huli na raw ito ng isang araw. Pero paano mahuhuli ang mensaheng galing sa hinaharap?' },
     { mood: 'urgent', text: 'Ang mga nakarinig, nagsimulang magbago. Ang alaala nila, unti-unting napapalitan ng ibang buhay.' },
@@ -219,7 +192,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'May isang araw lang siya para pigilan ang sarili niya. <long pause> Nagsimula na ang orasan.' },
   ],
   'season-028-the-kindly-stranger': [
-    { mood: 'announce', text: "Lihim na Pag-ibig, Angkang Magkaaway. <short pause> Kabanata 1." },
     { mood: 'somber', text: 'Taong 1872. Sa bayan sa hangganan, matagal nang magkaaway ang angkang Villanueva at Salcedo.' },
     { mood: 'warm', text: 'Isang gabi ng bagyo, isang estranghero ang tumulong kay Elena na makauwi nang ligtas.' },
     { mood: 'tender', text: 'Mabait ang kanyang mga mata, mahinahon ang tinig. Hindi niya sinabi ang kanyang pangalan.' },
@@ -227,7 +199,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: 'Sa mismong kasal ng kapatid niya, ipinakilala ang panganay ng mga Salcedo. Siya iyon. <gasp>' },
   ],
   'season-106-ang-huling-lamay': [
-    { mood: 'announce', text: 'Ang Huling Lamay. <long pause> Kabanata 1.' },
     { mood: 'somber', text: 'Tatlong gabi nang nakaburol si Lolo Isko. Tahimik ang lahat, maliban sa kaluskos ng mga baraha.' },
     { mood: 'mysterious', text: 'Sa sulok, may isang matandang babaeng nakaitim. Walang nakakakilala sa kanya. Walang nakakita kung paano siya pumasok.' },
     { mood: 'tense', text: 'Kinaumagahan, nawawala si Tita Celia. Ang naiwan lang ay ang tsinelas niya, sa tabi ng kabaong.' },
@@ -235,7 +206,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: '<breath> At nang tumapat ang daliri niya kay Ana, bumulong siya: "Ikaw ang susunod na sasama sa kanya."' },
   ],
   'season-107-kampana-ng-hatinggabi': [
-    { mood: 'announce', text: 'Kampana ng Hatinggabi. <long pause> Kabanata 1.' },
     { mood: 'mysterious', text: 'Limampung taon nang walang kampana ang lumang kapilya sa San Roque. Ninakaw daw, noong panahon ng digmaan.' },
     { mood: 'ominous', text: 'Pero tuwing hatinggabi, may kumakalembang pa rin. Mabagal. Malalim. Labindalawang beses.' },
     { mood: 'tense', text: 'Nagpasya si Marco na umakyat sa kampanaryo, dala ang flashlight at ang cellphone niyang nagre-record.' },
@@ -243,7 +213,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '<gasp> Nang tingnan niya ang video, may nakita siyang batang nakasabit sa dulo ng lubid. Nakatingin sa kanya.' },
   ],
   'season-108-ang-manika-ni-lola': [
-    { mood: 'announce', text: 'Ang Manika ni Lola. <long pause> Kabanata 1.' },
     { mood: 'tender', text: 'Pagkamatay ni Lola Pacing, ang tanging iniwan niya kay Lira ay isang lumang manika, nakabalot sa puting panyo.' },
     { mood: 'mysterious', text: 'Inilagay ito ni Lira sa aparador. Kinaumagahan, nasa tabi na ito ng kama niya.' },
     { mood: 'tense', text: 'Ibinalik niya. Ikinandado pa ang aparador. Pero gabi-gabi, palapit nang palapit ang manika.' },
@@ -251,7 +220,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: '<breath> Nakahiga ang manika sa unan niya. At ang mga mata nitong salamin ay basa, na parang umiiyak.' },
   ],
   'season-109-tiktik-sa-bubong': [
-    { mood: 'announce', text: 'Tiktik sa Bubong. <long pause> Kabanata 1.' },
     { mood: 'somber', text: 'Pitong buwan nang buntis si Maya nang lumipat sila sa bahay ng biyenan niya sa San Lucio.' },
     { mood: 'mysterious', text: 'Sa unang gabi, may narinig siya sa bubong. Tik. Tik. Tik. Mahina, parang malayo.' },
     { mood: 'tense', text: '"Kapag mahina ang tunog," sabi ng matandang kapitbahay, "ibig sabihin, nandiyan na siya. Malapit na malapit."' },
@@ -259,7 +227,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: '<gasp> Hanggang may maramdaman si Maya na malamig na hininga sa kanyang tiyan. Galing sa ilalim ng kama.' },
   ],
   'season-110-ang-puting-balete': [
-    { mood: 'announce', text: 'Ang Puting Balete. <long pause> Kabanata 1.' },
     { mood: 'mysterious', text: 'Alas-dos ng madaling-araw. Pauwi na si Mang Ruben nang may pumara sa tapat ng malaking puno ng balete.' },
     { mood: 'tense', text: 'Isang babaeng nakaputi. Mahaba ang buhok, nakayuko. "Sa sementeryo po," mahinang sabi niya.' },
     { mood: 'whisper', text: 'Sa salamin, hindi niya makita ang mukha ng babae. Pero naaamoy niya ang bulaklak ng patay.' },
@@ -267,7 +234,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '<breath> Kinabukasan, sa diyaryo, nakita ni Mang Ruben ang litrato ng babae. Siya pala ang pasaherong namatay sa taxi niya... noong isang taon.' },
   ],
   'season-114-ang-ikatlong-bala': [
-    { mood: 'announce', text: 'Ang Ikatlong Bala. <short pause> Kabanata 1.' },
     { mood: 'somber', text: 'Alas-onse ng gabi. Dalawang putok ang gumising sa buong Barangay San Isidro.' },
     { mood: 'mysterious', text: 'Patay ang kagawad sa tapat ng sari-sari store. Walang nakakita. Walang gustong magsalita.' },
     { mood: 'tense', text: 'Pero sa autopsy, nagulat si Inspector Delos Santos. Tatlong bala ang nasa katawan ng biktima.' },
@@ -275,7 +241,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: '<breath> At nang ipa-ballistics niya ito, tumugma ang bala sa sarili niyang service pistol.' },
   ],
   'season-115-lihim-ng-divisoria': [
-    { mood: 'announce', text: 'Lihim ng Divisoria. <short pause> Kabanata 1.' },
     { mood: 'warm', text: 'Dalawampung taon nang nagtitinda si Aling Rosa ng tela sa Divisoria. Kilala niya ang bawat eskinita.' },
     { mood: 'tense', text: 'Isang hapon, may batang babaeng hinila papasok sa isang puting van. Mabilis. Tahimik.' },
     { mood: 'urgent', text: 'Tumakbo si Rosa para tumawag ng pulis. <gasp> Pero natigilan siya.' },
@@ -283,7 +248,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'ominous', text: 'Kinagabihan, may kumatok sa pinto niya. "Aling Rosa," sabi ng boses, "may gusto lang po kaming itanong."' },
   ],
   'season-116-baliktad-ang-repleksyon': [
-    { mood: 'announce', text: "Baliktad ang Repleksyon Mo. <long pause> Kabanata 1." },
     { mood: 'mysterious', text: "Bagong nurse si Ben sa Baryo Malinao. Tahimik ang lugar. Masyadong tahimik. Walang kahit isang aso." },
     { mood: 'tense', text: "Pagsapit ng alas-sais, sabay-sabay na nagsasara ang mga bintana. Kumakalampag ang mga kandado sa buong baryo." },
     { mood: 'warm', text: "Tanging si Kapitan Delfin lang ang mabait sa kanya. Inimbitahan pa siyang maghapunan. \"Kumain ka, iho. Sariwa ang karne.\"" },
@@ -292,7 +256,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "Ngayong gabi, may kumakatok sa pinto ng klinika. Boses ng kapitan, malambing. \"Ben... may natira pa akong ulam para sa'yo.\"" },
   ],
   'season-117-nasaan-ang-kalahati-ko': [
-    { mood: 'announce', text: "Nasaan ang Kalahati Ko?. <long pause> Kabanata 1." },
     { mood: 'mysterious', text: "Mura ang upa sa boarding house ni Aling Tessa. May isang patakaran lang: bawal bumaba sa kusina pagkalipas ng hatinggabi." },
     { mood: 'tense', text: "Pero nauhaw si Joanna. Dahan-dahan siyang bumaba, nakayapak, hawak ang cellphone na flashlight." },
     { mood: 'whisper', text: "Sa tabi ng lababo, may nakatayo. <short pause> Kalahating katawan. Baywang pababa. Nakasuot ng daster ni Aling Tessa." },
@@ -301,7 +264,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "<gasp> May kumatok sa bintana ng kusina. Mukha ni Aling Tessa, nakalutang, umiiyak. \"Joanna... nasaan ang kalahati ko?\"" },
   ],
   'season-118-itim-na-sisiw-ni-lola': [
-    { mood: 'announce', text: "Ang Itim na Sisiw ni Lola. <long pause> Kabanata 1." },
     { mood: 'somber', text: "Pitong araw nang naghihingalo si Lola Ason sa Capiz. Pero ayaw niyang mamatay. Ayaw talaga." },
     { mood: 'mysterious', text: "Sabi ng albularyo, may hinihintay siya. Isang kadugo. Isang taong mapagpapasahan." },
     { mood: 'tense', text: "Kaya pinauwi si Nico mula Maynila. Pagpasok niya sa kuwarto, biglang dumilat si Lola. Ngumiti. Kumaway." },
@@ -310,7 +272,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "Pero huli na. Bumagsak si Lola, payapa na. <long pause> At ngayong gabi, naaamoy na ni Nico ang dugo ng buntis sa kabilang bahay." },
   ],
   'season-119-tumawag-si-nanay-kagabi': [
-    { mood: 'announce', text: "Tumawag si Nanay Kagabi. <long pause> Kabanata 1." },
     { mood: 'somber', text: "Tatlong araw nang patay si Nanay sa Dubai. Bukas pa darating ang bangkay niya sa NAIA. Hindi pa rin makaiyak si Carla." },
     { mood: 'mysterious', text: "Alas-tres ng madaling-araw, tumunog ang cellphone. Video call. Pangalan sa screen: Nanay." },
     { mood: 'tender', text: "Sinagot niya, nanginginig. Nandoon si Nanay, nakangiti, nakasuot pa ng uniporme. \"Anak, pauwi na ako.\"" },
@@ -319,7 +280,6 @@ export const TAGALOG_NARRATIONS: Record<string, NarrationBeat[]> = {
     { mood: 'dramatic', text: "<gasp> Sa ibaba, kumalansing ang doorknob. At mula sa sala, narinig ni Carla ang boses ni Nanay. Hindi sa cellphone. Sa hagdan." },
   ],
   'season-120-tatlumpu-t-isa-kami': [
-    { mood: 'announce', text: "Tatlumpu't Isa Kami sa Klase. <long pause> Kabanata 1." },
     { mood: 'mysterious', text: "Unang araw ni Ma'am Liza sa lumang gusali ng San Gabriel High. Room 13, sa dulo ng pasilyo. Ang pinakatahimik na silid." },
     { mood: 'playful', text: "Tatlumpu ang estudyante niya. Bibo, maingay, puro biruan. Normal na klase." },
     { mood: 'tense', text: "Pero sa attendance, may sumagot pagkatapos ng huling pangalan. Mahina. Malinaw. \"Present po. <short pause> Teresa Dizon.\"" },
