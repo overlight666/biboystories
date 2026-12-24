@@ -12,8 +12,10 @@ import {
 import { useStories } from '@/context/StoriesContext';
 import { useWaitlist } from '@/context/WaitlistContext';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
-import { apiBaseUrl } from '@/services/narrationService';
 import { colors, radii, spacing } from '@/theme';
+
+const WEBSITE_URL = process.env.EXPO_PUBLIC_WEBSITE_URL?.trim().replace(/\/$/, '');
+const PRIVACY_URL = WEBSITE_URL ? `${WEBSITE_URL}/privacy` : undefined;
 
 export function SettingsScreen() {
   const { snapshot, unsubscribe } = useWaitlist();
@@ -83,10 +85,10 @@ export function SettingsScreen() {
           ) : null}
         </View>
 
-        {apiBaseUrl() ? (
+        {PRIVACY_URL ? (
           <Pressable
             onPress={() => {
-              void Linking.openURL(`${apiBaseUrl()}/privacy`);
+              void Linking.openURL(PRIVACY_URL);
             }}
             accessibilityRole="link"
             accessibilityLabel="Open the privacy policy"

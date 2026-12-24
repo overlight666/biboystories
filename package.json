@@ -4,6 +4,7 @@
   "private": true,
   "workspaces": [
     "apps/mobile",
+    "apps/website",
     "services/api"
   ],
   "scripts": {
@@ -13,7 +14,8 @@
     "ios": "npm run ios --workspace=@biboystories/mobile",
     "api": "npm run dev --workspace=@biboystories/api",
     "build": "npm run build --workspace=@biboystories/api",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "website": "npm run dev --workspace=@biboystories/website"
   },
   "engines": {
     "node": ">=20"
