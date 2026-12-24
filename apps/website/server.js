@@ -15,6 +15,7 @@ const VARIABLES = {
   PRIVACY_UPDATED: process.env.PRIVACY_POLICY_UPDATED ?? 'December 24, 2026',
   PLAY_STORE_URL:
     process.env.PLAY_STORE_URL ?? 'https://play.google.com/store/apps/details?id=com.biboystories.app',
+  DEVELOPER_NAME: process.env.DEVELOPER_NAME ?? 'Biboy Stories',
   YEAR: String(new Date().getFullYear()),
 };
 
@@ -22,6 +23,7 @@ const ROUTES = {
   '/': 'index.html',
   '/privacy': 'privacy.html',
   '/privacy-policy': 'privacy.html',
+  '/delete-account': 'delete-account.html',
 };
 
 const TYPES = {

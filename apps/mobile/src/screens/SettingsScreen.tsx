@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,16 +12,23 @@ import {
 import { useStories } from '@/context/StoriesContext';
 import { useWaitlist } from '@/context/WaitlistContext';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
+import { getDeviceId } from '@/services/videoWaitlistService';
 import { colors, radii, spacing } from '@/theme';
 
 const WEBSITE_URL = process.env.EXPO_PUBLIC_WEBSITE_URL?.trim().replace(/\/$/, '');
 const PRIVACY_URL = WEBSITE_URL ? `${WEBSITE_URL}/privacy` : undefined;
+const DELETE_DATA_URL = WEBSITE_URL ? `${WEBSITE_URL}/delete-account` : undefined;
 
 export function SettingsScreen() {
   const { snapshot, unsubscribe } = useWaitlist();
   const { enabledLanguages, toggleLanguage } = useLanguagePreferences();
   const subscribed = snapshot?.subscribed === true;
   const miniInset = useMiniPlayerInset();
+  const [deviceId, setDeviceId] = useState<string | null>(null);
+
+  useEffect(() => {
+    void getDeviceId().then(setDeviceId).catch(() => undefined);
+  }, []);
   const stories = useStories();
   const storyCounts = useMemo(
     () =>
@@ -99,6 +106,27 @@ export function SettingsScreen() {
             <Ionicons name="open-outline" size={18} color={colors.textMuted} />
           </Pressable>
         ) : null}
+
+        {DELETE_DATA_URL ? (
+          <Pressable
+            onPress={() => {
+              void Linking.openURL(DELETE_DATA_URL);
+            }}
+            accessibilityRole="link"
+            accessibilityLabel="Request deletion of your data"
+            style={({ pressed }) => [styles.card, styles.linkRow, pressed && styles.pressed]}
+          >
+            <Ionicons name="trash-outline" size={20} color={colors.accent} />
+            <Text style={styles.linkLabel}>Delete my data</Text>
+            <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+          </Pressable>
+        ) : null}
+
+        {deviceId ? (
+          <Text style={styles.deviceId} selectable>
+            Device ID: {deviceId}
+          </Text>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -120,6 +148,11 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.lg,
     gap: spacing.md,
+  },
+  deviceId: {
+    color: colors.textMuted,
+    fontSize: 12,
+    textAlign: 'center',
   },
   linkRow: {
     flexDirection: 'row',
