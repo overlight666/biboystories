@@ -11,6 +11,7 @@ import {
   hotStories,
   listBanners,
   listGeneratedStories,
+  purgeOldPlays,
   persistenceMode,
   raiseDemand,
   saveBanner,
@@ -49,6 +50,8 @@ const SCHEDULER_TIMEZONE = process.env.SCHEDULER_TIMEZONE ?? 'Asia/Manila';
 /** Days between new stories once every story is complete; 0 turns the story creator off. */
 const NEW_STORY_INTERVAL_DAYS = Math.max(0, Math.floor(Number(process.env.NEW_STORY_INTERVAL_DAYS ?? 1) || 0));
 const DAY_MS = 24 * 60 * 60_000;
+/** Listening activity is kept this long (see public/privacy.html). */
+const PLAY_RETENTION_DAYS = 365;
 /**
  * Genres whose stories are all completed right away instead of one story per day
  * (comma-separated, matched case-insensitively against the genre, e.g. "Horror"
@@ -209,6 +212,10 @@ async function schedulerTick(): Promise<void> {
   state.schedulerRunning = true;
   try {
     await withAdvisoryLock(SCHEDULER_LOCK_ID, async () => {
+      const purged = await purgeOldPlays(PLAY_RETENTION_DAYS);
+      if (purged > 0) {
+        console.log(`scheduler: deleted ${purged} plays older than ${PLAY_RETENTION_DAYS} days`);
+      }
       const generated = await loadGeneratedStories();
       const counts = await episodeCounts();
       const complete = (story: CatalogStory) => (counts.get(story.id) ?? 0) >= story.episode_count - 1;

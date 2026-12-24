@@ -404,6 +404,16 @@ export async function recordPlay(storyId: string, episode: number, deviceId: str
   ]);
 }
 
+/** Deletes listening activity older than `days` days (the privacy policy promises 12 months). */
+export async function purgeOldPlays(days: number): Promise<number> {
+  const db = getPool();
+  if (!db) {
+    return 0;
+  }
+  const result = await db.query('DELETE FROM story_plays WHERE played_at < NOW() - make_interval(days => $1)', [days]);
+  return result.rowCount ?? 0;
+}
+
 /** Stories ranked by distinct listeners over the last `days` days. */
 export async function hotStories(days: number, limit: number): Promise<{ story_id: string; listeners: number }[]> {
   const db = getPool();

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
 import { catalogStories, getCatalogStory, loadCatalog } from './catalog.js';
@@ -41,6 +42,18 @@ function currentStatus(): VideoStoriesStatus {
 }
 
 const MAX_BODY_BYTES = 16 * 1024;
+
+const PRIVACY_FILE = new URL('../public/privacy.html', import.meta.url);
+const PRIVACY_CONTACT_EMAIL = process.env.PRIVACY_CONTACT_EMAIL ?? 'herbert.a@proprly.tech';
+const PRIVACY_UPDATED = process.env.PRIVACY_POLICY_UPDATED ?? 'December 24, 2026';
+let privacyPage: string | undefined;
+
+async function renderPrivacyPage(): Promise<string> {
+  privacyPage ??= (await readFile(PRIVACY_FILE, 'utf8'))
+    .replaceAll('{{CONTACT_EMAIL}}', PRIVACY_CONTACT_EMAIL)
+    .replaceAll('{{UPDATED}}', PRIVACY_UPDATED);
+  return privacyPage;
+}
 
 class HttpError extends Error {
   constructor(
@@ -197,6 +210,21 @@ const server = createServer(async (req, res) => {
         service: 'biboystories-api',
         persistence: persistenceMode(),
       });
+      return;
+    }
+
+    if ((method === 'GET' || method === 'HEAD') && (url.pathname === '/privacy' || url.pathname === '/privacy-policy')) {
+      const page = await renderPrivacyPage();
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      res.end(method === 'HEAD' ? undefined : page);
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/app-ads.txt') {
+      // Lines from AdMob / AppLovin, separated by "\n" or ";" in the APP_ADS_TXT env var.
+      const lines = (process.env.APP_ADS_TXT ?? '').split(/\\n|;|\n/).map((line) => line.trim()).filter(Boolean);
+      res.writeHead(lines.length > 0 ? 200 : 404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(lines.length > 0 ? `${lines.join('\n')}\n` : 'not configured\n');
       return;
     }
 

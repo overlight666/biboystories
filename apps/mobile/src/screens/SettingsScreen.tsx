@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ButtonLabel } from '@/components/ButtonLabel';
@@ -12,6 +12,7 @@ import {
 import { useStories } from '@/context/StoriesContext';
 import { useWaitlist } from '@/context/WaitlistContext';
 import { useMiniPlayerInset } from '@/hooks/useMiniPlayerInset';
+import { apiBaseUrl } from '@/services/narrationService';
 import { colors, radii, spacing } from '@/theme';
 
 export function SettingsScreen() {
@@ -81,6 +82,21 @@ export function SettingsScreen() {
             </Pressable>
           ) : null}
         </View>
+
+        {apiBaseUrl() ? (
+          <Pressable
+            onPress={() => {
+              void Linking.openURL(`${apiBaseUrl()}/privacy`);
+            }}
+            accessibilityRole="link"
+            accessibilityLabel="Open the privacy policy"
+            style={({ pressed }) => [styles.card, styles.linkRow, pressed && styles.pressed]}
+          >
+            <Ionicons name="shield-checkmark-outline" size={20} color={colors.accent} />
+            <Text style={styles.linkLabel}>Privacy policy</Text>
+            <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+          </Pressable>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -102,6 +118,16 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.lg,
     gap: spacing.md,
+  },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  linkLabel: {
+    flex: 1,
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: '700',
   },
   headline: {
     color: colors.text,
